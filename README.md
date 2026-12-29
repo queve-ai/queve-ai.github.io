@@ -1,0 +1,21 @@
+# The site of queve
+
+What is served at <https://queve-ai.github.io/>.
+
+| Address | What it is |
+|---|---|
+| `/` | The home, with the last report |
+| `/engines-models/` | The page of the reports: always the last edition, and the list of all |
+| `/engines-models/1.0/` | One edition. **It is never changed:** a correction is a new edition |
+| `/engines-models/editions.json` | The list of editions, for a program |
+| `/queve-nano/` | The documentation of [queve-nano](https://github.com/queve-ai/queve-nano). It is not here: its own repository serves it |
+
+The report is made in [queve](https://github.com/queve-ai/queve), from its data. To publish an edition, in a pull request:
+
+```bash
+uv run python engines-models/site/build.py <folder>   # in queve, at the tag of the edition
+python3 publish.py <folder>                           # here
+```
+
+`index.html` and `engines-models/index.html` are written by `publish.py` from `templates/`: change those, and run it again without a folder.
+Do not add a folder `queve-nano`.
