@@ -7,7 +7,7 @@
       "url": "https://github.com/queve-ai/queve"
     },
     "edition": "1.0",
-    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+    "digest": "af37611aeb8adab3a85de5f929ccf2b69506e115c21ab89bf72fdd20806b2703"
   },
   "model": {
     "name": "Gemma 4 26B-A4B-it",
@@ -43,7 +43,8 @@
     },
     {
       "role": "draft",
-      "repository": "google/gemma-4-26B-A4B-it-assistant"
+      "repository": "google/gemma-4-26B-A4B-it-assistant",
+      "revision": "6e5aaaf4c42b98394530b8fda2e95cadd65c151c"
     }
   ],
   "options": [

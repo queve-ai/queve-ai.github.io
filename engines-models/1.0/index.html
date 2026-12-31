@@ -602,7 +602,7 @@ function viewRecipe(g, model, name) {
         ${chosen.length ? row(T("chosen_for"), chosen.map(c => `<a href="#gpus/${esc(g)}/${esc(c.service)}">${esc(serviceName(c.service))}</a>`).join(", ")) : ""}</dl></div>
     <h3>${T("how_start")}</h3>${address}${cmd ? `<div class="card small"><p>${T("command_sub")}${r.note ? ` <b>${T("command_note")}</b>` : ""}</p>
         <div class="command"><pre tabindex="0" id="command">${esc(cmd)}</pre><button class="btn">${T("copy")}</button></div>
-        ${r.engine === "llama.cpp" ? `<p>${T("command_llama", { file: esc(r.file), revision: esc(r.revision) })}</p>` : ""}${r.engine === "vllm-omni" ? `<p>${T("command_omni")}</p>` : ""}${/"model":/.test(r.options) ? `<p>${T("command_draft")}</p>` : ""}
+        ${r.engine === "llama.cpp" ? `<p>${T("command_llama", { file: esc(r.file), revision: esc(r.revision) })}</p>` : ""}${r.engine === "vllm-omni" ? `<p>${T("command_omni")}</p>` : ""}${(r.parts || []).filter(p => p.role === "draft" && !p.file).map(p => `<p>${T("command_draft", { repository: esc(p.repository), revision: esc(p.revision) })}</p>`).join("")}
         ${asData}</div>`
       : `<div class="card small"><p>${T("no_command")}</p><ul class="compact">${lacking.map(k => `<li>${esc(word("lacks", k))}</li>`).join("")}</ul>
         ${whole.length ? `<p>${T("whole_others")}</p><ul class="compact">${whole.map(n => `<li>${recipeLink(g, n)}</li>`).join("")}</ul>` : `<p>${T("whole_none")}</p>`}${asData}</div>`}
@@ -964,7 +964,7 @@ if (store.get("engines-theme")) document.documentElement.dataset.theme = store.g
 texts();
 go();
 
-/* A published edition is never changed, so it asks the site, and only the site, whether there is a newer one */
+/* A published edition does not know of the later ones, so it asks the site, and only the site, whether there is a newer one */
 if (location.protocol === "https:" && D.version.site.startsWith(location.origin + "/") && !D.version.draft)
   fetch(`${D.version.site}editions.json`).then(answer => answer.json()).then(({ editions: [last] }) => {
     if (last.version === EDITION.version) return;
