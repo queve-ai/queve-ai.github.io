@@ -7,7 +7,7 @@
       "url": "https://github.com/queve-ai/queve"
     },
     "edition": "1.0",
-    "digest": "5dad4ccdd8dea4a822c444dd9a67dd7fa318667d11c18fb8923dab145a84191b"
+    "digest": "ceafe562c71f6d7f23ba4305aed1caa4e62d0d5957c23abd847fc364709c12ef"
   },
   "model": {
     "name": "Gemma 4 12B-it",

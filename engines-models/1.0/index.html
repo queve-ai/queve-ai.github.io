@@ -601,6 +601,7 @@ function viewRecipe(g, model, name) {
         ${row(T("format"), r.format || r.quantization ? `${esc(formatOf(r))}` : or())}${row(T("gpus"), r.gpus)}
         ${row(T("options"), r.options === "" ? T("no_options") : or(r.options) + (r.partial ? ` <span class="muted">(${T("partial")})</span>` : ""))}
         ${r.environment ? row(T("environment"), Object.entries(r.environment).map(([k, v]) => `<code>${esc(k)}=${esc(v)}</code>`).join("<br>")) : ""}
+        ${Object.entries(r.files ?? {}).map(([n, f]) => row(T("config_file", { name: esc(n) }), `<code>${esc(JSON.stringify(f))}</code>`)).join("")}
         ${r.request ? row(T("request"), `<code>${esc(JSON.stringify(r.request))}</code>`) : ""}
         ${r.note ? row(T("note"), said(r.note)) : ""}
         ${chosen.length ? row(T("chosen_for"), chosen.map(c => `<a href="#gpus/${esc(g)}/${esc(c.service)}">${esc(serviceName(c.service))}</a>`).join(", ")) : ""}</dl></div>
