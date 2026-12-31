@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Models on the GPUs</title>
+<title>Engines and models</title>
 <link rel="icon" href="data:,">
 <!-- The report of engines-models/ (engines-models/site/build.py). It takes its data and its texts from data.js, and nothing from other sites: it opens as a file. In the site of queve, it asks that site for the list of editions. -->
 <style>
@@ -199,7 +199,7 @@ select.btn { max-width: 100%; }
   <div class="bar">
     <div class="brand">
       <span class="eyebrow" data-t="eyebrow"></span>
-      <h1 data-t="title">Models on the GPUs</h1>
+      <h1 data-t="title">Engines and models</h1>
     </div>
     <nav class="views">
       <a href="#summary" data-t="nav_summary"></a>
@@ -442,7 +442,7 @@ function typeChips(uses, current, to, before = "") {
 /* What to choose: a row for each use case, all in sight, and a column for each GPU */
 function choiceTable() {
   const cell = (t, g) => { const c = conclusionOf(t, g), name = c?.first && modelName(c.first.split("/")[0]);
-    return `<td>${name ? `<a href="${esc(recipeUrl(g, c.first))}">${esc(name)}</a>` : `<span class="muted">${T(c ? "none_enough" : "not_concluded")}</span>`}</td>`; };
+    return `<td>${name ? `<a href="${esc(recipeUrl(g, c.first))}">${esc(name)}</a>${recipeOf(g, c.first).gpus > 1 ? ` <span class="small muted">${recipeOf(g, c.first).gpus}&nbsp;GPUs</span>` : ""}` : `<span class="muted">${T(c ? "none_enough" : "not_concluded")}</span>`}</td>`; };
   return `<div class="card wide-table" tabindex="0" role="region" aria-label="${T("which_model")}"><table class="four" id="choice"><thead><tr><th scope="col"><a href="#introduction/kinds">${T("type")}</a></th><th scope="col"><a href="#introduction/kinds">${T("service")}</a></th>${GPUS.map(g =>
       `<th scope="col"><span class="sw" style="--c:${color(g)}"></span> <a href="#gpus/${esc(g)}">${esc(short(g))}</a></th>`).join("")}</tr></thead>
     ${[...TYPES].map(([type, uses]) => `<tbody>${uses.map((use, i) => `<tr>${i ? "" : `<th scope="rowgroup" rowspan="${uses.length}"><a href="#types/${esc(type)}">${esc(serviceName(type))}</a></th>`}
@@ -466,6 +466,8 @@ const factsOf = g => { const q = C.gpus[g], lacking = D.rules[g].filter(n => C.r
     .map(([name, value]) => `<div class="fact"><dt>${T(name)}</dt><dd class="num">${value}</dd></div>`).join(""); };
 /* First why there is a study, then the GPUs, which decide all the rest, and then what to choose for each one */
 const COUNTS = { gpus: GPUS.length, measures: fmt(MEASURES.length), recipes: RECIPES.length, models: MODELS.length };
+const OWN_RECIPES = RECIPES.filter(x => ownOf(x).length).length, WHOLE_RECIPES = Object.values(D.recipe_files).reduce((n, its) => n + Object.keys(its).length, 0);
+const RECIPE_COUNTS = { recipes: fmt(RECIPES.length), whole: fmt(WHOLE_RECIPES), n: fmt(OWN_RECIPES), rest: fmt(RECIPES.length - WHOLE_RECIPES - OWN_RECIPES) };
 function viewSummary() {
   const cards = GPUS.map(g => { const q = C.gpus[g];
     return `<a class="card gpu brief" style="--c:${color(g)}" href="#gpus/${esc(g)}"><h3>${esc(q.name)}</h3>
@@ -485,8 +487,9 @@ function viewSummary() {
 /* ---------- View: why there is a study, and how to read it ---------- */
 /* The words that the report uses, with what joins them, in the example of the first recommendation: that of the data, not one written here */
 function piecesCard() {
-  const g = GPUS.find(q => conclusionOf("chat", q)?.first), its = conclusionOf("chat", g), name = its.first, r = recipeOf(g, name), service = `<a href="#gpus/${esc(g)}/chat">${esc(serviceName("chat"))}</a>`;
-  const seen = its.evidence.filter(x => x.recipe === name).map(x => MEASURES.find(m => m.gpu === g && m.recipe === name && `${m.service}/${m.metric}` === x.measure)).find(Boolean);
+  const figureOf = q => { const c = conclusionOf("chat", q); return c?.first && c.evidence.filter(x => x.recipe === c.first).map(x => MEASURES.find(m => m.gpu === q && m.recipe === c.first && `${m.service}/${m.metric}` === x.measure)).find(Boolean); };
+  const g = GPUS.find(figureOf) ?? GPUS.find(q => conclusionOf("chat", q)?.first), its = conclusionOf("chat", g), name = its.first, r = recipeOf(g, name), service = `<a href="#gpus/${esc(g)}/chat">${esc(serviceName("chat"))}</a>`;
+  const seen = figureOf(g);
   const box = (k, example, more = "") => `<div class="piece ${k}"><h4>${T("piece_" + k)}</h4><p>${T(`piece_${k}_text`, { engines: new Set(RECIPES.map(x => x.engine)).size })}</p>${more}<p class="example">${example}</p></div>`;
   const then = k => `<div class="then"><span>${T("then_" + k)}</span></div>`;
   return `<section class="card" id="pieces" tabindex="-1"><h3 style="margin-top:0">${T("pieces")}</h3><p>${T("pieces_text")}</p>
@@ -494,7 +497,8 @@ function piecesCard() {
         <div class="parts">${box("weights", `<a href="#models/${esc(name.split("/")[0])}">${esc(modelName(name.split("/")[0]))}</a><br><code>${esc(r.model)}</code>`)}${box("engine", `${esc(engineOf(r))}<br><code>${esc(r.image)}</code>`)}${box("options", `<code>${esc(r.options.split(" --")[0])}</code>`)}</div></div>
       ${then("start")}<div class="after-recipe">${box("gpu", `<a href="#gpus/${esc(g)}">${esc(short(g))}</a>`)}${then("measure")}${box("figures", seen ? `${esc(metricName(seen.metric))}: <b>${figure(seen)}</b>` : "")}${then("compare")}${box("choice", `${service}: <b>${esc(modelName(name.split("/")[0]))}</b>`)}</div></div>
     <p class="small muted">${T("pieces_example", { service, gpu: `<a href="#gpus/${esc(g)}">${esc(short(g))}</a>`, recipe: `<a href="${esc(recipeUrl(g, name))}">${T("pieces_whole")}</a>` })}</p>
-    <p class="small" id="own"><span class="muted">${OWN}</span> ${T("own_text", { n: fmt(RECIPES.filter(x => ownOf(x).length).length), recipes: fmt(RECIPES.length) })}</p></section>`;
+    <p class="small" id="whole">${T("whole_text", RECIPE_COUNTS)}</p>
+    <p class="small" id="own"><span class="muted">${OWN}</span> ${T("own_text", RECIPE_COUNTS)}</p></section>`;
 }
 /* What a use case is, where it is chosen: in a sentence, and the rest for whoever asks for it */
 const aboutUse = use => { const type = typeOf(use);

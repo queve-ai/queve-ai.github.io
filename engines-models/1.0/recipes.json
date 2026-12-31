@@ -7,7 +7,7 @@
     },
     "edition": "1.0",
     "date": "2026-12-31",
-    "digest": "af37611aeb8adab3a85de5f929ccf2b69506e115c21ab89bf72fdd20806b2703"
+    "digest": "5dad4ccdd8dea4a822c444dd9a67dd7fa318667d11c18fb8923dab145a84191b"
   },
   "gpus": {
     "gb10": {
@@ -2462,13 +2462,7 @@
       "model": "Gemma 4 26B-A4B-it",
       "kind": "llm",
       "engine": "vllm",
-      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
-      "chosen": {
-        "first": [
-          "chat",
-          "rag"
-        ]
-      }
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4"
     },
     {
       "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-nano",
@@ -2488,7 +2482,13 @@
       "model": "Gemma 4 26B-A4B-it",
       "kind": "llm",
       "engine": "vllm",
-      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4"
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+      "chosen": {
+        "first": [
+          "chat",
+          "rag"
+        ]
+      }
     },
     {
       "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-vision",

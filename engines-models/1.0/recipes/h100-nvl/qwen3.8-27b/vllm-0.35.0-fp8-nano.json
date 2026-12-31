@@ -7,11 +7,12 @@
       "url": "https://github.com/queve-ai/queve"
     },
     "edition": "1.0",
-    "digest": "af37611aeb8adab3a85de5f929ccf2b69506e115c21ab89bf72fdd20806b2703"
+    "digest": "5dad4ccdd8dea4a822c444dd9a67dd7fa318667d11c18fb8923dab145a84191b"
   },
   "model": {
     "name": "Qwen3.8-27B",
     "kind": "llm",
+    "license": "apache-2.0",
     "parameters_b": 27,
     "active_b": 27,
     "can": [

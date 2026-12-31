@@ -7,7 +7,7 @@
       "url": "https://github.com/queve-ai/queve"
     },
     "edition": "1.0",
-    "digest": "af37611aeb8adab3a85de5f929ccf2b69506e115c21ab89bf72fdd20806b2703"
+    "digest": "5dad4ccdd8dea4a822c444dd9a67dd7fa318667d11c18fb8923dab145a84191b"
   },
   "model": {
     "name": "Gemma 4 26B-A4B-it",
@@ -67,5 +67,5 @@
   "measured": {
     "figures": 0
   },
-  "note": "What queve deploys. It has no measures of its own"
+  "note": "Only text. Its measures are those of vllm-0.34.0-nvfp4-redhat, that only differs in its window, of 131,072"
 }
