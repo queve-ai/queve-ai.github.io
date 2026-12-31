@@ -1,0 +1,65 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-live-minutes",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3.6-35B-A3B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 35.95,
+    "active_b": 3
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "queveai/vllm-audio:0.35.0",
+    "digest": "sha256:9ae5c0e40dd0f816bb13e7b2db075b1d2beb8026a597ddd0fe892ee85176c325",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "revision": "c653bba46dfa06e9658dcc0b0dc87fe4685f14a2",
+      "format": "fp8",
+      "size_gb": 37.49
+    }
+  ],
+  "options": [
+    "--enable-prefix-caching",
+    "--max-model-len",
+    "32768",
+    "--kv-cache-dtype",
+    "fp8"
+  ],
+  "environment": {
+    "VLLM_MAX_AUDIO_CLIP_FILESIZE_MB": "200",
+    "VLLM_MAX_AUDIO_DECODE_DURATION_S": "7200"
+  },
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 32768
+  },
+  "measured": {
+    "figures": 6,
+    "date": "2026-12-21"
+  },
+  "note": "Measured in December 2026 with an image made apart, with the same packages and versions as this one"
+}

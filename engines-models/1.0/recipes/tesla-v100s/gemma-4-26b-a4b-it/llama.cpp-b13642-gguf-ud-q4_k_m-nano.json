@@ -1,0 +1,60 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/gemma-4-26b-a4b-it/llama.cpp-b13642-gguf-ud-q4_k_m-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Gemma 4 26B-A4B-it",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 25.8,
+    "active_b": 4
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "b13642",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-b13642",
+    "digest": "sha256:e9f4ea45636bff0fee09f1f922ad8fdf8a23ed89ceb473ef3621a133cde1912c",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+      "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+      "format": "gguf",
+      "quantization": "UD-Q4_K_M"
+    }
+  ],
+  "options": [
+    "--ctx-size",
+    "262144",
+    "--parallel",
+    "4"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 262144,
+    "requests": 4
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-29"
+  },
+  "note": "What queve-nano offers. The engine downloads by itself the mmproj. It has no kernels for Volta and compiles them when it starts, so it needs its cache of CUDA in a volume, with CUDA_CACHE_PATH in it and CUDA_CACHE_MAXSIZE=4294967296: 9 to 22 s to start with it, 149 s without it"
+}

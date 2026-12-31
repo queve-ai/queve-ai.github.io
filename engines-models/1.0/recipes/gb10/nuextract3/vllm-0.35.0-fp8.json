@@ -1,0 +1,70 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/nuextract3/vllm-0.35.0-fp8",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "NuMind NuExtract3",
+    "kind": "extraction",
+    "license": "apache-2.0",
+    "parameters_b": 4.54,
+    "active_b": 4.54
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "numind/NuExtract3-FP8",
+      "revision": "d88964bad5ba47333cb721b351e19045ee6a6fc0",
+      "format": "fp8",
+      "size_gb": 6.79
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "32768",
+    "--gpu-memory-utilization",
+    "0.25",
+    "--trust-remote-code",
+    "--limit-mm-per-prompt",
+    "{\"image\": 99, \"video\": 0}",
+    "--chat-template-content-format",
+    "openai",
+    "--generation-config",
+    "vllm",
+    "--speculative-config",
+    "{\"method\": \"qwen3_next_mtp\", \"num_speculative_tokens\": 2}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "context": 32768
+  },
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-14"
+  },
+  "note": "MTP of 2 tokens"
+}

@@ -1,0 +1,73 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/qwen3.8-27b/vllm-0.35.0-fp8-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3.8-27B",
+    "kind": "llm",
+    "parameters_b": 27,
+    "active_b": 27,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "Qwen/Qwen3.8-27B-FP8",
+      "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "format": "fp8"
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "131072",
+    "--max-num-seqs",
+    "512",
+    "--kv-cache-dtype",
+    "fp8_e4m3",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder",
+    "--limit-mm-per-prompt",
+    "{\"image\":0,\"video\":0,\"audio\":0}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072,
+    "requests": 512
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12"
+  },
+  "note": "Images: no"
+}

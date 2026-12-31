@@ -1,0 +1,49 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms-translated-captions",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+    "kind": "stt",
+    "license": "openmdw-1.1",
+    "parameters_b": 0.6
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "sherpa-onnx",
+    "version": "2.0.4",
+    "image": "queveai/sherpa-onnx:2.0.4",
+    "digest": "sha256:8a291dad8700f611a5193c8f6abedfa6953b42a44fb0001e2ce9cc3cf439b7d5",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-80ms-2026-06-11",
+      "revision": "88535ae65d52ba59d5234be261df60176ab848a3",
+      "format": "onnx",
+      "quantization": "ONNX in FP32"
+    }
+  ],
+  "options": [],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 13,
+    "date": "2026-12-29"
+  },
+  "note": "With Hy-MT3 1.8B for the translation, in queveai/vllm-audio:0.35.0, with --enable-prefix-caching --max-model-len 8192 --gpu-memory-utilization 0.25"
+}

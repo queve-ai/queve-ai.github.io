@@ -1,0 +1,72 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/muse-glimmer-1.5-30b/vllm-muse-glimmer-15-fp8-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Muse Glimmer 1.5 30B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 30,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "muse-glimmer-15",
+    "image": "vllm/vllm-openai:muse-glimmer-15",
+    "digest": "sha256:7c2f42c2f79cecbca77046bd57f0c61c43295b1d7d48cf63148d7b190f49940f",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B",
+      "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+      "format": "fp8",
+      "quantization": "quantized when loading"
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "131072",
+    "--reasoning-parser",
+    "muse_glimmer",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "muse_glimmer",
+    "--quantization",
+    "fp8_per_channel",
+    "--max-num-seqs",
+    "64"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072,
+    "requests": 64
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12"
+  },
+  "note": "Images: yes"
+}

@@ -1,0 +1,55 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/z-image-turbo/vllm-omni-0.34.0-bf16-defaults",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Z-Image-Turbo",
+    "kind": "image",
+    "license": "apache-2.0",
+    "parameters_b": 6.15,
+    "active_b": 6.15
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm-omni",
+    "version": "0.34.0",
+    "image": "vllm/vllm-omni",
+    "digest": "sha256:9ebe23bf849e2cc2c0d474db6fbb964ca81ba0cee912b8c21b4bd38b5d1c0791",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "Tongyi-MAI/Z-Image-Turbo",
+      "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+      "format": "bf16",
+      "size_gb": 32.9
+    }
+  ],
+  "options": [
+    "--omni"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 1,
+    "date": "2026-12-13"
+  },
+  "note": "the options by default"
+}

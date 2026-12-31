@@ -1,0 +1,71 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/bge-reranker-v2-m3/llama.cpp-v1.1.1-gguf-fp16-official",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "bge-reranker-v2-m3",
+    "kind": "reranker",
+    "license": "apache-2.0",
+    "parameters_b": 0.568,
+    "active_b": 0.568
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "v1.1.1",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1",
+    "digest": "sha256:e401af28fa80f68225d6190cec7e7d4c2743bb14cbfa0ec201a36abf12a4a620",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "gpustack/bge-reranker-v2-m3-GGUF",
+      "revision": "3093af03b1a635e67b084b1d8c03c5f5e020fd05",
+      "file": "bge-reranker-v2-m3-FP16.gguf",
+      "sha256": "5df93be121c09c43432102ad2b9569d369ccb85c209ca7583e8ccd28f0e41b88",
+      "format": "gguf",
+      "quantization": "FP16"
+    }
+  ],
+  "options": [
+    "--reranking",
+    "--gpu-layers",
+    "999",
+    "--flash-attn",
+    "on",
+    "--ctx-size",
+    "65536",
+    "--batch-size",
+    "8192",
+    "--ubatch-size",
+    "8192"
+  ],
+  "environment": {
+    "CUDA_CACHE_PATH": "/root/.cache/cuda",
+    "CUDA_CACHE_MAXSIZE": "4294967296"
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 65536
+  },
+  "measured": {
+    "figures": 5,
+    "date": "2026-12-29",
+    "memory_gb": 1.4
+  },
+  "note": "The official image. POST /v1/rerank gives the raw score, not its sigmoid: one of 0 is 0.5 in Infinity. It compiles its kernels for Volta the first time, so its cache of CUDA goes in a volume."
+}

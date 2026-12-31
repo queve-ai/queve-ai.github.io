@@ -1,0 +1,73 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/mistral-5-nano/vllm-nightly-fc695559-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Mistral 5 Nano (NemoChonk Nano 95B-A7B, preview)",
+    "kind": "llm",
+    "parameters_b": 95,
+    "active_b": 7,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "nightly-fc695559",
+    "image": "vllm/vllm-openai:nightly-fc6955592016cc3ab267446c9613936ef35e7823",
+    "digest": "sha256:5b98bd1ff3a05d6769438a24fdf2b700a6a97fd34a2981379d49f8b28c65e903",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "revision": "001e8a39c5a0559a4da5683056bcc5547f0a2a18"
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "131072",
+    "--tokenizer-mode",
+    "mistral",
+    "--config-format",
+    "mistral",
+    "--load-format",
+    "mistral",
+    "--reasoning-parser",
+    "mistral",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "mistral",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12"
+  },
+  "note": "Images: yes"
+}

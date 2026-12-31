@@ -1,0 +1,63 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/minicpm-ocr-1.0/vllm-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "MiniCPM-OCR 1.0",
+    "kind": "ocr",
+    "license": "apache-2.0",
+    "parameters_b": 1.3,
+    "active_b": 1.3
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "image": "vllm/vllm-openai",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "openbmb/MiniCPM-OCR-1.0",
+      "revision": "883ca368d17335b9ce5aa6fef4d000ef0684fcaa",
+      "format": "bf16",
+      "quantization": "window of 32K",
+      "size_gb": 2.62
+    }
+  ],
+  "options": [
+    "--trust-remote-code",
+    "--gpu-memory-utilization",
+    "0.1",
+    "--trust-request-mm-kwargs",
+    "--max-model-len",
+    "32768"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "context": 32768
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12-14"
+  },
+  "note": "0.1 of the memory"
+}

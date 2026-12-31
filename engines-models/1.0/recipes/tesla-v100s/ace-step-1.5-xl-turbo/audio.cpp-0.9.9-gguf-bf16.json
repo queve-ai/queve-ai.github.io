@@ -1,0 +1,63 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "ACE-Step 1.5 XL turbo",
+    "kind": "music",
+    "license": "mit",
+    "parameters_b": 4,
+    "active_b": 4
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "audio.cpp",
+    "version": "0.9.9",
+    "image": "ghcr.io/0xshug0/audio.cpp:0.9.9-full-cuda12",
+    "digest": "sha256:46247936bdf79043995beb96eb15fe9de46a24e47b6dc695b52e0c4c801d04e9",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "CaptainArni/audio.cpp-gguf",
+      "revision": "ac4d11eda6855ddedb16e42632e1a9376bfcfa81",
+      "file": "ACE-Step1.5-GGUF/xl-turbo/ace-step-1.5-xl-turbo-bf16.gguf",
+      "sha256": "9529c24b3b929c701b34d0eee3686c76084b99e993539802f95ed171e954ff65",
+      "format": "gguf",
+      "quantization": "BF16"
+    }
+  ],
+  "options": [
+    "server",
+    "--config",
+    "server.json"
+  ],
+  "environment": {},
+  "request": {
+    "options": {
+      "shift": "3.0",
+      "use_cot_caption": "false"
+    }
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 5,
+    "date": "2026-12-29",
+    "memory_gb": 18.0
+  },
+  "note": "In server.json, threads 4 and a model of family ace_step, task gen and mode offline. POST /v1/audio/speech with the style in input and, in options, lyrics, duration_seconds and seed, besides the two of request. Without those two, that are not its defaults, the lyrics are understood worse. Without lyrics, it is instrumental"
+}

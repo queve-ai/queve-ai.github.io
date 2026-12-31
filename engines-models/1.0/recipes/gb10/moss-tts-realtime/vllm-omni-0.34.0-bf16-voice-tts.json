@@ -1,0 +1,52 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/moss-tts-realtime/vllm-omni-0.34.0-bf16-voice-tts",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "MOSS-TTS-Realtime",
+    "kind": "tts",
+    "license": "apache-2.0",
+    "parameters_b": 1.7
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm-omni",
+    "version": "0.34.0",
+    "image": "vllm/vllm-omni:v0.34.0",
+    "digest": "sha256:9ebe23bf849e2cc2c0d474db6fbb964ca81ba0cee912b8c21b4bd38b5d1c0791",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "OpenMOSS-Team/MOSS-TTS-Realtime",
+      "revision": "42e27c5722254347ee2f0fc72bc9ef35fa14cc6f",
+      "format": "bf16"
+    }
+  ],
+  "options": [
+    "--omni"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 15,
+    "date": "2026-12-21"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/gpt-oss-20b/vllm-0.35.0-mxfp4",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "gpt-oss-20b",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 21,
+    "active_b": 3.6,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "format": "mxfp4"
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "131072",
+    "--gpu-memory-utilization",
+    "0.9",
+    "--reasoning-parser",
+    "openai_gptoss",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "openai",
+    "--enable-prefix-caching"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072
+  },
+  "measured": {
+    "figures": 9,
+    "date": "2026-12-16"
+  }
+}

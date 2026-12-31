@@ -1,0 +1,69 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/nuextract3/1cat-vllm-1.6.1-public",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "NuMind NuExtract3",
+    "kind": "extraction",
+    "license": "apache-2.0",
+    "parameters_b": 4.54,
+    "active_b": 4.54
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "1cat-vllm",
+    "version": "1.6.1",
+    "image": "queveai/vllm-volta:1.6.1",
+    "digest": "sha256:6ad419db071add51827a92cf2fe72b05ef830190f455418861fb719cac6ccfa3",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "numind/NuExtract3",
+      "revision": "c99dc8f5641b866aa0192b6ea78f84bf9f3535f1",
+      "size_gb": 9.34
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "32768",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--dtype",
+    "half",
+    "--trust-remote-code",
+    "--limit-mm-per-prompt",
+    "{\"image\": 99, \"video\": 0}",
+    "--chat-template-content-format",
+    "openai",
+    "--generation-config",
+    "vllm"
+  ],
+  "environment": {},
+  "container": {
+    "memlock": -1,
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "context": 32768
+  },
+  "measured": {
+    "figures": 1,
+    "date": "2026-12-29"
+  }
+}

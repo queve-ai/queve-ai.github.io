@@ -1,0 +1,84 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official-draft-file",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 56.8,
+    "active_b": 3,
+    "can": [
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "v1.1.1",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1",
+    "digest": "sha256:e401af28fa80f68225d6190cec7e7d4c2743bb14cbfa0ec201a36abf12a4a620",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+      "file": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "format": "gguf",
+      "quantization": "UD-IQ4_XS"
+    },
+    {
+      "role": "draft",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+      "file": "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+      "sha256": "09ee7bbed8eb6e8108c4d5eadbfb34f24e899a74ebae65a6675e7b0d660d7cf6"
+    }
+  ],
+  "options": [
+    "--flash-attn",
+    "on",
+    "--ctx-size",
+    "163840",
+    "--parallel",
+    "4",
+    "--no-kv-unified",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--jinja",
+    "--spec-draft-model",
+    "mtp-Qwen4-35B-A3B-Q8_0.gguf"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 40960,
+    "requests": 4
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-29"
+  },
+  "note": "As -official-auto-layers, with the head of MTP in its own file. With -ngl 999 it does not start: out of memory"
+}

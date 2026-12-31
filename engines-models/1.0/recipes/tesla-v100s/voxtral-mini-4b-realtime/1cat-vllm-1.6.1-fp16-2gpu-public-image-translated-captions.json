@@ -1,0 +1,71 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/voxtral-mini-4b-realtime/1cat-vllm-1.6.1-fp16-2gpu-public-image-translated-captions",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Voxtral Mini 4B Realtime 2602",
+    "kind": "stt",
+    "license": "apache-2.0",
+    "parameters_b": 4.0
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 2
+  },
+  "engine": {
+    "name": "1cat-vllm",
+    "version": "1.6.1",
+    "image": "queveai/vllm-volta:1.6.1-audio",
+    "digest": "sha256:d128b3ddcd7698db4b2adff99f47ec9fce37635182a22f4bd352655fdf28df30",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "revision": "8160ae27f7475eb76809dc4ac296817a05fc60e8",
+      "format": "fp16"
+    }
+  ],
+  "options": [
+    "--enable-prefix-caching",
+    "--tokenizer-mode",
+    "mistral",
+    "--config-format",
+    "mistral",
+    "--load-format",
+    "mistral",
+    "--compilation-config",
+    "{\"cudagraph_mode\": \"PIECEWISE\"}",
+    "--max-model-len",
+    "16384",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--dtype",
+    "half"
+  ],
+  "environment": {},
+  "container": {
+    "memlock": -1,
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 16384
+  },
+  "measured": {
+    "figures": 5,
+    "date": "2026-12-29"
+  },
+  "note": "On one GPU. On the other one, Hy-MT3 1.8B for the translation, in the same image, with --enable-prefix-caching --max-model-len 8192 --gpu-memory-utilization 0.5 --dtype half"
+}

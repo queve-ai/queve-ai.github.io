@@ -1,0 +1,59 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/lightonocr-3-0.8b/vllm-0.35.0-bf16-direct",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "LightOnOCR-3-0.8B",
+    "kind": "ocr",
+    "license": "apache-2.0",
+    "parameters_b": 0.8,
+    "active_b": 0.8
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "lightonai/LightOnOCR-3-0.8B",
+      "revision": "36d8636925327c671bd8e479c517a004f7566bd9",
+      "format": "bf16",
+      "size_gb": 1.74
+    }
+  ],
+  "options": [
+    "--trust-remote-code",
+    "--gpu-memory-utilization",
+    "0.3",
+    "--default-chat-template-kwargs",
+    "{\"enable_thinking\": false}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "measured": {
+    "figures": 1,
+    "date": "2026-12-14"
+  },
+  "note": "straight to the engine, without the adapter ocr@1 of queve"
+}

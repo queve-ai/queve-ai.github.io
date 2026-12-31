@@ -1,0 +1,54 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/qwen3-omni-30b-a3b/vllm-omni-0.34.0-bf16-voice-to-voice",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3-Omni 30B-A3B Instruct",
+    "kind": "speech_to_speech",
+    "license": "apache-2.0",
+    "parameters_b": 35.3
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm-omni",
+    "version": "0.34.0",
+    "image": "vllm/vllm-omni:v0.34.0",
+    "digest": "sha256:9ebe23bf849e2cc2c0d474db6fbb964ca81ba0cee912b8c21b4bd38b5d1c0791",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "revision": "26291f793822fb6be9555850f06dfe95f2d7e695",
+      "format": "bf16"
+    }
+  ],
+  "options": [
+    "--omni",
+    "--stage-overrides",
+    "{\"0\": {\"devices\": \"0\", \"gpu_memory_utilization\": 0.74, \"max_model_len\": 32768}, \"1\": {\"devices\": \"0\", \"gpu_memory_utilization\": 0.13}, \"2\": {\"devices\": \"0\", \"gpu_memory_utilization\": 0.07}}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-21"
+  }
+}

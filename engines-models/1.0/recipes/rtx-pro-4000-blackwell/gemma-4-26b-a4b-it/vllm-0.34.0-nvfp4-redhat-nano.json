@@ -1,0 +1,71 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Gemma 4 26B-A4B-it",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 25.8,
+    "active_b": 4,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.34.0",
+    "image": "vllm/vllm-openai:v0.34.0",
+    "digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+      "revision": "3915921bd348e2f4007df67d52eda3fc942f4bc9",
+      "format": "nvfp4",
+      "size_gb": 16.46
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "32768",
+    "--gpu-memory-utilization",
+    "0.93",
+    "--reasoning-parser",
+    "gemma4",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "gemma4",
+    "--limit-mm-per-prompt",
+    "{\"image\":4,\"video\":0,\"audio\":0}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 32768
+  },
+  "measured": {
+    "figures": 0
+  },
+  "note": "What queve-nano offers. It has no measures of its own: those of queve-nano are of weights that are not published, without images"
+}

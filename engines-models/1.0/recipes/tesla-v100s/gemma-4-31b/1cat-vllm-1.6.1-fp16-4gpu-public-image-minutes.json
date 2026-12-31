@@ -1,0 +1,67 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/gemma-4-31b/1cat-vllm-1.6.1-fp16-4gpu-public-image-minutes",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Gemma 4 31B-it",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 30.7
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 4
+  },
+  "engine": {
+    "name": "1cat-vllm",
+    "version": "1.6.1",
+    "image": "queveai/vllm-volta:1.6.1",
+    "digest": "sha256:6ad419db071add51827a92cf2fe72b05ef830190f455418861fb719cac6ccfa3",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "google/gemma-4-31B-it",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "format": "fp16"
+    }
+  ],
+  "options": [
+    "--enable-prefix-caching",
+    "--max-model-len",
+    "65536",
+    "--tensor-parallel-size",
+    "4",
+    "--max-num-seqs",
+    "16",
+    "--limit-mm-per-prompt",
+    "{\"image\":0,\"audio\":0}",
+    "--dtype",
+    "half"
+  ],
+  "environment": {},
+  "container": {
+    "memlock": -1,
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 65536,
+    "requests": 16
+  },
+  "measured": {
+    "figures": 1,
+    "date": "2026-12-29"
+  }
+}

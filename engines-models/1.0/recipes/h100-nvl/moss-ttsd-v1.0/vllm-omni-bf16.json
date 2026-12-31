@@ -1,0 +1,61 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/moss-ttsd-v1.0/vllm-omni-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "OpenMOSS MOSS-TTSD v1.0",
+    "kind": "tts",
+    "license": "apache-2.0",
+    "parameters_b": 8.36,
+    "active_b": 8.36
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm-omni",
+    "image": "vllm/vllm-omni",
+    "digest": "sha256:9ebe23bf849e2cc2c0d474db6fbb964ca81ba0cee912b8c21b4bd38b5d1c0791",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "OpenMOSS-Team/MOSS-TTSD-v1.0",
+      "revision": "0afd55a6da1d3c8207da93ca2769298d5b202ddc",
+      "format": "bf16",
+      "size_gb": 16.73
+    }
+  ],
+  "options": [
+    "--omni",
+    "--trust-remote-code",
+    "--allowed-local-media-path",
+    "/voices",
+    "--deploy-config",
+    "/usr/local/lib/python3.12/dist-packages/vllm_omni/deploy/moss_ttsd.yaml",
+    "--stage-overrides",
+    "{\"0\": {\"gpu_memory_utilization\": 0.35}, \"1\": {\"gpu_memory_utilization\": 0.1}}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "measured": {
+    "figures": 1,
+    "date": "2026-12-18"
+  },
+  "note": "It asks for two reference voices: mount their folder at /voices, and name them as file:///voices/... in ref_audio and ref_audio_2"
+}

@@ -1,0 +1,54 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/clef-flash/sglang",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Cloudflare Clef-Flash",
+    "kind": "classifier",
+    "license": "apache-2.0",
+    "parameters_b": 9.41,
+    "active_b": 9.41
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "sglang",
+    "image": "lmsysorg/sglang",
+    "digest": "sha256:73a6d2c9ff5f3c2a67a1e9bd46f6407387fe62d75fad8c30d2ddfb4194374c1c",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "Cloudflare/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "size_gb": 19.08
+    }
+  ],
+  "options": [
+    "--mem-fraction-static",
+    "0.2"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-14"
+  },
+  "note": "It is asked through POST /v1/systemone, not through chat/completions: model, state (the text) and questions; it answers with the probabilities of each question. The image is the tag dev-clef"
+}

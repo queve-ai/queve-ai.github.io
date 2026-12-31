@@ -1,0 +1,71 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-b13642-gguf-ud-iq4_xs-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 56.8,
+    "active_b": 3
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "b13642",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-b13642",
+    "digest": "sha256:e9f4ea45636bff0fee09f1f922ad8fdf8a23ed89ceb473ef3621a133cde1912c",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+      "file": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "format": "gguf",
+      "quantization": "UD-IQ4_XS"
+    }
+  ],
+  "options": [
+    "--ctx-size",
+    "163840",
+    "--parallel",
+    "4",
+    "--no-kv-unified",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--no-mmproj"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 40960,
+    "requests": 4
+  },
+  "measured": {
+    "figures": 5,
+    "date": "2026-12-29",
+    "memory_gb": 23.1
+  },
+  "note": "What queve-nano offers, measured with its exact order: docker run --gpus all -p 8080:8080 -v CACHE:/hf -e LLAMA_CACHE=/hf/llama IMAGE --host 0.0.0.0 --port 8080 --hf-repo unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS and the options. It downloads only the two files of the weights, 32 GB, and uses the head of MTP that is in them. --hf-repo takes the last revision: on 2026-12-29, b068eecc, with the same weights as this one. With -ngl 999 it does the same"
+}

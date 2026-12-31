@@ -1,0 +1,67 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/gemma-4-26b-a4b-it/vllm-0.35.0-fp8-32k-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Gemma 4 26B-A4B-it",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 25.8,
+    "active_b": 4,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic",
+      "revision": "24225d6fc3613bb4367d1b48953d2c35722c9135",
+      "format": "fp8",
+      "size_gb": 28.67
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "32768",
+    "--reasoning-parser",
+    "gemma4",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "gemma4"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 32768
+  },
+  "measured": {
+    "figures": 0
+  },
+  "note": "What queve-nano offers. It has no measures of its own: those of queve-nano are with a window of 131072"
+}

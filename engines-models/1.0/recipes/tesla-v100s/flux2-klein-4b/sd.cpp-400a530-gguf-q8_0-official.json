@@ -1,0 +1,81 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/flux2-klein-4b/sd.cpp-400a530-gguf-q8_0-official",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "FLUX.2 [klein] 4B",
+    "kind": "image",
+    "license": "apache-2.0",
+    "parameters_b": 4,
+    "active_b": 4
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "sd.cpp",
+    "version": "400a530",
+    "image": "ghcr.io/leejet/stable-diffusion.cpp:master-cuda",
+    "digest": "sha256:9e03f801d3a8f2e0953a95d026aa9c6f9d8407ecefeb6754a5e2ddb934f2d0c5",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "leejet/FLUX.2-klein-4B-GGUF",
+      "revision": "3b1f5a9dc3abb32238b053aeb3d823c30afdacbd",
+      "file": "flux-2-klein-4b-Q8_0.gguf",
+      "sha256": "0bba6951258ec8f92d51114a8fa13e66828297bfff58a738f52729b3ef66fa28",
+      "format": "gguf",
+      "quantization": "Q8_0"
+    },
+    {
+      "role": "text_encoder",
+      "repository": "unsloth/Qwen3-4B-GGUF",
+      "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+      "file": "Qwen3-4B-Q8_0.gguf",
+      "sha256": "eed555233267a33c7e8ee31682762cc7751b3f6d224039086e0e846f05fffa5d"
+    },
+    {
+      "role": "vae",
+      "repository": "black-forest-labs/FLUX.2-klein-4B",
+      "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+      "file": "vae/diffusion_pytorch_model.safetensors",
+      "sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    }
+  ],
+  "options": [
+    "--diffusion-model",
+    "flux-2-klein-4b-Q8_0.gguf",
+    "--llm",
+    "Qwen3-4B-Q8_0.gguf",
+    "--vae",
+    "diffusion_pytorch_model.safetensors",
+    "--steps",
+    "4",
+    "--cfg-scale",
+    "1.0"
+  ],
+  "environment": {
+    "CUDA_CACHE_PATH": "/cuda",
+    "CUDA_CACHE_MAXSIZE": "4294967296"
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-29",
+    "memory_gb": 15.4
+  },
+  "note": "The official image, with --entrypoint /sd-server. The tag of the image moves: use the digest. It also edits images, with POST /v1/images/edits. It compiles its kernels for Volta the first time, so its cache of CUDA goes in a volume."
+}

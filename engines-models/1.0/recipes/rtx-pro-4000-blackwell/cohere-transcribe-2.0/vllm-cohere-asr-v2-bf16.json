@@ -1,0 +1,71 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/cohere-transcribe-2.0/vllm-cohere-asr-v2-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Cohere Transcribe 2.0",
+    "kind": "stt",
+    "license": "apache-2.0",
+    "parameters_b": 2.15,
+    "active_b": 2.15
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "cohere-asr-v2",
+    "image": "vllm/vllm-openai:cohere-asr-v2",
+    "digest": "sha256:e9017cae8e0c7ef40f68fe4dd811b355a327fb88bf5d0449b9e6d5f4b3480901",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "CohereLabs/cohere-transcribe-2.0-vllm",
+      "revision": "faabecdb2427a8a7d2ea1715927cb8cf8caf4f25",
+      "format": "bf16",
+      "size_gb": 4.31
+    }
+  ],
+  "options": [
+    "--trust-remote-code",
+    "--max-num-seqs",
+    "1024",
+    "--max-num-batched-tokens",
+    "16384",
+    "--gpu-memory-utilization",
+    "0.5"
+  ],
+  "environment": {
+    "VLLM_MAX_AUDIO_CLIP_FILESIZE_MB": "700",
+    "VLLM_MAX_AUDIO_DECODE_BYTES": "536870912",
+    "VLLM_MAX_AUDIO_DECODE_DURATION_S": "4000",
+    "VLLM_MAX_AUDIO_PREPROCESS_WORKERS": "3",
+    "VLLM_USE_V2_MODEL_RUNNER": "1"
+  },
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "requests": 1024
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12-13",
+    "memory_gb": 13.4
+  },
+  "note": "0.5 of the memory"
+}
