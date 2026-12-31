@@ -1,0 +1,77 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-q4_k_m-official",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 56.8,
+    "active_b": 3,
+    "can": [
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "v1.1.1",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1",
+    "digest": "sha256:e401af28fa80f68225d6190cec7e7d4c2743bb14cbfa0ec201a36abf12a4a620",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "06c1bf24df22f0045948928730f4ac8169a81f30",
+      "file": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "format": "gguf",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "options": [
+    "--gpu-layers",
+    "999",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--ctx-size",
+    "196608",
+    "--parallel",
+    "16",
+    "--no-kv-unified",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "512",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 12288,
+    "requests": 16
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12-29"
+  },
+  "note": "The official image. It has no kernels for Volta and compiles them when it starts, so it needs its cache of CUDA in a volume, with CUDA_CACHE_PATH in it and CUDA_CACHE_MAXSIZE=4294967296: 9 s to start with it, 86 s without it"
+}

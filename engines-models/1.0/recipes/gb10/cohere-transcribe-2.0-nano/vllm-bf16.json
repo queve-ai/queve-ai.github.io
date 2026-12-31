@@ -1,0 +1,69 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/cohere-transcribe-2.0-nano/vllm-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Cohere Transcribe 2.0 Nano",
+    "kind": "stt",
+    "license": "apache-2.0",
+    "parameters_b": 0.456,
+    "active_b": 0.456
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "image": "vllm/vllm-openai",
+    "digest": "sha256:e9017cae8e0c7ef40f68fe4dd811b355a327fb88bf5d0449b9e6d5f4b3480901",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "CohereLabs/cohere-transcribe-2.0-nano-vllm",
+      "revision": "afd6933fb4202af436a027b70aa3f8cab490769c",
+      "format": "bf16",
+      "size_gb": 0.93
+    }
+  ],
+  "options": [
+    "--trust-remote-code",
+    "--max-num-seqs",
+    "1024",
+    "--max-num-batched-tokens",
+    "16384",
+    "--gpu-memory-utilization",
+    "0.12"
+  ],
+  "environment": {
+    "VLLM_MAX_AUDIO_CLIP_FILESIZE_MB": "700",
+    "VLLM_MAX_AUDIO_DECODE_BYTES": "536870912",
+    "VLLM_MAX_AUDIO_DECODE_DURATION_S": "4000",
+    "VLLM_MAX_AUDIO_PREPROCESS_WORKERS": "3",
+    "VLLM_USE_V2_MODEL_RUNNER": "1"
+  },
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "requests": 1024
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-14"
+  },
+  "note": "0.12 of the memory"
+}

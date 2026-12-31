@@ -1,0 +1,49 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-int8-560ms",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+    "kind": "stt",
+    "license": "openmdw-1.1",
+    "parameters_b": 0.6
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "sherpa-onnx",
+    "version": "2.0.4",
+    "image": "queveai/sherpa-onnx:2.0.4",
+    "digest": "sha256:8a291dad8700f611a5193c8f6abedfa6953b42a44fb0001e2ce9cc3cf439b7d5",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11",
+      "revision": "ab43d895f5985b1bbab8b6eac8607fcdc05343f3",
+      "format": "onnx",
+      "quantization": "ONNX in INT8"
+    }
+  ],
+  "options": [],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 6,
+    "date": "2026-12-29"
+  },
+  "note": "A WebSocket for each person who speaks"
+}

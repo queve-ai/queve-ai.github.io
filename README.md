@@ -5,7 +5,8 @@ What is served at <https://queve-ai.github.io/>.
 | Address | What it is |
 |---|---|
 | `/` | The home, with the last report |
-| `/engines-models/` | The page of the reports: always the last edition, and the list of all |
+| `/engines-models/` | The page of the reports: the last edition, and the list of all |
+| `/engines-models/latest/` | It opens the last edition, in the same place: `latest/#matrix` |
 | `/engines-models/1.0/` | One edition. **It is never changed:** a correction is a new edition |
 | `/engines-models/editions.json` | The list of editions, for a program |
 | `/queve-nano/` | The documentation of [queve-nano](https://github.com/queve-ai/queve-nano). It is not here: its own repository serves it |
@@ -17,5 +18,5 @@ uv run python engines-models/site/build.py <folder>   # in queve, at the tag of 
 python3 publish.py <folder>                           # here
 ```
 
-`index.html` and `engines-models/index.html` are written by `publish.py` from `templates/`: change those, and run it again without a folder.
+`index.html`, `engines-models/index.html` and `engines-models/latest/` are written by `publish.py` from `templates/`: change those, and run it again without a folder.
 Do not add a folder `queve-nano`.

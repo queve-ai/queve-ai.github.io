@@ -1,0 +1,70 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/gemma-4-12b-it/vllm-0.35.0-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Gemma 4 12B-it",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 12,
+    "active_b": 12,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "google/gemma-4-12B-it",
+      "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "format": "bf16",
+      "size_gb": 23.95
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "131072",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--reasoning-parser",
+    "gemma4",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "gemma4",
+    "--enable-prefix-caching"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072
+  },
+  "measured": {
+    "figures": 1,
+    "date": "2026-12-13"
+  }
+}

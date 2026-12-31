@@ -1,0 +1,81 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official-tiles",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Wan2.2 TI2V-5B",
+    "kind": "video",
+    "license": "apache-2.0",
+    "parameters_b": 5,
+    "active_b": 5
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "sd.cpp",
+    "version": "400a530",
+    "image": "ghcr.io/leejet/stable-diffusion.cpp:master-cuda",
+    "digest": "sha256:9e03f801d3a8f2e0953a95d026aa9c6f9d8407ecefeb6754a5e2ddb934f2d0c5",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "revision": "57437632ddd08bdcbd1508c866aa22e126ed51d2",
+      "file": "Wan2.2-TI2V-5B-Q8_0.gguf",
+      "sha256": "57bece983817ab2f957546683bb670f13be7d99022d45674840cd999a050ea8f",
+      "format": "gguf",
+      "quantization": "Q8_0"
+    },
+    {
+      "role": "text_encoder",
+      "repository": "city96/umt5-xxl-encoder-gguf",
+      "revision": "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7",
+      "file": "umt5-xxl-encoder-Q8_0.gguf",
+      "sha256": "2521d4de0bf9e1cc6549866463ceae85e4ec3239bc6063f7488810be39033bbc"
+    },
+    {
+      "role": "vae",
+      "repository": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "revision": "57437632ddd08bdcbd1508c866aa22e126ed51d2",
+      "file": "VAE/Wan2.2_VAE.safetensors",
+      "sha256": "e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156"
+    }
+  ],
+  "options": [
+    "--diffusion-model",
+    "Wan2.2-TI2V-5B-Q8_0.gguf",
+    "--t5xxl",
+    "umt5-xxl-encoder-Q8_0.gguf",
+    "--vae",
+    "Wan2.2_VAE.safetensors",
+    "--flow-shift",
+    "5.0",
+    "--vae-tiling",
+    "--temporal-tiling"
+  ],
+  "environment": {
+    "CUDA_CACHE_PATH": "/cuda",
+    "CUDA_CACHE_MAXSIZE": "4294967296"
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-29",
+    "memory_gb": 18.6
+  },
+  "note": "The official image, with --entrypoint /sd-server. It is asked through its own API, POST /sdcpp/v1/vid_gen, which gives a job. The tag of the image moves: use the digest. It compiles kernels the first time, so its cache of CUDA goes in a volume."
+}

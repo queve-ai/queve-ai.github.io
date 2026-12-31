@@ -1,0 +1,79 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-public-image-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3.6-35B-A3B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 35.95,
+    "active_b": 3,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "1cat-vllm",
+    "version": "1.6.1",
+    "image": "queveai/vllm-volta:1.6.1",
+    "digest": "sha256:6ad419db071add51827a92cf2fe72b05ef830190f455418861fb719cac6ccfa3",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "revision": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
+      "format": "nvfp4",
+      "size_gb": 23.46
+    }
+  ],
+  "options": [
+    "--dtype",
+    "half",
+    "--trust-remote-code",
+    "--language-model-only",
+    "--max-model-len",
+    "131072",
+    "--gpu-memory-utilization",
+    "0.95",
+    "--max-num-seqs",
+    "64",
+    "--max-num-batched-tokens",
+    "4096",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder"
+  ],
+  "environment": {},
+  "container": {
+    "memlock": -1,
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "context": 131072,
+    "requests": 64
+  },
+  "measured": {
+    "figures": 0
+  },
+  "note": "What queve-nano offers. It has no measures of its own: those of queve-nano are of an image built before the public one"
+}

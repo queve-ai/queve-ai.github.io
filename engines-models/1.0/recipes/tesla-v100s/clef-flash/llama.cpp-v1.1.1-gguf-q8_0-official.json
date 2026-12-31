@@ -1,0 +1,74 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/clef-flash/llama.cpp-v1.1.1-gguf-q8_0-official",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Cloudflare Clef-Flash",
+    "kind": "classifier",
+    "license": "apache-2.0",
+    "parameters_b": 9.41,
+    "active_b": 9.41,
+    "can": [
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "v1.1.1",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1",
+    "digest": "sha256:e401af28fa80f68225d6190cec7e7d4c2743bb14cbfa0ec201a36abf12a4a620",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "ggml-org/Clef-Flash-GGUF",
+      "revision": "c3d925454595d792d5333da8b35f3c09911f7568",
+      "file": "Clef-Flash-Q8_0.gguf",
+      "sha256": "25f801e2a27610b0ccc0cb1558d7eda3d7a304e34e2c4a04e3079357ff7d906e",
+      "format": "gguf",
+      "quantization": "Q8_0"
+    }
+  ],
+  "options": [
+    "--gpu-layers",
+    "999",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--parallel",
+    "16",
+    "--batch-size",
+    "4096",
+    "--ubatch-size",
+    "4096"
+  ],
+  "environment": {
+    "CUDA_CACHE_PATH": "/root/.cache/cuda",
+    "CUDA_CACHE_MAXSIZE": "4294967296"
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "requests": 16
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-29",
+    "memory_gb": 11.6
+  },
+  "note": "The official image. It is asked through POST /v1/systemone. It compiles its kernels for Volta the first time, so its cache of CUDA goes in a volume."
+}

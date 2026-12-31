@@ -1,0 +1,61 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/index-translate-9b/vllm-0.35.0-bf16-voice-translation",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Index-Translate 9B",
+    "kind": "translation",
+    "license": "apache-2.0",
+    "parameters_b": 9.7
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "queveai/vllm-audio:0.35.0",
+    "digest": "sha256:9ae5c0e40dd0f816bb13e7b2db075b1d2beb8026a597ddd0fe892ee85176c325",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "IndexTeam/Index-Translate-9B",
+      "revision": "4e06279e62352dab96bbeb6fa0579bca5e822d75",
+      "format": "bf16"
+    }
+  ],
+  "options": [
+    "--enable-prefix-caching",
+    "--max-model-len",
+    "8192"
+  ],
+  "environment": {
+    "VLLM_MAX_AUDIO_CLIP_FILESIZE_MB": "200",
+    "VLLM_MAX_AUDIO_DECODE_DURATION_S": "7200"
+  },
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 8192
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-21"
+  },
+  "note": "Measured in December 2026 with an image made apart, with the same packages and versions as this one"
+}

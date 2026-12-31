@@ -1,0 +1,73 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/qwen3.5-9b/vllm-0.34.0-fp8-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3.5-9B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 9.65,
+    "active_b": 9.65,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.34.0",
+    "image": "vllm/vllm-openai:v0.34.0",
+    "digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "RedHatAI/Qwen3.5-9B-FP8-dynamic",
+      "revision": "b7b02b9b0e128b5961be3226ce85d71cd52a94a7",
+      "format": "fp8",
+      "size_gb": 14.03
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.80",
+    "--max-num-seqs",
+    "64",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 65536,
+    "requests": 64
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12"
+  },
+  "note": "Images: yes"
+}

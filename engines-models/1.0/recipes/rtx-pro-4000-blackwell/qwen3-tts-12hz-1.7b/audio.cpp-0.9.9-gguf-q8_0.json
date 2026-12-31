@@ -1,0 +1,60 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/qwen3-tts-12hz-1.7b/audio.cpp-0.9.9-gguf-q8_0",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3-TTS-12Hz-1.7B",
+    "kind": "tts",
+    "license": "apache-2.0",
+    "parameters_b": 1.92,
+    "active_b": 1.92
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "audio.cpp",
+    "version": "0.9.9",
+    "image": "ghcr.io/0xshug0/audio.cpp:0.9.9-full-cuda12",
+    "digest": "sha256:46247936bdf79043995beb96eb15fe9de46a24e47b6dc695b52e0c4c801d04e9",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "audio-cpp/audio.cpp-gguf",
+      "revision": "b0cc520b36ebcf0434a97184224a670677379895",
+      "file": "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf",
+      "sha256": "c8ac3f94b6e73f137c0e7ecc9270bc8faec7a476ff799b87e48844d1d0987ac3",
+      "format": "gguf",
+      "quantization": "Q8_0"
+    }
+  ],
+  "options": [
+    "server",
+    "--config",
+    "server.json"
+  ],
+  "environment": {
+    "CUDA_CACHE_PATH": "/cuda",
+    "CUDA_CACHE_MAXSIZE": "4294967296"
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-29",
+    "memory_gb": 3.2
+  },
+  "note": "In server.json, threads 4 and a model of family qwen3_tts, task tts and mode offline. POST /v1/audio/speech, with the voice Vivian."
+}

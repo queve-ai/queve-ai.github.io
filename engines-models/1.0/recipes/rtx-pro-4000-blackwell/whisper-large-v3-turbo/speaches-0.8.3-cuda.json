@@ -1,0 +1,52 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/whisper-large-v3-turbo/speaches-0.8.3-cuda",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Whisper large-v3-turbo",
+    "kind": "stt",
+    "license": "mit"
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "speaches",
+    "version": "0.8.3",
+    "image": "ghcr.io/speaches-ai/speaches:0.8.3-cuda",
+    "digest": "sha256:9abc6968a883e77ead9286c38a6ccf3139dcad518b783deeebb7be2ced50e972",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "revision": "4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
+      "format": "ct2"
+    }
+  ],
+  "options": [],
+  "environment": {
+    "WHISPER__COMPUTE_TYPE": "float16",
+    "CUDA_CACHE_PATH": "/cuda",
+    "CUDA_CACHE_MAXSIZE": "4294967296"
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-29",
+    "memory_gb": 2.7
+  },
+  "note": "CTranslate2 4.5.0, which has no kernels for this GPU: the first request compiles them, and they are kept with a volume in /cuda that its user can write in. The model has to be downloaded first, with POST /v1/models/deepdml/faster-whisper-large-v3-turbo-ct2, which takes its last version"
+}

@@ -1,0 +1,71 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/nuextract3/vllm-0.35.0-bf16-mtp2",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "NuMind NuExtract3",
+    "kind": "extraction",
+    "license": "apache-2.0",
+    "parameters_b": 4.54,
+    "active_b": 4.54
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "numind/NuExtract3",
+      "revision": "c99dc8f5641b866aa0192b6ea78f84bf9f3535f1",
+      "format": "bf16",
+      "size_gb": 9.34
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "32768",
+    "--gpu-memory-utilization",
+    "0.9",
+    "--trust-remote-code",
+    "--limit-mm-per-prompt",
+    "{\"image\": 99, \"video\": 0}",
+    "--chat-template-content-format",
+    "openai",
+    "--generation-config",
+    "vllm",
+    "--speculative-config",
+    "{\"method\": \"qwen3_next_mtp\", \"num_speculative_tokens\": 2}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "context": 32768
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12-14",
+    "memory_gb": 22.6
+  },
+  "note": "MTP of 2 tokens"
+}

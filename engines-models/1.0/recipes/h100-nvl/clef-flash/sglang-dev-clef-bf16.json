@@ -1,0 +1,56 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/clef-flash/sglang-dev-clef-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Cloudflare Clef-Flash",
+    "kind": "classifier",
+    "license": "apache-2.0",
+    "parameters_b": 9.41,
+    "active_b": 9.41
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "sglang",
+    "version": "dev-clef",
+    "image": "lmsysorg/sglang",
+    "digest": "sha256:73a6d2c9ff5f3c2a67a1e9bd46f6407387fe62d75fad8c30d2ddfb4194374c1c",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "Cloudflare/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "format": "bf16",
+      "size_gb": 19.08
+    }
+  ],
+  "options": [
+    "--mem-fraction-static",
+    "0.4"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-17"
+  },
+  "note": "0.4 of the memory. It is asked through POST /v1/systemone, not through chat/completions: model, state (the text) and questions; it answers with the probabilities of each question"
+}

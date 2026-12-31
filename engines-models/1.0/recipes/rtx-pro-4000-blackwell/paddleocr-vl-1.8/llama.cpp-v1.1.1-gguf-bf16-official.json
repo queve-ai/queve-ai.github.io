@@ -1,0 +1,73 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/paddleocr-vl-1.8/llama.cpp-v1.1.1-gguf-bf16-official",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "PaddleOCR-VL-1.8",
+    "kind": "ocr",
+    "license": "apache-2.0",
+    "parameters_b": 0.9,
+    "active_b": 0.9
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "v1.1.1",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1",
+    "digest": "sha256:e401af28fa80f68225d6190cec7e7d4c2743bb14cbfa0ec201a36abf12a4a620",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+      "revision": "160d75aebaf1c56c6bd3b8b195e14d2a2b9b52a2",
+      "file": "PaddleOCR-VL-1.8-GGUF.gguf",
+      "format": "gguf",
+      "quantization": "BF16"
+    },
+    {
+      "role": "projector",
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+      "revision": "160d75aebaf1c56c6bd3b8b195e14d2a2b9b52a2",
+      "file": "PaddleOCR-VL-1.8-GGUF-mmproj.gguf",
+      "sha256": "7562bdda11508e21e988791409a01b2e65a7e7dd97d8ecd5baec475ec76ab567"
+    }
+  ],
+  "options": [
+    "--mmproj",
+    "PaddleOCR-VL-1.8-GGUF-mmproj.gguf",
+    "--temp",
+    "0",
+    "--gpu-layers",
+    "999",
+    "--parallel",
+    "8",
+    "--ctx-size",
+    "65536"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 65536,
+    "requests": 8
+  },
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-29"
+  },
+  "note": "The official image. It starts in 1 to 3 s and compiles nothing"
+}

@@ -1,0 +1,84 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 56.8,
+    "active_b": 3,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 2
+  },
+  "engine": {
+    "name": "1cat-vllm",
+    "version": "1.6.1",
+    "image": "queveai/vllm-volta:1.6.1",
+    "digest": "sha256:6ad419db071add51827a92cf2fe72b05ef830190f455418861fb719cac6ccfa3",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "format": "nvfp4",
+      "size_gb": 46.92
+    }
+  ],
+  "options": [
+    "--dtype",
+    "half",
+    "--trust-remote-code",
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "262144",
+    "--gpu-memory-utilization",
+    "0.90",
+    "--max-num-seqs",
+    "16",
+    "--max-num-batched-tokens",
+    "4096",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder",
+    "--default-chat-template-kwargs",
+    "{\"enable_thinking\":true}",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":4}"
+  ],
+  "environment": {},
+  "container": {
+    "memlock": -1,
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "limits": {
+    "context": 262144,
+    "requests": 16
+  },
+  "measured": {
+    "figures": 0
+  },
+  "note": "What queve-nano offers. It has no measures of its own: those of queve-nano are of an image built before the public one, without enable_thinking"
+}

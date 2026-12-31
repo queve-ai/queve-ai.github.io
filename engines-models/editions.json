@@ -1,0 +1,30 @@
+{
+  "format": "queve-editions/1",
+  "address": "https://queve-ai.github.io/engines-models/",
+  "editions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-31",
+      "changes": "The first edition: which engine and which model for each use case, on four GPUs, with a recipe that anyone can start",
+      "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85",
+      "gpus": {
+        "gb10": {
+          "name": "NVIDIA GB10",
+          "memory_gb": 121.6
+        },
+        "h100-nvl": {
+          "name": "NVIDIA H100 NVL",
+          "memory_gb": 94
+        },
+        "rtx-pro-4000-blackwell": {
+          "name": "NVIDIA RTX PRO 4000 Blackwell",
+          "memory_gb": 24
+        },
+        "tesla-v100s": {
+          "name": "NVIDIA Tesla V100S-PCIE-32GB",
+          "memory_gb": 32
+        }
+      }
+    }
+  ]
+}

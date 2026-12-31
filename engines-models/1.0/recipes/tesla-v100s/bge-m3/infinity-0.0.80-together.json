@@ -1,0 +1,61 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/bge-m3/infinity-0.0.80-together",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "bge-m3",
+    "kind": "embeddings",
+    "license": "mit",
+    "parameters_b": 0.568,
+    "active_b": 0.568
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "infinity",
+    "version": "0.0.80",
+    "image": "michaelf34/infinity:0.0.80",
+    "digest": "sha256:65bb78e332654e02b35997d1a044dd11a164965228801e4ec6809693e23e9426",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    }
+  ],
+  "options": [
+    "--model-id",
+    "BAAI/bge-reranker-v2-m3",
+    "--revision",
+    "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "--engine",
+    "torch",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--batch-size",
+    "32"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 4,
+    "date": "2026-12-27"
+  },
+  "note": "The two models in one process. The published image of Infinity, unchanged: its reranker gives the sigmoid of the score unless raw_scores is asked for"
+}

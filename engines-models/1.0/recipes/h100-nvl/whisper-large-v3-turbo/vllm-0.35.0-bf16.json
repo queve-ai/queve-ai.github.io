@@ -1,0 +1,64 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/whisper-large-v3-turbo/vllm-0.35.0-bf16",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Whisper large-v3-turbo",
+    "kind": "stt",
+    "license": "mit"
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "format": "bf16"
+    }
+  ],
+  "options": [
+    "--max-num-seqs",
+    "1024",
+    "--max-num-batched-tokens",
+    "16384",
+    "--gpu-memory-utilization",
+    "0.3"
+  ],
+  "environment": {
+    "VLLM_MAX_AUDIO_CLIP_FILESIZE_MB": "700",
+    "VLLM_MAX_AUDIO_DECODE_BYTES": "536870912",
+    "VLLM_MAX_AUDIO_DECODE_DURATION_S": "4000",
+    "VLLM_MAX_AUDIO_PREPROCESS_WORKERS": "3"
+  },
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "requests": 1024
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-17"
+  }
+}

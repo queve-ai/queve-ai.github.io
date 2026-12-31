@@ -1,0 +1,74 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/llama.cpp-v1.1.1-gguf-mxfp4-official",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Gemma 4 26B-A4B-it",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 25.8,
+    "active_b": 4,
+    "can": [
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "v1.1.1",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1",
+    "digest": "sha256:e401af28fa80f68225d6190cec7e7d4c2743bb14cbfa0ec201a36abf12a4a620",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+      "file": "gemma-4-26B-A4B-it-MXFP4_MOE.gguf",
+      "format": "gguf",
+      "quantization": "MXFP4_MOE"
+    }
+  ],
+  "options": [
+    "--jinja",
+    "--metrics",
+    "--gpu-layers",
+    "999",
+    "--flash-attn",
+    "on",
+    "--ctx-size",
+    "393216",
+    "--parallel",
+    "4",
+    "--ubatch-size",
+    "256",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 393216,
+    "requests": 4
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12-29"
+  }
+}

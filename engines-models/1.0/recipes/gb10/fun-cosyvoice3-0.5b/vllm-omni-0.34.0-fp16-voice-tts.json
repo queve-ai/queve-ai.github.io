@@ -1,0 +1,52 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/fun-cosyvoice3-0.5b/vllm-omni-0.34.0-fp16-voice-tts",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Fun-CosyVoice3 0.5B (2512)",
+    "kind": "tts",
+    "license": "apache-2.0"
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm-omni",
+    "version": "0.34.0",
+    "image": "vllm/vllm-omni:v0.34.0",
+    "digest": "sha256:9ebe23bf849e2cc2c0d474db6fbb964ca81ba0cee912b8c21b4bd38b5d1c0791",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "revision": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
+      "format": "fp16"
+    }
+  ],
+  "options": [
+    "--omni",
+    "--trust-remote-code"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "measured": {
+    "figures": 10,
+    "date": "2026-12-21"
+  }
+}

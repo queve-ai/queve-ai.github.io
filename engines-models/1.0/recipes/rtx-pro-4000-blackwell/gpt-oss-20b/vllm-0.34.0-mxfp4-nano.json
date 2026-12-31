@@ -1,0 +1,67 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/gpt-oss-20b/vllm-0.34.0-mxfp4-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "gpt-oss-20b",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 21,
+    "active_b": 3.6,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.34.0",
+    "image": "vllm/vllm-openai:v0.34.0",
+    "digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "format": "mxfp4"
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "131072",
+    "--reasoning-parser",
+    "openai_gptoss",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "openai"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12"
+  },
+  "note": "Images: no"
+}

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models on the GPUs</title>
+<link rel="icon" href="data:,">
+<!-- The report of engines-models/ (engines-models/site/build.py). It takes its data and its texts from data.js, and nothing from other sites: it opens as a file. In the site of queve, it asks that site for the list of editions. -->
+<style>
+/* The style of queve («Lente»), with a grayer background */
+:root {
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 18px; --radius-sm: 12px;
+  --bg: #f5f5f7; --surface: #ffffff; --surface-2: #eeeef1;
+  --ink: #1f2023; --ink-strong: #111214; --muted: #5f6068; --line: #e4e4e8; --line-strong: #cfcfd6;
+  --accent: #cb0017; --accent-dark: #a30013; --link: #a30013; --nav-active-bg: #fde8ea; --nav-active-ink: #a30013;
+  --track: #ebebef; --eyebrow: #cb0017;
+  /* One GPU, one color, in every view, by its place in the order of the data (a palette checked for color blindness, in this order) */
+  --gpu-1: #257de0; --gpu-2: #f47230; --gpu-3: #00b894; --gpu-4: #f2a600; --gpu-5: #ee7fac; --gpu-6: #008a17; --gpu-7: #6a4ce2; --gpu-8: #ec4647;
+  /* The states: colors of their own, always with an icon and a text */
+  --st-proposed: #126b32; --st-works: #37734a; --st-slow: #a3480a; --st-fails: #b23a0a; --st-gray: #63646d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --bg: #111113; --surface: #19191c; --surface-2: #222226;
+    --ink: #e6e6ea; --ink-strong: #ffffff; --muted: #a0a0aa; --line: #2c2c31; --line-strong: #3d3d44;
+    --accent: #e3263f; --accent-dark: #f0475d; --link: #ff8593; --nav-active-bg: rgba(227,38,63,.16); --nav-active-ink: #ff8593;
+    --track: #2a2a30; --eyebrow: #ff5a6e;
+    --gpu-1: #338ced; --gpu-2: #e76624; --gpu-3: #00a888; --gpu-4: #d28e05; --gpu-5: #e24d8b; --gpu-6: #0aac23; --gpu-7: #9887ef; --gpu-8: #eb6263;
+    --st-proposed: #4ade80; --st-works: #86c59a; --st-slow: #fbbf24; --st-fails: #fb923c; --st-gray: #a0a0aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111113; --surface: #19191c; --surface-2: #222226;
+  --ink: #e6e6ea; --ink-strong: #ffffff; --muted: #a0a0aa; --line: #2c2c31; --line-strong: #3d3d44;
+  --accent: #e3263f; --accent-dark: #f0475d; --link: #ff8593; --nav-active-bg: rgba(227,38,63,.16); --nav-active-ink: #ff8593;
+  --track: #2a2a30; --eyebrow: #ff5a6e;
+  --gpu-1: #338ced; --gpu-2: #e76624; --gpu-3: #00a888; --gpu-4: #d28e05; --gpu-5: #e24d8b; --gpu-6: #0aac23; --gpu-7: #9887ef; --gpu-8: #eb6263;
+  --st-proposed: #4ade80; --st-works: #86c59a; --st-slow: #fbbf24; --st-fails: #fb923c; --st-gray: #a0a0aa;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+/* Always with its bar: a short view would be wider than a long one, and what is above would move */
+html { overflow-y: scroll; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); }
+a { color: var(--link); }
+h1, h2, h3, h4 { color: var(--ink-strong); letter-spacing: -0.02em; line-height: 1.2; }
+h1 { font-weight: 800; font-size: 1.55rem; margin: 0; }
+h2 { font-size: 1.3rem; margin: 28px 0 10px; }
+h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+h4 { font-size: .95rem; margin: 14px 0 6px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+
+.newer { max-width: 1280px; margin: 16px auto 0; padding: 0 24px; font-weight: 700; }
+
+/* Header and navigation */
+header { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 12px 18px; align-items: center; flex-wrap: wrap; }
+.brand { display: flex; flex-direction: column; flex: 1; }
+.brand .eyebrow { font-size: .75rem; color: var(--eyebrow); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+/* In a row of its own, at any width */
+nav.views { display: flex; order: 1; flex: 0 0 100%; justify-content: space-between; overflow-x: auto; background: var(--surface-2); padding: 4px; border-radius: 14px; gap: 2px; }
+nav.views a { text-decoration: none; color: var(--muted); padding: 7px 10px; border-radius: 10px; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+nav.views a[aria-current="page"] { background: var(--surface); color: var(--ink-strong); box-shadow: 0 0 0 1px var(--line); }
+button, select, input { font: inherit; color: inherit; }
+.btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 22px; padding: 6px 14px; cursor: pointer; font-size: .85rem; }
+.btn:hover { border-color: var(--ink); }
+main { max-width: 1280px; margin: 0 auto; padding: 8px 24px 64px; }
+
+/* Surfaces */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.grid { display: grid; gap: 16px; }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.notice { border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius-sm); padding: 10px 14px; margin: 14px 0; }
+
+/* Cards of the GPUs */
+.gpu { position: relative; overflow: hidden; }
+.gpu::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--c); }
+.gpu h3 { margin: 4px 0 2px; }
+.gpu .fact { display: contents; } .strip .fact { display: block; }
+.gpu dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 10px 0; font-size: .88rem; }
+.gpu dt { color: var(--muted); }
+.gpu dd { margin: 0; }
+/* How the pieces fit: a recipe, with its three parts, and what comes of it */
+.flow { margin: 14px 0; font-size: .88rem; } .after-recipe { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+.piece { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; } .piece h4 { margin: 0; } .piece p { margin: 4px 0 0; }
+.piece.recipe { border: 2px solid var(--accent); background: var(--surface-2); } .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; flex: 1; }
+.piece .example { margin-top: auto; padding-top: 10px; overflow-wrap: anywhere; } .piece .example::before { content: ""; display: block; border-top: 1px dashed var(--line); margin-bottom: 8px; }
+.then { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: .8rem; } .then::after { content: "→"; font-size: 1.4rem; line-height: 1; }
+.flow > .then { margin: 6px 0; justify-content: flex-start; padding-left: 7em; } .flow > .then::after { content: "↓"; }
+@media (max-width: 800px) { .flow > .then { justify-content: center; padding: 0; } .parts, .after-recipe { grid-template-columns: 1fr; } .then::after { content: "↓"; } }
+.about-use { margin: 14px 0; } .about-use p { margin: 4px 0; } .about-use details { margin: 0; }
+.kind { margin-top: 16px; } .kind h4 { margin: 0; } .kind > p { margin: 2px 0 6px; }
+.says { margin: 0; columns: 2; column-gap: 32px; font-size: .88rem; } .says > div { break-inside: avoid; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); } .says dd { margin: 0; }
+@media (max-width: 900px) { .says { columns: 1; } .says > div { grid-template-columns: 6.5em minmax(0, 1fr); } }
+.strip { padding: 16px 20px 12px; } .strip h2 { margin: 0; } .strip p { margin: 6px 0 0; }
+.strip dl { display: flex; flex-wrap: wrap; gap: 10px 32px; } .strip .fact { min-width: 0; } .strip dt { font-size: .8rem; } .strip dd { font-weight: 600; }
+.choices { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; } .after { margin-top: 16px; }
+.choices li { break-inside: avoid; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 900px) { .choices { columns: 1; } .choices li { grid-template-columns: 6.5em minmax(0, 1fr); } }
+/* What is chosen looks the same everywhere: a row with its name and its options. Pink, the chosen one. White with a border (.btn) is a list or an action */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); font-size: .8rem; color: var(--ink); border: 1px solid transparent; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.chip:hover { border-color: var(--line-strong); }
+.chip:is([aria-pressed="true"], [aria-current="true"]) { background: var(--nav-active-bg); color: var(--nav-active-ink); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+/* Where several are chosen at once, the color of the one that is out is empty */
+.many .chip[aria-pressed="false"] { color: var(--muted); } .many .chip[aria-pressed="false"] .sw { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.option-row { display: grid; grid-template-columns: var(--name, 7em) minmax(0, 1fr); gap: 4px 6px; align-items: baseline; margin: 10px 0; } .option-row > .name { font-size: .85rem; color: var(--muted); }
+.option-row > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } @media (max-width: 900px) { .option-row { grid-template-columns: minmax(0, 1fr); } }
+input[type=checkbox] { accent-color: var(--accent); vertical-align: -2px; }
+.tag { color: var(--muted); font-size: .8rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.sw { width: 10px; height: 10px; border-radius: 3px; background: var(--c); display: inline-block; flex: none; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.filters input[type=search] { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 22px; padding: 6px 14px; min-width: 220px; }
+
+/* States */
+.st { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; font-weight: 600; color: var(--c); white-space: nowrap; }
+.st svg { width: 14px; height: 14px; flex: none; }
+
+/* List of models */
+.layout-models { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+.list { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; padding: 8px; }
+.list a { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: .9rem; }
+.list a:hover { background: var(--surface-2); }
+.list a[aria-current="true"] { background: var(--nav-active-bg); color: var(--nav-active-ink); font-weight: 600; }
+.list .group { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 12px 10px 4px; font-weight: 700; }
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--track); display: inline-block; }
+.dots i.yes { background: var(--c); }
+
+/* Charts of horizontal bars (SVG) */
+.chart { margin: 6px 0 14px; }
+.chart .title { font-weight: 700; font-size: .92rem; color: var(--ink-strong); }
+.chart .sub { font-size: .8rem; color: var(--muted); }
+svg text { fill: var(--ink); font-family: var(--font); }
+svg .axis { stroke: var(--line-strong); }
+svg .gridline { stroke: var(--line); }
+svg .label { fill: var(--muted); font-size: 12px; }
+svg .sub-label { font-size: 10px; }
+svg .value { font-size: 12px; font-weight: 600; }
+svg .mark:hover { opacity: .85; }
+.tip { position: fixed; pointer-events: none; z-index: 50; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; font-size: .82rem; max-width: 360px; box-shadow: 0 6px 24px rgba(0,0,0,.18); display: none; }
+.tip b { color: var(--ink-strong); }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 600; position: sticky; top: 0; cursor: pointer; user-select: none; }
+th:hover { color: var(--ink-strong); text-decoration: underline; }
+th[aria-sort]::after { content: " ▲"; font-size: .7em; color: var(--accent); }
+th[aria-sort="descending"]::after { content: " ▼"; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-scroll { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+details > summary { cursor: pointer; color: var(--muted); font-size: .85rem; margin: 6px 0; }
+
+/* Matrix */
+.matrix th.m { text-align: center; }
+.matrix td.c { text-align: center; }
+.matrix td.c .cell { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 110px; padding: 4px 8px; border-radius: 8px; font-size: .78rem; font-weight: 600; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; margin: 8px 0; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+
+ul.compact { margin: 6px 0; padding-left: 18px; }
+ul.compact li { margin: 2px 0; }
+.empty { color: var(--muted); font-style: italic; } .empty .btn { font-style: normal; } .axis-name { margin: 6px 0 0; padding-left: var(--left); color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .layout-models { grid-template-columns: 1fr; } .list { position: static; max-height: 320px; } .g2 { grid-template-columns: 1fr; } }
+@media print { header { position: static; } .list { display: none; } .layout-models { grid-template-columns: 1fr; } }
+
+/* What the page from the data adds */
+.intro { font-size: 1.02rem; } .intro p { margin: 8px 0; }
+.brief { display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; padding: 16px 20px 14px; } .brief h3 { font-size: 1rem; } .brief:hover { border-color: var(--c); }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 8px; z-index: 20; background: var(--surface); padding: 6px 12px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+a.btn { display: inline-block; text-decoration: none; color: var(--ink); }
+.own { display: inline-flex; vertical-align: -1px; border: 0; background: none; color: var(--muted); padding: 3px; margin: -3px 0; border-radius: 6px; cursor: help; } .own:hover, .own:focus-visible { color: var(--accent); }
+.gpu dl.wide { grid-template-columns: 1fr; gap: 0; } .gpu dl.wide dd { margin-bottom: 8px; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; } .facts dt { color: var(--muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+.lesson { font-size: .95rem; margin-top: 2px; overflow-wrap: anywhere; }
+.command { position: relative; } .command pre { background: var(--surface-2); border-radius: var(--radius-sm); padding: 14px 16px; overflow-x: auto; margin: 0; } .command .btn { position: absolute; right: 10px; top: 10px; }
+.wide-table { padding: 0; overflow-x: auto; } .wide-table table { min-width: 640px; } table.four { min-width: 900px; } table.four th { cursor: default; position: static; } table.four ul { padding-left: 14px; }
+#choice tbody th { vertical-align: top; } #choice tbody th[scope=row] { font-weight: 400; }
+tbody th { background: none; position: static; cursor: default; } tbody th:hover { text-decoration: none; }
+.tip hr { border: 0; border-top: 1px solid var(--line); } td code { overflow-wrap: anywhere; } .table-scroll td { min-width: 60px; }
+.cell { text-decoration: none; }
+.grid > *, .layout-models > * { min-width: 0; } main code { overflow-wrap: anywhere; }
+footer { max-width: 1280px; margin: 0 auto; padding: 0 24px 32px; color: var(--muted); font-size: .82rem; } footer p { margin: 4px 0; }
+select.btn { max-width: 100%; }
+@media (max-width: 900px) { header { position: static; } main { padding: 8px 14px 48px; } .bar { padding: 12px 14px; } .table-scroll table { min-width: 720px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#view" data-t="skip"></a>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <span class="eyebrow" data-t="eyebrow"></span>
+      <h1 data-t="title">Models on the GPUs</h1>
+    </div>
+    <nav class="views">
+      <a href="#summary" data-t="nav_summary"></a>
+      <a href="#introduction" data-t="nav_introduction"></a>
+      <a href="#matrix" data-t="nav_matrix"></a>
+      <a href="#gpus" data-t="nav_gpus"></a>
+      <a href="#types" data-t="nav_types"></a>
+      <a href="#models" data-t="nav_models"></a>
+      <a href="#compare" data-t="nav_compare"></a>
+      <a href="#lessons" data-t="nav_lessons"></a>
+      <a href="#problems" data-t="nav_problems"></a>
+      <a href="#sources" data-t="nav_sources"></a>
+    </nav>
+    <button class="btn" id="theme" data-t="theme"></button>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+<noscript>This page needs JavaScript. Its data are in data.js, beside it.</noscript>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.DATA, C = D.catalog;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const GPUS = D.order;
+const color = g => `var(--gpu-${GPUS.indexOf(g) + 1})`;
+const short = g => D.short[g] ?? g;
+const modelName = m => C.models[m]?.name ?? m;
+/* In the charts: engines-models/catalog.py checks that it fits and that no other model has it */
+const shortName = m => C.models[m]?.short ?? modelName(m);
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+/* ---------- Texts ---------- */
+const T = (key, words = {}) => (D.texts.ui[key] ?? key).replace(/\{(\w+)\}/g, (_, w) => words[w] ?? "");
+const word = (group, key) => D.texts[group][key] ?? key;
+const serviceName = s => word("services", s), kindName = k => word("kinds", k);
+const metricName = m => D.metrics[m]?.name ?? m;
+const methodName = m => word("methods", m);
+const less = m => !!D.metrics[m]?.less;
+const fmt = v => typeof v === "number" ? v.toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) < 1 ? 3 : Math.abs(v) < 10 ? 2 : 1 }) : esc(v);
+/* A text of the data: in English, and each «fault N» leads to what is known of it */
+const faults = html => html.replace(/\b(faults? )(\d+)( and )?(\d+)?/gi, (all, w, a, and, b) => D.faults[a] ? `<a href="#problems/${a}">${w}${a}</a>` + (and ?? "") + (b && D.faults[b] ? `<a href="#problems/${b}">${b}</a>` : b ?? "") : all);
+const said = text => text ? faults(esc(text)) : "";
+
+/* ---------- The data, joined ---------- */
+/* What a figure was measured with, when with something else it would be another figure: other recordings, another language or a text that is easier.
+   Those are not in the same chart, and their name says it. Who measured, and in which round, is not said: it changes nothing for the reader. */
+const HEARD = /(?:sentences of )?FLEURS in \w+(?:, streams of 18 min)?|sentences of FLEURS|(?:AMI|NOTSOFAR|synthetic) meetings,? in \w+/;
+const EASY = x => x.method.startsWith("nano") && x.metric === "tok_s_1";
+function testOf(x) {
+  if (/memory|failed_requests/.test(x.metric)) return "";
+  if (x.method.startsWith("nano") && x.metric === "tok_s_total") return T("test_16");
+  if (x.method.startsWith("nano") && x.metric === "priority_wait") return T("test_40");
+  const found = [/\b(es to en|en to es|text in (?:English|Spanish))\b/, HEARD].map(what => x.condition.match(what)?.[0]).filter(Boolean).join(" · ");
+  return found || ({ stt: T("test_stt"), tts: T("test_tts"), diarization: T("test_diarization") }[x.service] ?? "");
+}
+/* What would confuse in a chart, beside another one with the same name that is better measured: it is only in the tables, with its condition.
+   The speed of a very easy text, the lyrics heard through a filter that takes singing for noise, a wait measured with other loads, and a percentile that only one recipe has. */
+const aside = x => EASY(x) || (x.metric === "wer_lyrics" && x.condition.includes("behind a voice filter")) || (x.metric === "priority_wait" && !x.method.startsWith("nano")) || x.unit === "RTF p90";
+/* The condition, as it was written, and what it did not say */
+const conditionOf = x => `${UNITS[x.row.unit] ? `${x.row.unit}; ` : ""}${EASY(x) ? `${T("test_easy")}; ` : ""}${said(x.condition)}`;
+const recipeOf = (g, name) => C.recipes[g]?.[name];
+/* The same unit, written in two ways */
+const UNITS = { "RTF p50": "RTF", "% F1 micro": "%" };
+const MEASURES = GPUS.flatMap(g => (C.measures[g] ?? []).map(row => {
+  return { ...row, unit: UNITS[row.unit] ?? row.unit, gpu: g, row, model: row.recipe.split("/")[0], r: recipeOf(g, row.recipe), test: testOf(row) };
+}));
+/* What the conclusions choose to start with: the model, with that engine and, if both say it, that format */
+const isChosen = (g, s) => Object.values(C.conclusions.services).some(by => [by[g]?.first, by[g]?.public].some(name => { const r = name && recipeOf(g, name);
+  return r && name.startsWith(s.model + "/") && r.engine === s.engine && (!r.format || !s.format || r.format === s.format); }));
+const STATES = GPUS.flatMap(g => (C.states[g] ?? []).map(s => ({ ...s, gpu: g, shown: s.choice ?? (["works", "slow"].includes(s.state) && isChosen(g, s) ? "proposed" : s.state) })));
+const CITED = Object.fromEntries(Object.entries(D.evidence).map(([k, l]) => [k, l.map(([g, i]) => MEASURES.find(x => x.row === C.measures[g][i]))]));
+const CONCLUSIONS = Object.entries(C.conclusions.services).flatMap(([service, by]) => Object.entries(by).map(([gpu, c]) => ({ ...c, service, gpu })));
+const LESSONS = Object.entries(C.conclusions.lessons);
+const RECIPES = GPUS.flatMap(g => Object.entries(C.recipes[g] ?? {}).map(([name, r]) => ({ ...r, gpu: g, name, model: name.split("/")[0] })));
+const MODELS = Object.entries(C.models).map(([id, m]) => ({ id, ...m }));
+/* The types of model are the same in every view, and in the same order: those of "By model type". The kind of a model says a little more */
+const TYPE_OF_KIND = { llm: "chat", classifier: "classification", embeddings: "search", reranker: "search", speech_to_speech: "translation" }, typeOfModel = m => TYPE_OF_KIND[m.kind] ?? m.kind;
+const byType = () => { const order = [...TYPES.keys()]; return [...MODELS].sort((a, b) => order.indexOf(typeOfModel(a)) - order.indexOf(typeOfModel(b)) || a.name.localeCompare(b.name)); };
+const known = id => STATES.some(x => x.model === id) || RECIPES.some(x => x.model === id);
+
+/* ---------- Recipes: their words, their marks and their address ---------- */
+const engineOf = r => [r.engine, r.version].filter(Boolean).join(" ");
+const formatOf = r => [r.format, r.quantization].filter(Boolean).join(", ");
+const inShort = r => [formatOf(r), engineOf(r), r.gpus ? r.gpus + " GPU" + (r.gpus > 1 ? "s" : "") : ""].filter(Boolean).join(" · ");
+const recipeUrl = (g, name) => `#recipes/${g}/${name}`;
+/* What nobody else can download of a recipe: an icon that says it when it is pointed at, pressed or focused; in a window, that has no other window, its words */
+const OWN = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10.6 1.6a3.9 3.9 0 0 0-3.7 5.2L1.9 11.8a1.6 1.6 0 0 0 2.3 2.3l5-5a3.9 3.9 0 0 0 5-4.9L12 6.4 9.9 6.1 9.6 4 11.8 1.8a3.9 3.9 0 0 0-1.2-.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const ownOf = r => [r?.image_published === false && "image", r?.published === false && "weights"].filter(Boolean);
+const marks = r => { const own = ownOf(r), says = own.map(k => T(`own_${k}`)).join(" ");
+  return own.length ? ` <button type="button" class="own" aria-label="${esc(`${T("own_title")}. ${says}`)}" data-tip="${esc(`<b>${T("own_title")}</b><br>${says}`)}">${OWN}</button>` : ""; };
+const marksInWords = r => ownOf(r).map(k => ` · ${T(`${k}_unpublished`)}`).join("");
+const recipeLink = (g, name, withModel) => { const r = recipeOf(g, name), [m, n] = name.split("/");
+  return `<a href="${esc(recipeUrl(g, name))}">${withModel ? `${esc(modelName(m))} · ` : ""}${esc(withModel ? inShort(r) : n)}</a>${marks(r)}`; };
+
+/* ---------- States ---------- */
+const ICON = {
+  ok: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.5 8.2l2.2 2.2 4.8-4.8" stroke="var(--surface)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  star: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg>',
+  slow: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  no: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  none: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2"/></svg>',
+};
+/* From best to worst */
+const STATE = { proposed: ["var(--st-proposed)", ICON.star], works: ["var(--st-works)", ICON.ok], slow: ["var(--st-slow)", ICON.slow], does_not_start: ["var(--st-fails)", ICON.no],
+  does_not_fit: ["var(--st-fails)", ICON.no], no_engine: ["var(--st-fails)", ICON.no], discarded: ["var(--st-gray)", ICON.no], untested: ["var(--st-gray)", ICON.none] };
+const ORDER = Object.keys(STATE);
+const pill = s => `<span class="st" style="--c:${(STATE[s] ?? STATE.untested)[0]}">${(STATE[s] ?? STATE.untested)[1]}${esc(word("states", s))}</span>`;
+/* What was chosen or discarded says also how it went */
+const pills = s => pill(s.shown) + (s.shown !== s.state ? ` <span class="small muted">(${esc(word("states", s.state).toLowerCase())})</span>` : "");
+/* What is known of a model on a GPU, the best first; if nothing is, that nobody has tried it */
+const statesOf = (model, g) => { const l = STATES.filter(x => x.model === model && x.gpu === g).sort((a, b) => ORDER.indexOf(a.shown) - ORDER.indexOf(b.shown));
+  return l.length ? l : [{ model, gpu: g, state: "untested", shown: "untested", note: T("nobody_tried") }]; };
+const stateLine = s => `${pills(s)} <span class="small">${esc([s.format, engineOf(s), s.gpus > 1 ? s.gpus + " GPUs" : ""].filter(Boolean).join(" · "))}</span>`;
+
+/* ---------- Measures ---------- */
+/* The measure that represents each (model, GPU, service, metric) in each test: in each round, the one marked or, if there is none, the one of best value; among rounds, the best */
+const keyOf = x => [x.service, x.metric, x.unit, x.test].join("|");
+function representative(list) {
+  const pick = (its, keyIn, marked) => { const found = new Map();
+  for (const x of its) {
+    const k = keyIn(x), prev = found.get(k);
+    const better = prev && (less(x.metric) ? x.value < prev.value : x.value > prev.value);
+    if (!prev || (marked && x.best && !prev.best) || ((!marked || !!x.best === !!prev.best) && better)) found.set(k, x);
+  }
+  return [...found.values()]; };
+  const key = x => [x.model, x.gpu, keyOf(x)].join("|");
+  return pick(pick(list, x => `${x.method}|${key(x)}`, true), key, false);
+}
+const SHOWN = MEASURES.filter(x => !aside(x)), speedOf = (service, x) => x.service === service && x.metric === "tok_s_1";
+/* The speed of a chat model that was measured with real texts, and not with the chat profile, is the one of those texts */
+const CHATS = new Set(SHOWN.filter(x => speedOf("chat", x)).map(x => x.gpu + x.model)), TALKS = new Set(MEASURES.filter(x => x.service === "chat").map(x => x.gpu + x.model));
+const REP = representative([...SHOWN, ...SHOWN.filter(x => speedOf("text", x) && TALKS.has(x.gpu + x.model) && !CHATS.has(x.gpu + x.model)).map(x => ({ ...x, service: "chat" }))]);
+/* The name of a chart: with how many requests, if there is another one with the most, and of how many tasks */
+const titleOf = x => metricName(x.metric) + (x.metric === "tok_s_total" && x.test ? `, ${x.test}` : /^solved\/\d+$/.test(x.unit) ? T("of_tasks", { n: x.unit.slice(7) }) : "");
+const groupBy = (list, key) => { const m = new Map(); for (const x of list) { const k = key(x); (m.get(k) ?? m.set(k, []).get(k)).push(x); } return m; };
+const under = x => `${esc([x.unit, x.metric !== "tok_s_total" && x.test].filter(Boolean).join(" · "))}${less(x.metric) ? " · " + T("less") : ""}`;
+const figure = x => (x.bound ? esc(x.bound) + " " : "") + fmt(x.value);
+function tipOf(x) {
+  return `<b>${esc(modelName(x.model))} · ${esc(short(x.gpu))}</b><br>${esc(metricName(x.metric))}: <b>${figure(x)} ${esc(x.unit)}</b><br>${conditionOf(x)}` +
+    (x.note ? `<br><i>${esc(x.note)}</i>` : "") + `<br>${T("recipe")}: ${esc(x.recipe.split("/")[1])} (${esc(inShort(x.r))}${marksInWords(x.r)})<br><span class="muted">${esc(x.date)}</span>`;
+}
+const spoken = x => `${modelName(x.model)}, ${short(x.gpu)}: ${metricName(x.metric)}, ${figure(x)} ${x.unit}`;
+
+/* ---------- Charts of horizontal bars ---------- */
+const narrow = matchMedia("(max-width: 700px)");
+const sizes = () => narrow.matches ? { width: 340, left: 154 } : { width: 440, left: 156 };
+/* For the longest of the figures, at the right of its bar */
+const roomFor = list => Math.max(60, 14 + 7.5 * Math.max(...list.map(x => figure(x).length)));
+const lengthOf = (x, max, w) => x.value ? Math.max(3, x.value / max * w) : 0;
+/* The name of a row and, below it, what else tells it from the others */
+const rowLabel = (f, x, y) => f.sub ? `<text class="label" x="${x}" y="${y - 2}" text-anchor="end">${esc(f.label)}<tspan class="sub-label" x="${x}" dy="11">${esc(f.sub)}</tspan></text>` : `<text class="label" x="${x}" y="${y + 4}" text-anchor="end">${esc(f.label)}</text>`;
+/* rows: [{label, sub, x: the measure, color}] */
+function bars(rows) {
+  if (!rows.length) return `<p class="empty">${T("no_measures")}</p>`;
+  const { width, left } = sizes(), max = Math.max(...rows.map(f => f.x.value)) || 1, high = 26, gap = 4, w = width - left - roomFor(rows.map(f => f.x));
+  const h = rows.length * (high + gap) + 4;
+  return `<svg viewBox="0 0 ${width} ${h}" width="100%" style="max-width:${width}px" role="group">
+    <line class="axis" x1="${left}" x2="${left}" y1="0" y2="${h}"/>${rows.map((f, i) => {
+      const y = i * (high + gap) + 2, bw = lengthOf(f.x, max, w), r = Math.min(4, bw / 2);
+      return `<a class="mark" href="${esc(recipeUrl(f.x.gpu, f.x.recipe))}" aria-label="${esc(spoken(f.x))}" data-tip="${esc(tipOf(f.x))}">
+      <rect x="0" y="${y - 1}" width="${width}" height="${high + 2}" fill="transparent"/>
+      ${rowLabel(f, left - 8, y + high / 2)}
+      <path d="M${left},${y + 4} h${bw - r} a${r},${r} 0 0 1 ${r},${r} v${high - 8 - 2 * r} a${r},${r} 0 0 1 -${r},${r} h-${bw - r} z" fill="${f.color}"/>
+      <text class="value num" x="${left + bw + 6}" y="${y + high / 2 + 4}">${figure(f.x)}</text></a>`; }).join("")}</svg>`;
+}
+/* What the bars are, below them, when the chart has no title of its own: it is understood alone, also in a picture of it */
+const axisOf = x => `<p class="axis-name" style="--left:${narrow.matches ? 0 : sizes().left}px">${esc([`${metricName(x.metric)} (${x.unit})`, x.test, T(less(x.metric) ? "less" : "more")].filter(Boolean).join(" · "))}</p>`;
+const byGpu = (a, b) => GPUS.indexOf(a.gpu) - GPUS.indexOf(b.gpu);
+const byValue = (a, b) => less(a.metric) ? a.value - b.value : b.value - a.value;
+const several = x => x.r.gpus > 1 ? x.r.gpus + " GPUs" : "";
+const gpuRow = x => ({ label: short(x.gpu), sub: several(x), x, color: color(x.gpu) });
+const modelRow = x => ({ label: shortName(x.model), sub: several(x), x, color: color(x.gpu) });
+/* The charts of a service: one for each metric and test */
+const varies = (list, m = list[0]?.metric) => list.length > 1 && D.metrics[m]?.varies ? `<div class="sub">${T("conditions_vary")}: ${esc(D.metrics[m].varies.replace(/^./, c => c.toLowerCase()))}.</div>` : "";
+function chartsOf(list, order, row) {
+  return list.length ? `<div class="grid g2">${[...groupBy(list, keyOf).values()].map(l => `<div class="chart"><div class="title">${esc(titleOf(l[0]))}</div><div class="sub">${under(l[0])}</div>${varies(l)}${bars(l.sort(order).map(row))}</div>`).join("")}</div>` : "";
+}
+const gpuLegend = () => `<div class="legend">${GPUS.map(g => `<span><span class="sw" style="--c:${color(g)}"></span>${esc(short(g))}</span>`).join("")}</div>`;
+
+/* ---------- Tables ---------- */
+const scroll = (html, what) => `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(T("table_of", { what }))}">${html}</div>`;
+const heads = names => `<thead><tr>${names.map(n => `<th scope="col" tabindex="0">${n}</th>`).join("")}</tr></thead>`;
+function measuresTable(list, { model = true, gpu = true } = {}) {
+  if (!list.length) return `<p class="empty">${T("no_measures")}</p>`;
+  return scroll(`<table>${heads([
+    ...(model ? [T("model")] : []), ...(gpu ? [T("gpu")] : []), T("service"), T("metric"), T("value"), T("unit"), T("recipe"), T("condition"), T("date"), T("source")])}<tbody>${list.map(x => `<tr>
+    ${model ? `<td><a href="#models/${esc(x.model)}">${esc(modelName(x.model))}</a></td>` : ""}${gpu ? `<td><span class="sw" style="--c:${color(x.gpu)}"></span> ${esc(short(x.gpu))}</td>` : ""}
+    <td>${esc(serviceName(x.service))}</td><td>${esc(metricName(x.metric))}</td><td class="n" data-v="${x.value}">${figure(x)}</td><td>${esc(x.unit)}</td><td>${recipeLink(x.gpu, x.recipe)}</td>
+    <td>${conditionOf(x)}${x.note ? `<br><i class="muted">${said(x.note)}</i>` : ""}</td><td class="n">${esc(x.date)}</td><td class="small muted">${faults(esc(x.source))}</td></tr>`).join("")}</tbody></table>`, T("figures_all"));
+}
+/* Its rows are made when it is opened: there are hundreds */
+const later = new Map();
+function folded(title, make) { const id = "later-" + later.size; later.set(id, make); return `<details data-later="${id}"><summary>${title}</summary></details>`; }
+
+/* ---------- Conclusions ---------- */
+function evidence(list, ofLesson) {
+  return `<ul class="compact">${list.map(x => `<li>
+    ${ofLesson ? `${esc(short(x.gpu))} · ` : ""}${recipeLink(x.gpu, x.recipe, true)}<br>${esc(serviceName(x.service))}, ${esc(metricName(x.metric).replace(/^[A-Z](?![A-Z0-9])/, c => c.toLowerCase()))}: <b class="num">${figure(x)} ${esc(x.unit)}</b>
+    <span class="muted">(${conditionOf(x)}; ${esc(x.date)})</span></li>`).join("")}</ul>`;
+}
+function conclusionCard(c, title) {
+  const line = (label, html) => `<dt>${label}</dt><dd>${html}</dd>`;
+  return `<div class="card gpu small" style="--c:${color(c.gpu)}"><h3>${title}</h3><dl class="wide">
+    ${line(T("first"), c.first ? `<b>${recipeLink(c.gpu, c.first, true)}</b>` : `<b>${T("none_enough")}</b>`)}
+    ${c.public ? line(T("public"), recipeLink(c.gpu, c.public, true)) : ""}
+    ${c.others?.length ? line(T("others"), `<ul class="compact">${c.others.map(o => `<li>${recipeLink(c.gpu, o.recipe, true)}: ${said(o.when)}</li>`).join("")}</ul>`) : ""}
+    ${line(T("why"), said(c.why))}
+    ${c.not_measured ? line(T("not_measured"), said(c.not_measured)) : ""}</dl>
+    <h4>${T("evidence")}</h4>${evidence(CITED[`${c.service}/${c.gpu}`])}<p class="muted">${T("decided", { date: esc(c.date) })}</p></div>`;
+}
+const conclusionOf = (service, g) => CONCLUSIONS.find(c => c.service === service && c.gpu === g);
+const lessonCard = ([name, l], i) => `<div class="card small" id="lesson-${esc(name)}"><div class="muted">${i + 1}</div><p class="lesson">${said(l.lesson)}</p>
+  <details><summary>${T("evidence")}</summary>${evidence(CITED[name], true)}</details></div>`;
+const viewLessons = () => `<h2>${T("lessons")}</h2><p class="small muted">${T("lessons_sub")}</p><div class="grid g2">${LESSONS.map(lessonCard).join("")}</div>`;
+/* A type of model may have several use cases, and the best model is not the same for all of them. A type that is not here has one, itself */
+const USES_OF = { chat: ["chat", "rag", "agents", "documents", "vision", "minutes", "live_minutes"], stt: ["stt", "captions"], translation: ["translation", "translated_captions", "voice_translation"] };
+/* General tests of a type of model, that are of no use case */
+const TESTS_OF = { chat: ["quality", "languages", "text"] };
+const typeOf = use => Object.keys(USES_OF).find(t => USES_OF[t].includes(use) || TESTS_OF[t]?.includes(use)) ?? use;
+// The use cases with a conclusion, by their type, in the order of the conclusions; and all of them, with those measured without one.
+const TYPES = groupBy(Object.keys(C.conclusions.services), typeOf), USES = [...TYPES.values()].flat(), MEASURED = [...new Set([...[...TYPES].flatMap(([type, uses]) => [...uses, ...(TESTS_OF[type] ?? [])]), ...Object.keys(D.texts.services)])];
+// The first use case of a type has its name: beside the others, what it is.
+const useName = use => USES_OF[use] ? T("use_" + use) : serviceName(use);
+const wholeName = use => { const type = typeOf(use); return type !== use || TYPES.get(type)?.length > 1 ? `${serviceName(type)} · ${useName(use)}` : serviceName(use); };
+/* A row to choose in: its name and its options. The label of a list already names it */
+const optionRow = (id, name, html, many = false) => `<div class="option-row${many ? " many" : ""}" id="${id}" ${name.startsWith("<label") ? "" : `role="group" aria-labelledby="${id}-name"`}><span class="name" id="${id}-name">${name}</span><div>${html}</div></div>`;
+const swatch = g => `<span class="sw" style="--c:${color(g)}"></span>`;
+/* The types of model and, below, the use cases of the one that is open and its general tests: the same in every view that has them */
+function typeChips(uses, current, to, before = "") {
+  const type = current && typeOf(current), its = uses.filter(u => typeOf(u) === type), tests = its.filter(u => TESTS_OF[type]?.includes(u)), cases = its.filter(u => !tests.includes(u));
+  const chip = (use, name, on) => `<a class="chip" href="${esc(to(use))}" ${on ? 'aria-current="true"' : ""}>${esc(name)}</a>`;
+  const row = (id, name, list) => list.length ? optionRow(id, name, list.map(u => chip(u, useName(u), u === current)).join("")) : "";
+  return `${optionRow("type", T("type"), before + [...groupBy(uses, typeOf)].map(([t, l]) => chip(l[0], serviceName(t), t === type)).join(""))}
+    ${row("uses", T("service"), its.length > 1 ? cases : [])}${row("tests", T("general_tests"), tests)}`;
+}
+/* What to choose: a row for each use case, all in sight, and a column for each GPU */
+function choiceTable() {
+  const cell = (t, g) => { const c = conclusionOf(t, g), name = c?.first && modelName(c.first.split("/")[0]);
+    return `<td>${name ? `<a href="${esc(recipeUrl(g, c.first))}">${esc(name)}</a>` : `<span class="muted">${T(c ? "none_enough" : "not_concluded")}</span>`}</td>`; };
+  return `<div class="card wide-table" tabindex="0" role="region" aria-label="${T("which_model")}"><table class="four" id="choice"><thead><tr><th scope="col"><a href="#introduction/kinds">${T("type")}</a></th><th scope="col"><a href="#introduction/kinds">${T("service")}</a></th>${GPUS.map(g =>
+      `<th scope="col"><span class="sw" style="--c:${color(g)}"></span> <a href="#gpus/${esc(g)}">${esc(short(g))}</a></th>`).join("")}</tr></thead>
+    ${[...TYPES].map(([type, uses]) => `<tbody>${uses.map((use, i) => `<tr>${i ? "" : `<th scope="rowgroup" rowspan="${uses.length}"><a href="#types/${esc(type)}">${esc(serviceName(type))}</a></th>`}
+      ${uses.length > 1 ? `<th scope="row"><a href="#types/${esc(use)}">${esc(useName(use))}</a></th>` : "<td></td>"}${GPUS.map(g => cell(use, g)).join("")}</tr>`).join("")}</tbody>`).join("")}</table></div>`;
+}
+
+/* ---------- The edition: what to cite ---------- */
+const EDITION = D.version.editions[0];
+const editionLine = () => EDITION ? T(D.version.draft ? "edition_draft" : "edition", { version: esc(EDITION.version), date: esc(EDITION.date) }) : T("edition_none");
+const addressOf = e => `${D.version.site}${e.version}/`;
+const cite = e => T("cite_text", { version: esc(e.version), date: esc(e.date), url: esc(addressOf(e)) });
+const editions = () => D.version.editions.length ? `<p class="small"><b>${T("cite")}</b> ${cite(EDITION)}</p>` + scroll(`<table>${heads([T("version_of"), T("edition_date"), T("edition_changes")])}<tbody>${D.version.editions.map(e =>
+  `<tr><td><a href="${esc(addressOf(e))}">${esc(e.version)}</a></td><td>${esc(e.date)}</td><td class="wrap">${esc(e.changes)}</td></tr>`).join("")}</tbody></table>`, T("version")) : "";
+
+/* ---------- View: summary ---------- */
+const architectureOf = q => `${esc(q.architecture)} (${q.architecture_year})`;
+const releasedOf = q => { const years = +D.version.measured.slice(0, 4) - q.released; return `${q.released} (${T(years === 1 ? "year_old" : "years_old", { n: years })})`; };
+const factsOf = g => { const q = C.gpus[g], lacking = D.rules[g].filter(n => C.rules[n].type === "format").map(n => C.rules[n].format.toUpperCase());
+  return [["architecture", architectureOf(q)], ["released", releasedOf(q)], ["memory", `${fmt(q.memory_gb)} GB${q.unified ? `, ${T("unified")}` : ""}`], ["bandwidth", `${fmt(q.bandwidth_gb_s / 1000)} TB/s`],
+    ["generation", esc(q.sm)], ["formats", lacking.length ? esc(lacking.join(", ")) : T("formats_none")]]
+    .map(([name, value]) => `<div class="fact"><dt>${T(name)}</dt><dd class="num">${value}</dd></div>`).join(""); };
+/* First why there is a study, then the GPUs, which decide all the rest, and then what to choose for each one */
+const COUNTS = { gpus: GPUS.length, measures: fmt(MEASURES.length), recipes: RECIPES.length, models: MODELS.length };
+function viewSummary() {
+  const cards = GPUS.map(g => { const q = C.gpus[g];
+    return `<a class="card gpu brief" style="--c:${color(g)}" href="#gpus/${esc(g)}"><h3>${esc(q.name)}</h3>
+      <span>${T("architecture")}: <b>${architectureOf(q)}</b></span><span class="num">${T("released")}: <b>${releasedOf(q)}</b></span>
+      <span class="num">${T("memory")}: <b>${fmt(q.memory_gb)} GB</b>${q.unified ? `, ${T("unified")}` : ""}</span><span class="num">${T("bandwidth")}: <b>${fmt(q.bandwidth_gb_s / 1000)} TB/s</b></span>${q.support ? `<span class="small muted">${esc(q.support)}</span>` : ""}</a>`; }).join("");
+  return `<p class="small" id="edition"><b>${editionLine()}</b> <a href="#sources/version">${T("edition_more")}</a></p>
+  <div class="intro"><p>${T("intro_why")}</p><p>${T("intro_again")} <a href="#introduction">${T("intro_more")}</a></p></div>
+  <h2>${T("the_gpus")}</h2><p class="small muted">${T("the_gpus_sub")}</p><div class="grid g4">${cards}</div>
+  <h2>${T("which_model")}</h2><p class="small muted">${T("which_model_sub")}</p>${choiceTable()}
+  <p class="filters"><a class="btn" href="#models">${T("want_model")}</a><a class="btn" href="#problems">${T("what_fails")}</a></p>
+  <h2>${T("what_decides")}</h2>
+  <div class="grid g2">
+    <div class="card"><div class="chart"><div class="title">${T("memory_bandwidth")}</div><div class="sub">${T("memory_bandwidth_sub")}</div>${memoryChart()}</div></div>
+    <div class="card small"><ul class="compact">${["bandwidth", "formats", "reading", "slots", "software"].map(k => `<li>${T("decides_" + k)}</li>`).join("")}</ul></div>
+  </div>`;
+}
+/* ---------- View: why there is a study, and how to read it ---------- */
+/* The words that the report uses, with what joins them, in the example of the first recommendation: that of the data, not one written here */
+function piecesCard() {
+  const g = GPUS.find(q => conclusionOf("chat", q)?.first), its = conclusionOf("chat", g), name = its.first, r = recipeOf(g, name), service = `<a href="#gpus/${esc(g)}/chat">${esc(serviceName("chat"))}</a>`;
+  const seen = its.evidence.filter(x => x.recipe === name).map(x => MEASURES.find(m => m.gpu === g && m.recipe === name && `${m.service}/${m.metric}` === x.measure)).find(Boolean);
+  const box = (k, example, more = "") => `<div class="piece ${k}"><h4>${T("piece_" + k)}</h4><p>${T(`piece_${k}_text`, { engines: new Set(RECIPES.map(x => x.engine)).size })}</p>${more}<p class="example">${example}</p></div>`;
+  const then = k => `<div class="then"><span>${T("then_" + k)}</span></div>`;
+  return `<section class="card" id="pieces" tabindex="-1"><h3 style="margin-top:0">${T("pieces")}</h3><p>${T("pieces_text")}</p>
+    <div class="flow"><div class="piece recipe"><h4>${T("piece_recipe")}</h4><p>${T("piece_recipe_text")}</p>
+        <div class="parts">${box("weights", `<a href="#models/${esc(name.split("/")[0])}">${esc(modelName(name.split("/")[0]))}</a><br><code>${esc(r.model)}</code>`)}${box("engine", `${esc(engineOf(r))}<br><code>${esc(r.image)}</code>`)}${box("options", `<code>${esc(r.options.split(" --")[0])}</code>`)}</div></div>
+      ${then("start")}<div class="after-recipe">${box("gpu", `<a href="#gpus/${esc(g)}">${esc(short(g))}</a>`)}${then("measure")}${box("figures", seen ? `${esc(metricName(seen.metric))}: <b>${figure(seen)}</b>` : "")}${then("compare")}${box("choice", `${service}: <b>${esc(modelName(name.split("/")[0]))}</b>`)}</div></div>
+    <p class="small muted">${T("pieces_example", { service, gpu: `<a href="#gpus/${esc(g)}">${esc(short(g))}</a>`, recipe: `<a href="${esc(recipeUrl(g, name))}">${T("pieces_whole")}</a>` })}</p>
+    <p class="small" id="own"><span class="muted">${OWN}</span> ${T("own_text", { n: fmt(RECIPES.filter(x => ownOf(x).length).length), recipes: fmt(RECIPES.length) })}</p></section>`;
+}
+/* What a use case is, where it is chosen: in a sentence, and the rest for whoever asks for it */
+const aboutUse = use => { const type = typeOf(use);
+  if (D.texts.tests_say[use]) return `<div class="about-use"><p><b>${esc(wholeName(use))}.</b> ${word("tests_say", use)}</p></div>`;
+  return D.texts.uses_say[use] ? `<div class="about-use"><p><b>${esc(wholeName(use))}.</b> ${word("uses_say", use)}</p>
+    <details><summary>${T("learn_more")}</summary><p>${word("uses_more", use)}</p>${D.texts.types_say[type] ? `<p>${word("types_say", type)}</p>` : ""}<p><a href="#introduction/kinds">${T("kinds_more")}</a></p></details></div>` : ""; };
+/* What each type of model does, and each of its use cases: all of those that the tables name */
+const typesCard = () => `<section class="card" id="kinds" tabindex="-1"><h3 style="margin-top:0">${T("kinds_title")}</h3><p>${T("kinds_text")}</p>
+    ${[...TYPES].filter(([, uses]) => uses.length > 1).map(([type, uses]) => `<div class="kind"><h4><a href="#types/${esc(type)}">${esc(serviceName(type))}</a></h4><p>${word("types_say", type)}</p>
+      <dl class="says">${uses.map(use => `<div><dt><a href="#types/${esc(use)}">${esc(useName(use))}</a></dt><dd>${word("uses_say", use)}</dd></div>`).join("")}</dl></div>`).join("")}
+    <div class="kind"><h4>${T("kinds_single")}</h4><dl class="says">${[...TYPES].filter(([, uses]) => uses.length === 1).map(([type]) => `<div><dt><a href="#types/${esc(type)}">${esc(serviceName(type))}</a></dt><dd>${word("uses_say", type)}</dd></div>`).join("")}</dl></div></section>`;
+function viewIntroduction() {
+  const dates = MEASURES.map(x => x.date).sort(), words = { ...COUNTS, names: GPUS.map(g => `<a href="#gpus/${esc(g)}">${esc(C.gpus[g].name)}</a>`).join(", "), to: esc(dates.at(-1)) };
+  const part = (k, html) => `<section class="card"><h3 style="margin-top:0">${T("about_" + k)}</h3>${html}</section>`;
+  const parts = names => names.map(k => part(k, `<p>${T(`about_${k}_text`, words)}</p>`)).join("");
+  return `<h2>${T("about_title")}</h2><div class="grid g2">${parts(["why", "what"])}</div><div class="grid after">${piecesCard()}${typesCard()}</div><div class="grid g2 after">${parts(["choice", "again", "limits"])}
+    ${part("read", `<ul class="compact">${["matrix", "gpus", "types", "models", "compare", "lessons", "problems", "sources"].map(v => `<li><a href="#${v}">${T("nav_" + v)}</a>: ${T("read_" + v)}</li>`).join("")}</ul>`)}</div>`;
+}
+function memoryChart() {
+  const W = narrow.matches ? 340 : 520, H = 300, L = 56, R = 20, TOP = 14, B = 44;
+  const mem = g => C.gpus[g].memory_gb, tbs = g => C.gpus[g].bandwidth_gb_s / 1000;
+  const xmax = Math.max(...GPUS.map(mem)) * 1.07, ymax = Math.max(...GPUS.map(tbs)) * 1.08;
+  const X = v => L + v / xmax * (W - L - R), Y = v => H - B - v / ymax * (H - TOP - B);
+  let g = "";
+  for (let v = 0; v <= ymax; v++) g += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="label" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let v = 0; v <= xmax; v += 30) g += `<text class="label" x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${v}</text>`;
+  g += `<text class="label" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">${T("axis_memory")}</text><text class="label" transform="translate(14 ${(TOP + H - B) / 2}) rotate(-90)" text-anchor="middle">${T("axis_bandwidth")}</text>`;
+  const points = GPUS.map(q => { const right = X(mem(q)) > W - 130;
+    return `<g data-tip="${esc(`<b>${esc(C.gpus[q].name)}</b><br>${fmt(mem(q))} GB<br>${fmt(tbs(q))} TB/s`)}"><circle cx="${X(mem(q))}" cy="${Y(tbs(q))}" r="8" fill="${color(q)}" stroke="var(--surface)" stroke-width="2"/>
+      <text x="${X(mem(q)) + (right ? -12 : 12)}" y="${Y(tbs(q)) + 4}" text-anchor="${right ? "end" : "start"}" style="font-size:12px;font-weight:600">${esc(short(q))}</text></g>`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${T("memory_bandwidth")}: ${GPUS.map(q => `${esc(short(q))}, ${fmt(mem(q))} GB, ${fmt(tbs(q))} TB/s`).join("; ")}">${g}<line class="axis" x1="${L}" x2="${L}" y1="${TOP}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>${points}</svg>`;
+}
+
+/* ---------- View: by model ---------- */
+const modelFilter = { type: "all", text: "", known: true };
+function viewModels(id) {
+  const all = byType(), types = [...new Set(all.map(typeOfModel))];
+  const visible = all.filter(m => (modelFilter.type === "all" || typeOfModel(m) === modelFilter.type) && (!modelFilter.known || known(m.id)) && (m.name + " " + m.id).toLowerCase().includes(modelFilter.text.toLowerCase()));
+  if (!id && visible.length) id = visible[0].id;
+  const list = [...groupBy(visible, typeOfModel)].map(([k, l]) => `<div class="group">${esc(serviceName(k))}</div>` + l.map(m => {
+    const dots = GPUS.map(g => { const s = statesOf(m.id, g)[0]?.shown;
+      return `<i class="${["proposed", "works", "slow"].includes(s) ? "yes" : ""}" style="--c:${color(g)}" title="${esc(short(g))}: ${esc(s ? word("states", s) : T("no_data"))}"></i>`; }).join("");
+    return `<a href="#models/${esc(m.id)}" ${m.id === id ? 'aria-current="true"' : ""}><span>${esc(m.name)}</span><span class="dots">${dots}</span></a>`; }).join("")).join("");
+  return `${optionRow("type", T("type"), ["all", ...types].map(k => `<button class="chip" data-mtype="${esc(k)}" aria-pressed="${modelFilter.type === k}">${k === "all" ? T("all") : esc(serviceName(k))}</button>`).join(""))}
+    <div class="filters">
+      <input type="search" id="search" placeholder="${T("search_model")}" aria-label="${T("search_model")}" value="${esc(modelFilter.text)}">
+      <label class="small"><input type="checkbox" id="known" ${modelFilter.known ? "checked" : ""}> ${T("only_known")}</label>
+    </div>
+    <div class="layout-models"><nav class="card list" aria-label="${T("nav_models")}">${list || `<p class="empty">${T("no_model")}</p>`}</nav>
+    <div>${id ? modelPage(id) : ""}</div></div>`;
+}
+const weightsLink = (repository, revision) => `<a href="https://huggingface.co/${esc(repository)}${revision ? `/tree/${esc(revision)}` : ""}" rel="noreferrer"><code>${esc(repository)}</code></a>`;
+function recipesTable(list, { model = false } = {}) {
+  return scroll(`<table>${heads([...(model ? [T("model")] : []), T("recipe"), T("format_engine"), T("options"), T("command"), T("measures_n")])}<tbody>${list.map(r => { const lacking = D.lacks[r.gpu][r.name];
+    return `<tr>${model ? `<td><a href="#models/${esc(r.model)}">${esc(modelName(r.model))}</a></td>` : ""}<td>${recipeLink(r.gpu, r.name)}</td><td class="small">${esc(inShort(r))}</td>
+      <td class="small"><code>${r.options === undefined ? "—" : esc(r.options)}</code>${r.partial ? ` <span class="muted">(${T("partial")})</span>` : ""}</td>
+      <td class="small">${lacking ? `<span class="muted">${T("lacks_n", { what: lacking.map(k => esc(word("lacks", k))).join(", ") })}</span>` : `<a href="${esc(recipeUrl(r.gpu, r.name))}">${T("whole")}</a>`}</td>
+      <td class="n">${MEASURES.filter(x => x.gpu === r.gpu && x.recipe === r.name).length}</td></tr>`; }).join("")}</tbody></table>`, T("how_start"));
+}
+const wholeFirst = (a, b) => (D.lacks[a.gpu][a.name]?.length ?? 0) - (D.lacks[b.gpu][b.name]?.length ?? 0);
+function modelPage(id) {
+  const m = C.models[id]; if (!m) return `<p class="empty">${T("not_here")}</p>`;
+  const measures = MEASURES.filter(x => x.model === id);
+  const where = GPUS.map(g => { const l = statesOf(id, g), chosen = CONCLUSIONS.filter(c => c.gpu === g && [c.first, c.public].some(r => r?.startsWith(id + "/")));
+    return `<div class="card gpu" style="--c:${color(g)};padding:12px 14px"><div class="small muted">${esc(short(g))}</div>
+      ${l.map(s => `<div style="margin:6px 0">${stateLine(s)}${s.note ? `<div class="small muted">${said(s.note)}</div>` : ""}</div>`).join("")}
+      ${chosen.length ? `<div class="small"><b>${T("chosen_for")}:</b> ${chosen.map(c => `<a href="#gpus/${esc(g)}/${esc(c.service)}">${esc(serviceName(c.service))}</a>`).join(", ")}</div>` : ""}</div>`; }).join("");
+  const charts = [...groupBy(REP.filter(x => x.model === id), x => x.service)].map(([s, l]) => `<h3>${esc(serviceName(s))}</h3>${chartsOf(l, byGpu, gpuRow)}`).join("");
+  const size = m.parameters_b ? T("parameters_of", { total: fmt(m.parameters_b) }) + (m.active_b && m.active_b !== m.parameters_b ? ", " + T("active_of", { active: fmt(m.active_b) }) : "") : "—";
+  const recipes = GPUS.map(g => RECIPES.filter(r => r.gpu === g && r.model === id)).filter(l => l.length);
+  return `<div class="card">
+    <div class="small muted">${esc(kindName(m.kind))}</div><h2 style="margin:2px 0 8px">${esc(m.name)}</h2>
+    <p class="small">${[...new Set(measures.map(x => x.service))].map(s => `<span class="tag">${esc(serviceName(s))}</span>`).join(" ")}</p>
+    <dl class="small facts"><dt>${T("parameters")}</dt><dd>${size}</dd><dt>${T("license")}</dt><dd>${esc(m.license ?? T("unknown"))}</dd>
+      ${m.weights?.length ? `<dt>${T("weights")}</dt><dd>${m.weights.map(w => `${w.repository ? weightsLink(w.repository, w.revision) : ""} <span class="muted">${[w.format, w.variant].filter(Boolean).map(esc).join(", ")}${w.size_gb ? ` (${fmt(w.size_gb)} GB)` : ""}${w.official ? `, ${T("official")}` : ""}</span>`).join("<br>")}</dd>` : ""}
+    </dl>${m.note ? `<p class="small">${said(m.note)}</p>` : ""}</div>
+    <h3>${T("where")}</h3><div class="grid g4">${where}</div>
+    <h3>${T("how_start")}</h3><p class="small muted">${T("how_start_sub")}</p>
+    ${recipes.map(l => `<h4><span class="sw" style="--c:${color(l[0].gpu)}"></span> ${esc(short(l[0].gpu))}</h4>${recipesTable(l.sort(wholeFirst))}`).join("") || `<p class="empty">${T("nothing")}</p>`}
+    ${gpuLegend()}
+    ${charts || `<p class="empty">${T("no_measures")}</p>`}
+    ${measures.length ? folded(T("all_measures", { name: esc(m.name), n: measures.length }), () => measuresTable(measures, { model: false })) : ""}`;
+}
+
+/* ---------- View: a recipe ---------- */
+function viewRecipe(g, model, name) {
+  const key = `${model}/${name}`, r = recipeOf(g, key);
+  if (!r) return `<h2>${T("recipe_title")}</h2><p class="empty">${T("not_here")}</p>`;
+  const lacking = D.lacks[g][key], cmd = D.commands[g]?.[key], measures = MEASURES.filter(x => x.gpu === g && x.recipe === key);
+  const whole = Object.keys(D.commands[g] ?? {}).filter(n => n.startsWith(model + "/")), chosen = CONCLUSIONS.filter(c => c.gpu === g && [c.first, c.public, ...(c.others ?? []).map(o => o.recipe)].includes(key));
+  const row = (label, html) => `<dt>${label}</dt><dd>${html}</dd>`, or = v => v === undefined ? `<span class="muted">${T("unknown")}</span>` : `<code>${esc(v)}</code>`;
+  const asData = D.recipe_files[g][key] ? `<details><summary>${T("json_title")}</summary><p>${T("json_sub", { file: esc(`recipes/${g}/${key}.json`) })}</p><div class="command"><pre tabindex="0">${esc(JSON.stringify(D.recipe_files[g][key], null, 2))}</pre><button class="btn">${T("copy")}</button></div></details>` : "";
+  // A draft has no address: what it says still changes.
+  const address = D.recipe_files[g][key] && EDITION && !D.version.draft ? `<div class="card small" id="address"><p><b>${T("address_title")}.</b> ${T("address_sub")}</p>
+        <div class="command"><pre tabindex="0">${esc(`${addressOf(EDITION)}recipes/${g}/${key}.json`)}</pre><button class="btn">${T("copy")}</button></div></div>` : "";
+  return `<div class="card gpu" style="--c:${color(g)}"><div class="small muted">${T("recipe_title")} · <a href="#gpus/${esc(g)}">${esc(C.gpus[g].name)}</a></div>
+      <h2 style="margin:2px 0 8px"><a href="#models/${esc(model)}">${esc(modelName(model))}</a> · ${esc(name)}</h2>${marks(r)}
+      <dl class="small facts">${row(T("engine"), esc(engineOf(r)))}${row(T("image"), or(r.image))}${row(T("digest"), or(r.digest))}
+        ${row(T("weights"), r.model ? weightsLink(r.model, r.revision) : or())}${row(T("revision"), or(r.revision))}${r.file ? row(T("file"), or(r.file)) : ""}
+        ${row(T("format"), r.format || r.quantization ? `${esc(formatOf(r))}` : or())}${row(T("gpus"), r.gpus)}
+        ${row(T("options"), r.options === "" ? T("no_options") : or(r.options) + (r.partial ? ` <span class="muted">(${T("partial")})</span>` : ""))}
+        ${r.environment ? row(T("environment"), Object.entries(r.environment).map(([k, v]) => `<code>${esc(k)}=${esc(v)}</code>`).join("<br>")) : ""}
+        ${r.request ? row(T("request"), `<code>${esc(JSON.stringify(r.request))}</code>`) : ""}
+        ${r.note ? row(T("note"), said(r.note)) : ""}
+        ${chosen.length ? row(T("chosen_for"), chosen.map(c => `<a href="#gpus/${esc(g)}/${esc(c.service)}">${esc(serviceName(c.service))}</a>`).join(", ")) : ""}</dl></div>
+    <h3>${T("how_start")}</h3>${address}${cmd ? `<div class="card small"><p>${T("command_sub")}${r.note ? ` <b>${T("command_note")}</b>` : ""}</p>
+        <div class="command"><pre tabindex="0" id="command">${esc(cmd)}</pre><button class="btn">${T("copy")}</button></div>
+        ${r.engine === "llama.cpp" ? `<p>${T("command_llama", { file: esc(r.file), revision: esc(r.revision) })}</p>` : ""}${r.engine === "vllm-omni" ? `<p>${T("command_omni")}</p>` : ""}${/"model":/.test(r.options) ? `<p>${T("command_draft")}</p>` : ""}
+        ${asData}</div>`
+      : `<div class="card small"><p>${T("no_command")}</p><ul class="compact">${lacking.map(k => `<li>${esc(word("lacks", k))}</li>`).join("")}</ul>
+        ${whole.length ? `<p>${T("whole_others")}</p><ul class="compact">${whole.map(n => `<li>${recipeLink(g, n)}</li>`).join("")}</ul>` : `<p>${T("whole_none")}</p>`}${asData}</div>`}
+    <h3>${measures.length ? T("recipe_measures", { n: measures.length }) : T("measures_n")}</h3>${measures.length ? measuresTable(measures, { model: false, gpu: false }) : `<p class="empty">${T("recipe_no_measures")}</p>`}`;
+}
+
+/* ---------- View: by GPU ---------- */
+const enginesOf = g => { const l = RECIPES.filter(r => r.gpu === g), by = [...groupBy(l, r => r.engine)].sort((a, b) => b[1].length - a[1].length);
+  return `<ul class="compact">${by.map(([e, its]) => `<li><b>${esc(e)}</b> ${esc([...new Set(its.map(r => r.version).filter(Boolean))].join(", "))} <span class="muted">(${its.length === 1 ? T("one_recipe") : T("n_recipes", { n: its.length })})</span></li>`).join("")}</ul>`; };
+const ruleItems = g => D.rules[g].map(n => `<li>${said(C.rules[n].reason)}${C.rules[n].fault ? ` (<a href="#problems/${C.rules[n].fault}">${T("fault_n", { n: C.rules[n].fault })}</a>)` : ""}</li>`).join("");
+const rulesOf = g => `<ul class="compact">${ruleItems(g)}</ul>`;
+/* With the faults of the GPU itself: those of one model are said where that model is */
+const toKnow = g => [...new Set([...(C.gpus[g].to_know ?? []), ...Object.values(D.faults).filter(f => !f.rules.length).flatMap(f => f.said.filter(s => s.gpu === g && !s.model).map(s => s.text))])];
+/* What the GPU is, in a strip: what follows is seen without moving the page */
+const stripOf = (g, last = "") => `<div class="card gpu strip" style="--c:${color(g)}"><h2>${esc(C.gpus[g].name)}</h2><dl>${factsOf(g)}</dl>${C.gpus[g].support ? `<p class="small">${said(C.gpus[g].support)}</p>` : ""}${last}</div>`;
+const stabilityOf = g => { const l = MEASURES.filter(x => x.gpu === g && x.metric === "stability_failed_requests");
+  return l.length ? `<p class="muted">${esc(metricName("stability_failed_requests"))}</p><ul class="compact">${l.map(x => `<li>${recipeLink(g, x.recipe, true)}: <b class="num">${figure(x)} ${esc(x.unit)}</b> <span class="muted">(${said(x.condition)}; ${esc(x.date)})</span></li>`).join("")}</ul>` : `<p class="empty">${T("no_measures")}</p>`; };
+function statesTable(list, { gpu = false } = {}) {
+  return scroll(`<table>${heads([T("model"), ...(gpu ? [T("gpu")] : []), T("type"), T("state"), T("format_engine"), T("note")])}<tbody>${list.map(s => `<tr>
+    <td><a href="#models/${esc(s.model)}">${esc(modelName(s.model))}</a></td>${gpu ? `<td><span class="sw" style="--c:${color(s.gpu)}"></span> ${esc(short(s.gpu))}</td>` : ""}<td>${esc(kindName(C.models[s.model].kind))}</td>
+    <td>${pills(s)}</td><td>${esc([s.format, engineOf(s), s.gpus > 1 ? s.gpus + " GPUs" : ""].filter(Boolean).join(" · "))}</td><td class="small">${said(s.note)}</td></tr>`).join("")}</tbody></table>`, T("state"));
+}
+const byState = (a, b) => ORDER.indexOf(a.shown) - ORDER.indexOf(b.shown);
+/* The GPUs, with all of them first. Each one opens what is open now, if that GPU has it */
+const gpuTabs = (g, rest = () => "") => optionRow("one-gpu", T("gpu"), `<a class="chip" href="#gpus" ${g ? "" : 'aria-current="true"'}>${T("all")}</a>${GPUS.map(q => `<a class="chip" href="#gpus/${esc(q)}${esc(rest(q))}" ${q === g ? 'aria-current="true"' : ""}>${swatch(q)}${esc(short(q))}</a>`).join("")}`);
+/* The two questions about a GPU: which model to put on it, and what to know to run it */
+const RUN = "run", gpuParts = (g, run) => optionRow("part", T("show"), [["", "part_which"], [`/${RUN}`, "part_run"]].map(([to, name]) => `<a class="chip" href="#gpus/${esc(g)}${to}" ${run === (to !== "") ? 'aria-current="true"' : ""}>${T(name)}</a>`).join(""));
+const lessonsOf = l => `<ul class="compact">${l.map(([name, x]) => `<li>${said(x.lesson)} <a href="#lessons/lesson-${esc(name)}">${T("evidence")}</a></li>`).join("")}</ul>`;
+function allGpus() {
+  const rows = [[T("architecture"), q => architectureOf(C.gpus[q])], [T("released"), q => releasedOf(C.gpus[q])], [T("support"), q => said(C.gpus[q].support) || "—"],
+    [T("generation"), q => esc(C.gpus[q].sm)], [T("memory"), q => `${fmt(C.gpus[q].memory_gb)} GB${C.gpus[q].unified ? `, ${T("unified")}` : ""}`], [T("bandwidth"), q => fmt(C.gpus[q].bandwidth_gb_s / 1000) + " TB/s"],
+    [T("limits"), rulesOf], [T("engines"), enginesOf], [T("models_with"), q => new Set(MEASURES.filter(x => x.gpu === q).map(x => x.model)).size], [T("note"), q => said(C.gpus[q].note) || "—"]];
+  return `${gpuTabs()}<h2>${T("the_gpus")}</h2><p class="small muted">${T("gpus_all_sub")}</p>
+    <div class="wide-table card" tabindex="0" role="region" aria-label="${T("the_gpus")}"><table class="four"><thead><tr><td></td>${GPUS.map(q => `<th scope="col"><span class="sw" style="--c:${color(q)}"></span> <a href="#gpus/${esc(q)}">${esc(C.gpus[q].name)}</a></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([t, f]) => `<tr><th scope="row">${t}</th>${GPUS.map(q => `<td class="small">${f(q)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function runOnGpu(g) {
+  const start = RECIPES.filter(r => r.gpu === g && r.options !== undefined).sort((a, b) => wholeFirst(a, b) || a.name.localeCompare(b.name));
+  return `${gpuTabs(g, () => `/${RUN}`)}${gpuParts(g, true)}${stripOf(g)}<div class="grid g2 after">
+      <div class="card small"><h4>${T("limits")}</h4>${rulesOf(g)}</div>
+      <div class="card small"><h4>${T("engines")}</h4>${enginesOf(g)}</div>
+      ${toKnow(g).length ? `<div class="card small"><h4>${T("to_know")}</h4><ul class="compact">${toKnow(g).map(x => `<li>${said(x)}</li>`).join("")}</ul></div>` : ""}
+      <div class="card small"><h4>${T("lessons_of")}</h4>${lessonsOf(LESSONS.filter(([name]) => CITED[name].some(x => x.gpu === g)))}</div></div>
+    <h2>${T("options_known", { n: start.length })}</h2>${recipesTable(start, { model: true })}`;
+}
+function viewGpus(g, service) {
+  if (g && !GPUS.includes(g)) return gpuTabs() + `<p class="empty">${T("not_here")}</p>`;
+  if (!g) return allGpus();
+  if (service === RUN) return runOnGpu(g);
+  const q = C.gpus[g], rep = groupBy(REP.filter(x => x.gpu === g), x => x.service), measures = MEASURES.filter(x => x.gpu === g && (!service || x.service === service));
+  const services = MEASURED.filter(s => rep.has(s) || conclusionOf(s, g));
+  if (service && !services.includes(service)) return gpuTabs(g) + gpuParts(g) + `<p class="empty">${T("not_here")}</p>`;
+  const ofService = s => `<h3><a href="#gpus/${esc(g)}/${esc(s)}">${esc(wholeName(s))}</a></h3>${conclusionOf(s, g) ? conclusionCard(conclusionOf(s, g), `${T("which_model")}: ${esc(serviceName(s))}`) : ""}${chartsOf(rep.get(s) ?? [], byValue, modelRow)}`;
+  const chips = typeChips(services, service, s => `#gpus/${g}/${s}`, `<a class="chip" href="#gpus/${esc(g)}" ${service ? "" : 'aria-current="true"'}>${T("all")}</a>`);
+  const all = folded(T("all_measures", { name: esc([short(g), service && serviceName(service)].filter(Boolean).join(" · ")), n: measures.length }), () => measuresTable(measures, { gpu: false }));
+  if (service) return `${gpuTabs(g, other => conclusionOf(service, other) || MEASURES.some(x => x.gpu === other && x.service === service) ? `/${service}` : "")}${gpuParts(g, false)}
+    <h2>${T("comparison_on", { gpu: esc(short(g)) })}</h2>${chips}${aboutUse(service)}<p class="small muted">${T("comparison_sub")}</p>${ofService(service)}${all}`;
+  const engines = [...groupBy(RECIPES.filter(r => r.gpu === g), r => r.engine)].sort((a, b) => b[1].length - a[1].length).map(([e]) => `<b>${esc(e)}</b>`);
+  const card = `${stripOf(g, `<p class="small muted">${T("engines_most")}: ${engines.slice(0, 5).join(", ")}. <a href="#gpus/${esc(g)}/${RUN}">${T("engines_all", { n: engines.length })}</a></p>`)}
+    <h2>${T("proposed")}</h2>
+    <div class="card"><ul class="choices">${services.map(s => [s, conclusionOf(s, g)]).filter(([, c]) => c).map(([s, c]) => `<li><a class="use" href="#gpus/${esc(g)}/${esc(s)}">${esc(serviceName(s))}</a><span>${c.first
+      ? `<a href="${esc(recipeUrl(g, c.first))}"><b>${esc(modelName(c.first.split("/")[0]))}</b></a>${marks(recipeOf(g, c.first))} <span class="small muted">${esc(inShort({ ...recipeOf(g, c.first), gpus: recipeOf(g, c.first).gpus > 1 && recipeOf(g, c.first).gpus }))}</span>` : `<span class="muted">${T("none_enough")}</span>`}</span></li>`).join("")}</ul></div>
+    <div class="card small after"><h4>${T("stability")}</h4>${stabilityOf(g)}</div>`;
+  return `${gpuTabs(g)}${gpuParts(g, false)}${card}
+    <h2>${T("tried_on", { gpu: esc(short(g)) })}</h2>${statesTable(STATES.filter(s => s.gpu === g).sort(byState))}
+    <h2>${T("comparison_on", { gpu: esc(short(g)) })}</h2>${chips}<p class="small muted">${T("comparison_sub")}</p>${services.map(ofService).join("")}${all}`;
+}
+
+/* ---------- View: matrix ---------- */
+const matrixFilter = { type: "chat" };
+function viewMatrix() {
+  const all = byType(), types = [...new Set(all.map(typeOfModel))];
+  const rows = all.filter(m => (matrixFilter.type === "all" || typeOfModel(m) === matrixFilter.type) && known(m.id));
+  const cell = (m, g) => { const l = statesOf(m.id, g);
+    const tip = `<b>${esc(m.name)} · ${esc(short(g))}</b>` + l.map(s => `<br>${esc([word("states", s.shown), [s.format, engineOf(s)].filter(Boolean).join(" · ")].filter(Boolean).join(": "))}${s.note ? `<br><i>${esc(s.note)}</i>` : ""}`).join("");
+    return `<td class="c"><a class="cell" href="#models/${esc(m.id)}" ${l[0].shown === "untested" ? "" : `style="background:color-mix(in srgb, ${STATE[l[0].shown][0]} 14%, transparent)"`} data-tip="${esc(tip)}">${pill(l[0].shown)}</a>${l.length > 1 ? `<div class="small muted">${T("and_more", { n: l.length - 1 })}</div>` : ""}</td>`; };
+  return `<h2>${T("matrix_title")}</h2><p class="small muted">${T("matrix_sub")}</p>
+    ${optionRow("type", T("type"), ["all", ...types].map(k => `<button class="chip" data-xtype="${esc(k)}" aria-pressed="${matrixFilter.type === k}">${k === "all" ? T("all") : esc(serviceName(k))}</button>`).join(""))}
+    <div class="legend">${ORDER.map(pill).join("")}</div>
+    ${`<div class="card wide-table" tabindex="0" role="region" aria-label="${T("matrix_title")}"><table class="matrix"><thead><tr><th scope="col" tabindex="0">${T("model")}</th>${GPUS.map(g => `<th scope="col" class="m" tabindex="0"><span class="sw" style="--c:${color(g)}"></span> ${esc(short(g))}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(m => `<tr><th scope="row"><a href="#models/${esc(m.id)}">${esc(m.name)}</a><div class="small muted">${esc(kindName(m.kind))}</div></th>${GPUS.map(g => cell(m, g)).join("")}</tr>`).join("")}</tbody></table></div>`}`;
+}
+
+/* ---------- View: by type of model (quality against speed or capacity) ---------- */
+/* Of which services of the measures come the capacity (x) and the quality (y) of each one, and what is drawn first: with which test, if the one with the most models is not that of the conclusions */
+const SERVICES = {
+  rag: { y: ["quality", "languages", "rag"], dx: "rag|users_slo", dy: "quality|reasoning" },
+  chat: { x: ["chat", "text"], y: ["quality", "languages", "rag"], dx: "chat|users_slo", dy: "quality|reasoning" },
+  agents: { dx: "agents|tasks_per_hour", dy: "agents|solved_4_sessions" }, documents: { dx: "documents|users_follow_up_128k", dy: "documents|document_right_128k" },
+  vision: { dx: "vision|users_vision", dy: "vision|accuracy" }, stt: { dx: "stt|x_real_time", dy: "stt|wer_es" }, diarization: { dx: "diarization|x_real_time", dy: "diarization|der" },
+  tts: { dx: "tts|rtf", test: "test_tts", dy: "tts|wer_round_trip" }, captions: { dx: "captions|sessions_slo", dy: "captions|wer_es" }, translation: { dx: "translation|sessions_slo", dy: "translation|comet" },
+  translated_captions: { dx: "translated_captions|sessions_slo", dy: "translated_captions|bleu" }, voice_translation: { dx: "voice_translation|sessions_slo", dy: "voice_translation|bleu_voice" },
+  minutes: { dx: "minutes|x_real_time", dy: "minutes|judge_faithfulness" }, live_minutes: { dx: "live_minutes|sessions_slo", dy: "live_minutes|judge_faithfulness" },
+  ocr: { dx: "ocr|pages_per_min", dy: "ocr|f1_words" }, classification: { dx: "classification|decisions_per_s", dy: "classification|accuracy" }, extraction: { dx: "extraction|documents_per_min", dy: "extraction|accuracy" },
+  image: { dx: "image|images_per_hour", dy: "image|text_similarity" }, video: { dx: "video|video_s_per_hour", dy: "" }, music: { dx: "music|x_real_time", dy: "music|wer_lyrics_median" }, search: { dx: "search|searches_per_min", dy: "" },
+};
+const QUALITY = /^(knowledge|reasoning|code$|tools$|accuracy|solved_|wer|cer|cpwer|der$|ned$|f1|leaks|text_similarity|whole_documents|document_right|bleu|comet|judge_|naturalness|reference_recall|unsupported|says_missing)/;
+/* These change with the engine, the format and the speed of the GPU: they are not borrowed from another one */
+const OF_THE_GPU = /^(solved_|leaks|document_right|unsupported|says_missing)/;
+const serviceState = {};
+function viewTypes(key) {
+  if (!SERVICES[key]) key = "chat";
+  const V = { x: [key], y: [key], ...SERVICES[key] }, kept = serviceState[key] ??= { x: "", y: null, gpus: [...GPUS], borrow: true };
+  const rep = REP.filter(x => V.x.includes(x.service) || V.y.includes(x.service));
+  const options = (services, ok) => [...groupBy(rep.filter(x => services.includes(x.service) && ok(x.metric)), keyOf)].sort((a, b) => b[1].length - a[1].length).map(([k, l]) => [k, l[0]]);
+  const ox = options(V.x, m => !QUALITY.test(m) && m !== "stability_failed_requests"), every = options(V.y, m => QUALITY.test(m));
+  const pick = (list, wanted, test) => list.find(([, x]) => `${x.service}|${x.metric}` === wanted && (test === undefined || x.test === test))?.[0];
+  if (!ox.some(([k]) => k === kept.x)) kept.x = (V.test && pick(ox, V.dx, T(V.test))) ?? pick(ox, V.dx) ?? ox[0]?.[0] ?? "";
+  const first = ox.find(([k]) => k === kept.x)?.[1];
+  /* The quality is that of the same recordings or texts, if there is one */
+  const same = every.filter(([, y]) => y.test === first?.test), oy = same.length && !/memory/.test(first.metric) ? same : every;
+  const vx = rep.filter(x => keyOf(x) === kept.x && kept.gpus.includes(x.gpu));
+  /* If the quality is missing on a GPU, the mean of the others is used (a hollow point) */
+  const pointsOf = other => { const vy = other ? rep.filter(x => keyOf(x) === keyOf(other)) : []; return vx.map(x => {
+    let y = vy.find(q => q.model === x.model && q.gpu === x.gpu), lent = "";
+    const others = vy.filter(q => q.model === x.model);
+    if (!y && kept.borrow && others.length && !OF_THE_GPU.test(other.metric)) { y = { ...others[0], value: others.reduce((a, q) => a + q.value, 0) / others.length }; lent = others.map(q => short(q.gpu)).join(", "); }
+    return { x, y, lent };
+  }); };
+  /* How many models each quality has with this speed: the ones that compare the most go first */
+  const modelsOf = new Map(oy.map(([k, y]) => [k, new Set(pointsOf(y).filter(p => p.y).map(p => p.x.model)).size]));
+  oy.sort((a, b) => modelsOf.get(b[0]) - modelsOf.get(a[0]));
+  if (kept.y === null || (kept.y && !oy.some(([k]) => k === kept.y))) { const usual = pick(oy, V.dy, first?.test) ?? pick(oy, V.dy); kept.y = (modelsOf.get(usual) > 1 ? usual : oy[0]?.[0]) ?? ""; }
+  const other = oy.find(([k]) => k === kept.y)?.[1], points = pointsOf(other), vy = other ? rep.filter(x => keyOf(x) === kept.y) : [];
+  const both = points.filter(p => p.y), alone = points.filter(p => !p.y);
+  const select = (id, list, chosen, none, count) => `<select id="${id}" class="btn">${none ? `<option value="">${none}</option>` : ""}${list.map(([k, x]) => `<option value="${esc(k)}" ${k === chosen ? "selected" : ""}>${esc((V.x.length > 1 && !metricName(x.metric).startsWith(serviceName(x.service)) ? serviceName(x.service) + " · " : "") + [metricName(x.metric), x.unit, x.test].filter(Boolean).join(" · ") + (count ? ` (${T(count.get(k) === 1 ? "one_model" : "n_models", { n: count.get(k) })})` : ""))}</option>`).join("")}</select>`;
+  const table = points.length ? scroll(`<table>${heads([T("model"), T("gpu"), esc(metricName(first.metric)), esc(other ? metricName(other.metric) : T("quality")), T("memory"), T("recipe"), T("condition")])}<tbody>${points.sort((a, b) => byValue(a.x, b.x)).map(p => {
+      const mem = rep.find(q => q.model === p.x.model && q.gpu === p.x.gpu && ["memory_gb", "host_memory_gb"].includes(q.metric) && V.x.includes(q.service));
+      return `<tr><td><a href="#models/${esc(p.x.model)}">${esc(modelName(p.x.model))}</a></td><td><span class="sw" style="--c:${color(p.x.gpu)}"></span> ${esc(short(p.x.gpu))}</td>
+      <td class="n" data-v="${p.x.value}" data-tip="${esc(tipOf(p.x))}">${figure(p.x)}</td><td class="n" ${p.y ? `data-v="${p.y.value}" data-tip="${esc(p.lent ? T("borrowed_in", { gpus: esc(p.lent) }) : tipOf(p.y))}"` : ""}>${p.y ? fmt(p.y.value) + (p.lent ? " *" : "") : "—"}</td>
+      <td class="n" ${mem ? `data-v="${mem.value}"` : ""}>${mem ? fmt(mem.value) + " GB" : "—"}</td><td class="small">${recipeLink(p.x.gpu, p.x.recipe)}</td><td class="small">${conditionOf(p.x)} <span class="muted">(${esc(p.x.date)})</span></td></tr>`; }).join("")}</tbody></table>`, serviceName(key))
+      + (points.some(p => p.lent) ? `<p class="small muted">${T("borrowed")}</p>` : "") : `<p class="empty">${T("no_selection")}</p>`;
+  const chosen = GPUS.map(g => conclusionOf(key, g)).filter(Boolean);
+  const type = typeOf(key);
+  return `<h2>${esc(wholeName(key))}</h2>
+    ${typeChips(USES, key, use => `#types/${use}`)}
+    ${aboutUse(key)}
+    <h3>${T("quality_against")}</h3>
+    <div style="--name: 14em">${optionRow("axis-x", `<label for="sx">${T("axis_x")}</label>`, select("sx", ox, kept.x))}${optionRow("axis-y", `<label for="sy">${T("axis_y")}</label>`, select("sy", oy, kept.y, T(oy.length ? "no_quality" : "no_measure"), modelsOf))}
+    ${optionRow("some-gpus", T("gpus"), `${GPUS.map(g => `<button class="chip" data-sgpu="${esc(g)}" aria-pressed="${kept.gpus.includes(g)}">${swatch(g)}${esc(short(g))}</button>`).join("")}<label class="small"><input type="checkbox" id="borrow" ${kept.borrow ? "checked" : ""}> ${T("borrow")}</label>`, true)}</div>
+    <div class="grid"><div class="card chart">${varies(vx)}${other ? varies(vy) : ""}${!vx.length ? `<p class="empty">${T("no_selection")}</p>` : other ? qualityChart(both, first, other) : bars(vx.sort(byValue).map(x => ({ label: shortName(x.model), sub: [short(x.gpu), several(x)].filter(Boolean).join(" · "), x, color: color(x.gpu) }))) + axisOf(first)}
+      ${alone.length && both.length > 1 ? `<p class="small muted">${T("without_quality", { models: alone.map(p => esc(`${modelName(p.x.model)} (${short(p.x.gpu)})`)).join(", ") })}</p>` : ""}</div>
+    </div>
+    ${chosen.length ? `<h3>${T("which_model")}</h3><div class="grid g2">${chosen.map(c => conclusionCard(c, `<a href="#gpus/${esc(c.gpu)}/${esc(key)}">${esc(short(c.gpu))}</a>`)).join("")}</div>` : ""}
+    <h3>${T("figures")}</h3>${table}`;
+}
+function qualityChart(points, mx, my) {
+  /* A point alone compares nothing: it is said in a sentence */
+  if (points.length < 2) return `<div class="empty"><p>${points.length ? T("only_one", { model: `${esc(modelName(points[0].x.model))} (${esc(short(points[0].x.gpu))})`, x: `${fmt(points[0].x.value)} ${esc(mx.unit)}`, y: `${fmt(points[0].y.value)} ${esc(my.unit)}` }) : T("no_both")}</p><button class="btn" id="ignore-quality">${T("no_quality")}</button></div>`;
+  const small = narrow.matches, W = small ? 360 : 1000, H = small ? 420 : 520, L = small ? 50 : 64, R = small ? 14 : 30, TOP = 20, B = 50;
+  /* An error many times that of the rest would leave the rest in a line: it is drawn at the bottom, and said below */
+  const sorted = points.map(p => p.y.value).sort((a, b) => a - b), limit = less(my.metric) && sorted[0] >= 0 ? 10 * sorted[Math.floor(sorted.length / 2)] || Infinity : Infinity, off = points.filter(p => p.y.value > limit);
+  const xs = points.map(p => p.x.value), ys = sorted.filter(v => v <= limit);
+  const log = Math.min(...xs) > 0 && Math.max(...xs) / Math.min(...xs) > 30, fx = v => log ? Math.log10(v) : v;
+  let x0 = Math.min(...xs.map(fx)), x1 = Math.max(...xs.map(fx)); if (x0 === x1) { x0 -= 1; x1 += 1; } const px = (x1 - x0) * .08; x0 -= px; x1 += px; if (!log) x0 = Math.max(0, x0);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys); if (y0 === y1) { y0 -= 1; y1 += 1; } const py = (y1 - y0) * .1; y0 = Math.min(...ys) >= 0 ? Math.max(0, y0 - py) : y0 - py; y1 += py;
+  /* Up is always better quality, and to the right, better speed or capacity */
+  const X = v => less(mx.metric) ? (W - R) - (fx(v) - x0) / (x1 - x0) * (W - L - R) : L + (fx(v) - x0) / (x1 - x0) * (W - L - R);
+  const Y = v => less(my.metric) ? TOP + (v - y0) / (y1 - y0) * (H - TOP - B) : (H - B) - (v - y0) / (y1 - y0) * (H - TOP - B);
+  const ticks = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n), cut = s => small && s.length > 36 ? s.slice(0, 35) + "…" : s;
+  /* With the figures that tell one mark from the next */
+  const written = list => { for (let n = 3; ; n++) { const all = list.map(v => fmt(+v.toPrecision(n))); if (n > 7 || new Set(all).size === all.length) return all; } };
+  const wy = ticks(y0, y1, 4), wx = ticks(x0, x1, small ? 3 : 4).map(v => log ? 10 ** v : v), ty = written(wy), tx = written(wx);
+  let g = "";
+  for (const [i, v] of wy.entries()) g += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="label" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${ty[i]}</text>`;
+  for (const [i, v] of wx.entries()) g += `<text class="label" x="${X(v)}" y="${H - B + 16}" text-anchor="middle">${tx[i]}</text>`;
+  g += `<text class="label" x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">${esc(cut(`${metricName(mx.metric)} (${mx.unit})${log ? ", " + T("log") : ""}`))} → ${T("better")}</text>`;
+  g += `<text class="label" transform="translate(14 ${(TOP + H - B) / 2}) rotate(-90)" text-anchor="middle">${esc(cut(`${metricName(my.metric)} (${my.unit})`))} → ${T("better")}</text>`;
+  const order = [...points].sort((a, b) => a.x.value - b.x.value);
+  /* Labels that do not overlap: each side of the point is tried, and if none is free it is left without a name (its window and the table have it) */
+  const taken = order.map(p => ({ x: X(p.x.value) - 7, y: Y(Math.min(p.y.value, y1)) - 7, w: 14, h: 14 }));
+  const hits = r => taken.some(o => r.x < o.x + o.w && r.x + r.w > o.x && r.y < o.y + o.h && r.y + r.h > o.y);
+  const drawn = order.map(p => { const cx = X(p.x.value), cy = Y(Math.min(p.y.value, y1)), c = color(p.x.gpu), name = shortName(p.x.model), w = name.length * 7, h = 12;
+    let label = "";
+    for (const [x, y, anchor] of [[cx + 9, cy - 4 - h, "start"], [cx + 9, cy + 4, "start"], [cx - 9 - w, cy - 4 - h, "end"], [cx - 9 - w, cy + 4, "end"]]) { const r = { x, y, w, h }; if (x < L || x + w > W || y < 0 || hits(r)) continue;
+      taken.push(r); label = `<text x="${anchor === "end" ? x + w : x}" y="${y + h - 2}" text-anchor="${anchor}" style="font-size:11px">${esc(name)}</text>`; break; }
+    const tip = tipOf(p.x) + "<hr>" + (p.lent ? `<i>${T("borrowed_in", { gpus: esc(p.lent) })}</i><br>${esc(metricName(my.metric))}: <b>${fmt(p.y.value)} ${esc(my.unit)}</b>` : tipOf(p.y));
+    return `<a class="mark" href="${esc(recipeUrl(p.x.gpu, p.x.recipe))}" aria-label="${esc(`${spoken(p.x)}; ${metricName(my.metric)}, ${fmt(p.y.value)} ${my.unit}`)}" data-tip="${esc(tip)}"><circle cx="${cx}" cy="${cy}" r="12" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="6" fill="${p.lent ? "var(--surface)" : c}" stroke="${p.lent ? c : "var(--surface)"}" stroke-width="2"/>${label}</a>`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="${esc(`${metricName(my.metric)} / ${metricName(mx.metric)}`)}">${g}<line class="axis" x1="${L}" x2="${L}" y1="${TOP}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>${drawn}</svg>
+    <div class="legend">${GPUS.map(q => `<span><span class="sw" style="--c:${color(q)}"></span>${esc(short(q))}</span>`).join("")}<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/></svg> ${T("borrowed_mark")}</span></div>
+    <p class="small muted">${T("up_right")}${off.length ? ` ${T("off_scale", { points: off.map(p => esc(`${modelName(p.x.model)} (${short(p.x.gpu)}), ${fmt(p.y.value)} ${my.unit}`)).join("; ") })}` : ""}</p>`;
+}
+
+/* ---------- View: compare ---------- */
+const cmp = { mode: "models", a: "qwen4-35b-a3b", b: "qwen3.6-35b-a3b", ga: "tesla-v100s", gb: "h100-nvl", service: "all" };
+/* A quality is of the model, wherever it was measured; the rest is compared only on the same GPU */
+const travels = x => QUALITY.test(x.metric) && !OF_THE_GPU.test(x.metric);
+/* An embeddings model and a reranker are two steps of the same search, not two options for it */
+const otherStep = (a, b) => typeOfModel(C.models[a]) === "search" && typeOfModel(C.models[b]) === "search" && C.models[a].kind !== C.models[b].kind;
+/* What can be face to face: of each model (or GPU), the others that were measured in the same way, with the measures of both */
+const faces = {};
+function facesOf(mode) {
+  if (faces[mode]) return faces[mode];
+  const models = mode === "models", side = x => models ? x.model : x.gpu, row = x => models ? x.gpu : x.model, found = new Map();
+  for (const [key, l] of groupBy(REP, keyOf)) for (const x of l) for (const y of l) {
+    const a = side(x), b = side(y);
+    if (a === b || (row(x) !== row(y) && !(models && travels(x))) || (models && otherStep(a, b))) continue;
+    const its = found.get(a) ?? found.set(a, new Map()).get(a);
+    (its.get(b) ?? its.set(b, new Map()).get(b)).set(key, x.service);
+  }
+  return faces[mode] = found;
+}
+/* Double bars: each row has A (filled) and B (striped), in the color of its GPU */
+function pairBars(rows) {
+  const { width, left } = sizes(), h1 = 12, gap = 2, sep = 10, w = width - left - roomFor(rows.flatMap(f => [f.a, f.b]).filter(Boolean)), high = 2 * h1 + gap, H = rows.length * (high + sep);
+  const max = Math.max(...rows.flatMap(f => [f.a?.value ?? 0, f.b?.value ?? 0])) || 1;
+  const bar = (x, y, striped) => { if (!x) return `<text class="label" x="${left + 4}" y="${y + 10}">${T("no_measure")}</text>`;
+    const bw = lengthOf(x, max, w), r = Math.min(4, bw / 2, h1 / 2), c = color(x.gpu);
+    return `<a class="mark" href="${esc(recipeUrl(x.gpu, x.recipe))}" aria-label="${esc(spoken(x))}" data-tip="${esc(tipOf(x))}"><path d="M${left},${y} h${bw - r} a${r},${r} 0 0 1 ${r},${r} v${h1 - 2 * r} a${r},${r} 0 0 1 -${r},${r} h-${bw - r} z" fill="${striped ? `url(#stripes-${GPUS.indexOf(x.gpu)})` : c}" stroke="${c}" stroke-width="${striped ? 1.2 : 0}"/>
+      <text class="value num" x="${left + bw + 6}" y="${y + 10}">${figure(x)}</text></a>`; };
+  return `<svg viewBox="0 0 ${width} ${H}" width="100%" style="max-width:${width}px" role="group"><line class="axis" x1="${left}" x2="${left}" y1="0" y2="${H}"/>${rows.map((f, i) => { const y = i * (high + sep);
+    return `${rowLabel(f, left - 8, y + high / 2)}${bar(f.a, y, false)}${bar(f.b, y + h1 + gap, true)}`; }).join("")}</svg>`;
+}
+const stripes = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[...GPUS.map((g, i) => [i, color(g)]), ["ink", "var(--ink)"]].map(([id, c]) => `<pattern id="stripes-${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="5" stroke="${c}" stroke-width="2.4"/></pattern>`).join("")}</defs></svg>`;
+function viewCompare() {
+  const models = cmp.mode === "models", [ka, kb] = models ? ["a", "b"] : ["ga", "gb"], all = facesOf(cmp.mode), others = all.get(cmp[ka]);
+  /* If the second one cannot be compared with the first, the one with the most in common; and the use case, if it is of both */
+  if (!others.has(cmp[kb])) cmp[kb] = [...others].sort((p, q) => q[1].size - p[1].size)[0][0];
+  const [A, B] = [cmp[ka], cmp[kb]], common = others.get(B), uses = new Set(common.values());
+  if (!uses.has(cmp.service)) cmp.service = "all";
+  const side = x => models ? x.model : x.gpu, row = x => models ? x.gpu : x.model;
+  const names = [A, B].map(k => models ? modelName(k) : C.gpus[k].name);
+  const body = [...groupBy(REP.filter(x => [A, B].includes(side(x)) && common.has(keyOf(x)) && (cmp.service === "all" || x.service === cmp.service)), keyOf).values()].map(l => {
+    const rows = [...groupBy(l, row)].map(([k, its]) => ({ k, a: its.find(x => side(x) === A), b: its.find(x => side(x) === B) }));
+    const shown = models ? rows.sort((p, q) => GPUS.indexOf(p.k) - GPUS.indexOf(q.k)) : rows.filter(f => f.a && f.b);
+    return `<div class="card chart"><div class="title">${esc(serviceName(l[0].service))} · ${esc(titleOf(l[0]))}</div><div class="sub">${under(l[0])}</div>${pairBars(shown.map(f => ({ ...f, label: models ? short(f.k) : shortName(f.k) })))}</div>`; }).join("");
+  const option = (id, name, chosen) => `<option value="${esc(id)}" ${id === chosen ? "selected" : ""}>${esc(name)}</option>`, withCount = (id, name) => `${name} (${T("in_common", { n: others.get(id).size })})`;
+  const grouped = (list, chosen, name) => [...groupBy(list, typeOfModel)].map(([type, its]) => `<optgroup label="${esc(serviceName(type))}">${its.map(m => option(m.id, name(m.id, m.name), chosen)).join("")}</optgroup>`).join("");
+  const can = byType().filter(m => all.has(m.id)), alone = byType().filter(m => !all.has(m.id) && MEASURES.some(x => x.model === m.id));
+  /* In the second list, first those of the same type */
+  const own = m => typeOfModel(m) === typeOfModel(C.models[A]) ? 0 : 1, seconds = models ? can.filter(m => others.has(m.id)).sort((p, q) => own(p) - own(q)) : [];
+  const first = models ? grouped(can, A, (_, name) => name) : GPUS.map(g => option(g, C.gpus[g].name, A)).join("");
+  const second = models ? grouped(seconds, B, withCount) : GPUS.filter(g => others.has(g)).map(g => option(g, withCount(g, C.gpus[g].name), B)).join("");
+  const select = (id, label, html) => `<select id="${id}" class="btn" aria-label="${label}">${html}</select>`;
+  const sample = striped => `<svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="3" fill="${striped ? "url(#stripes-ink)" : "var(--ink)"}" stroke="var(--ink)"/></svg>`;
+  return `${stripes()}<h2>${T("compare_title")}</h2>
+    ${optionRow("face", T("nav_compare"), `<button class="chip" data-cmode="models" aria-pressed="${models}">${T("two_models")}</button><button class="chip" data-cmode="gpus" aria-pressed="${!models}">${T("two_gpus")}</button>`)}
+    ${optionRow("pair", T(models ? "the_models" : "gpus"), select(models ? "ca" : "cga", T("first_one"), first) + T("against") + select(models ? "cb" : "cgb", T("second_one"), second))}
+    ${optionRow("use", T("service"), select("cs", T("service"), option("all", T("every_service"), cmp.service) + MEASURED.filter(s => uses.has(s)).map(s => option(s, wholeName(s), cmp.service)).join("")))}
+    <div class="legend"><span>${sample(false)} <b>${esc(names[0])}</b> (${T("filled")})</span><span>${sample(true)} <b>${esc(names[1])}</b> (${T("striped")})</span>
+      ${models ? `<span class="muted">${T("color_is")}</span>${GPUS.map(g => `<span><span class="sw" style="--c:${color(g)}"></span>${esc(short(g))}</span>`).join("")}` : ""}</div>
+    <p class="small muted">${T("compare_sub")}${models ? ` ${T("compare_only", { model: esc(modelName(A)), n: others.size, all: can.length - 1 })}${alone.length ? ` ${T("compare_alone", { models: alone.map(m => `<a href="#models/${esc(m.id)}">${esc(m.name)}</a>`).join(", ") })}` : ""}` : ""}</p>
+    <div class="grid g2">${body}</div>`;
+}
+
+/* ---------- View: what fails ---------- */
+const failFilter = { gpu: "all" };
+function viewProblems() {
+  const failed = STATES.filter(s => ["does_not_start", "does_not_fit", "no_engine", "slow"].includes(s.state) && (failFilter.gpu === "all" || s.gpu === failFilter.gpu)).sort((a, b) => ORDER.indexOf(b.state === "slow" ? "slow" : "does_not_start") - ORDER.indexOf(a.state === "slow" ? "slow" : "does_not_start") || modelName(a.model).localeCompare(modelName(b.model)));
+  return `<h2>${T("fails_title")}</h2>
+    <h3>${T("rules")}</h3><p class="small muted">${T("rules_sub")}</p>
+    ${scroll(`<table>${heads([T("rule_why"), T("rule_applies"), T("faults")])}<tbody>${Object.entries(C.rules).map(([n, r]) => `<tr id="rule-${esc(n)}"><td>${said(r.reason)}</td><td>${GPUS.filter(g => D.rules[g].includes(n)).map(g => `${swatch(g)} <a href="#gpus/${esc(g)}">${esc(short(g))}</a>`).join("<br>") || "—"}</td><td>${r.fault ? `<a href="#problems/${r.fault}">${T("fault_n", { n: r.fault })}</a>` : ""}</td></tr>`).join("")}</tbody></table>`, T("rules"))}
+    <h3>${T("fails_states", { n: failed.length })}</h3><p class="small muted">${T("fails_states_sub")}</p>
+    ${optionRow("one-gpu", T("gpu"), ["all", ...GPUS].map(g => `<button class="chip" data-fgpu="${esc(g)}" aria-pressed="${failFilter.gpu === g}">${g === "all" ? T("all") : swatch(g) + esc(short(g))}</button>`).join(""))}
+    ${statesTable(failed, { gpu: true })}
+    <h3>${T("faults")}</h3><p class="small muted">${T("faults_sub")}</p>
+    <div class="grid g2">${Object.entries(D.faults).map(([n, f]) => `<div class="card small" id="fault-${n}" tabindex="-1"><h4>${T("fault_n", { n })}</h4>${f.rules.map(r => `<p>${said(C.rules[r].reason)}</p>`).join("")}
+      <ul class="compact">${f.said.map(s => `<li>${[s.model && `<a href="#models/${esc(s.model)}">${esc(modelName(s.model))}</a>`, s.gpu && esc(short(s.gpu))].filter(Boolean).join(" · ")}: ${esc(s.text)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+}
+
+/* ---------- View: sources ---------- */
+function viewSources() {
+  const methods = Object.entries(C.vocabulary.methods).map(([id, m]) => { const dates = MEASURES.filter(x => x.method === id).map(x => x.date).sort();
+    return `<div class="card small" id="method-${esc(id)}" tabindex="-1"><h3 style="margin-top:0">${esc(methodName(id))}</h3><p class="muted">${T("method_figures", { n: fmt(dates.length), from: esc(dates[0]), to: esc(dates.at(-1)) })}</p><p>${esc(m.how)}</p></div>`; }).join("");
+  return `<h2>${T("sources_title")}</h2><p class="small">${T("sources_sub")}</p>
+    <h3>${T("methods")}</h3><p class="small">${T("methods_sub")}</p><div class="grid g2">${methods}</div>
+    <h3>${T("metrics_title")}</h3>${scroll(`<table>${heads([T("metric"), T("metrics_title")])}<tbody>${Object.entries(D.metrics).sort((a, b) => metricName(a[0]).localeCompare(metricName(b[0]))).map(([k, m]) => `<tr><td>${esc(metricName(k))}${m.less ? ` <span class="muted">(${T("less")})</span>` : ""}</td><td>${esc(m.what)}</td></tr>`).join("")}</tbody></table>`, T("metrics_title"))}
+    <h3 id="version" tabindex="-1">${T("version")}</h3><p class="small"><b>${editionLine()}</b></p>${editions()}<p class="small">${T("version_sub", { measured: esc(D.version.measured), digest: esc(D.version.digest) })}</p>
+    <h3>${T("how_updated")}</h3><p class="small">${T("how_updated_sub")}</p>
+    <h3>${T("license")}</h3><p class="small">${T("license_sub")}</p>`;
+}
+
+/* ---------- Addresses: #view/argument. They are stable: other sites link to them ---------- */
+const VIEWS = { summary: viewSummary, introduction: viewIntroduction, types: viewTypes, models: viewModels, gpus: viewGpus, matrix: viewMatrix, compare: viewCompare, lessons: viewLessons, problems: viewProblems, sources: viewSources, recipes: viewRecipe };
+const address = () => decodeURIComponent(location.hash.slice(1).split("?")[0] || "summary").split("/").filter(Boolean);
+function texts() {
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = T(e.dataset.t); });
+  $("#theme").title = T("theme_title"); $("nav.views").setAttribute("aria-label", T("views"));
+  const { measured, digest } = D.version;
+  $("footer").innerHTML = `<p>${T("footer", { edition: editionLine(), measured: esc(measured), digest: esc(digest), short: esc(digest.slice(0, 12)) })}</p>`;
+}
+/* The view is painted whole: what had the focus gets it again */
+const place = e => e?.id ? "#" + e.id : Object.entries(e?.dataset ?? {}).filter(([k]) => k !== "tip").map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`)[0];
+function paint() {
+  const [view, ...args] = address(), v = $("#view"), focused = v.contains(document.activeElement) ? place(document.activeElement) : null;
+  later.clear(); hide();
+  v.innerHTML = VIEWS[view] ? VIEWS[view](...args) : `<p class="empty">${T("not_here")}</p>`;
+  document.querySelectorAll("nav.views a").forEach(a => a.getAttribute("href") === "#" + (view === "recipes" ? "models" : view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  /* On a phone the views do not fit in their row: the one that is open is brought to the middle, without moving the page */
+  const row = $("nav.views"), here = $('a[aria-current="page"]', row);
+  if (here) row.scrollLeft += here.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - here.offsetWidth) / 2;
+  document.title = [$("h2", v)?.textContent, T("title")].filter(Boolean).join(" · ");
+  const on = (id, event, what) => { const e = $("#" + id, v); if (e) e[event] = () => { what(e); paint(); }; };
+  const each = (name, what) => v.querySelectorAll(`[data-${name}]`).forEach(b => { b.onclick = () => { what(b.dataset[name]); paint(); }; });
+  const kept = serviceState[SERVICES[args[0]] ? args[0] : "chat"];
+  on("sx", "onchange", e => { kept.x = e.value; }); on("sy", "onchange", e => { kept.y = e.value; }); on("ignore-quality", "onclick", () => { kept.y = ""; $("#sy", v).focus(); }); on("borrow", "onchange", e => { kept.borrow = e.checked; });
+  each("sgpu", g => { kept.gpus = kept.gpus.includes(g) ? kept.gpus.filter(q => q !== g) : [...kept.gpus, g]; });
+  each("cmode", m => { cmp.mode = m; }); [["ca", "a"], ["cb", "b"], ["cga", "ga"], ["cgb", "gb"], ["cs", "service"]].forEach(([id, k]) => on(id, "onchange", e => { cmp[k] = e.value; }));
+  each("mtype", k => { modelFilter.type = k; history.replaceState(null, "", "#models"); }); each("xtype", k => { matrixFilter.type = k; }); each("fgpu", g => { failFilter.gpu = g; });
+  on("known", "onchange", e => { modelFilter.known = e.checked; });
+  const search = $("#search", v); if (search) search.oninput = () => { modelFilter.text = search.value; const at = search.selectionStart; paint(); $("#search").setSelectionRange(at, at); };
+  v.querySelectorAll("[data-later]").forEach(d => { d.ontoggle = () => { if (d.open && d.childElementCount === 1) d.insertAdjacentHTML("beforeend", later.get(d.dataset.later)()); }; });
+  v.querySelectorAll(".command .btn").forEach(copy => { const its = copy.previousElementSibling; copy.onclick = async () => { const range = document.createRange(); range.selectNodeContents(its); getSelection().removeAllRanges(); getSelection().addRange(range);
+    try { await navigator.clipboard.writeText(its.textContent); copy.textContent = T("copied"); } catch { /* it is left selected */ } }; });
+  if (focused) $(focused, v)?.focus({ preventScroll: true });
+}
+/* To a place of a view (a fault, a method, a lesson), or to its start */
+function go() {
+  paint();
+  const [view, arg] = address(), at = arg && { problems: `fault-${arg}`, sources: arg === "version" ? arg : `method-${arg}`, lessons: arg, introduction: arg }[view], e = at && document.getElementById(at);
+  if (e) { e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true }); $("details", e)?.setAttribute("open", ""); } else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+narrow.addEventListener("change", paint);
+
+/* Every table is ordered with the heading of a column (again, the other way) */
+function cellValue(td) {
+  if (td?.dataset.v) return +td.dataset.v;
+  const t = (td?.textContent ?? "").trim();
+  if (!t || t === "—") return null;
+  return /^\d+([.]\d+)?$/.test(t) ? +t : t.toLowerCase();
+}
+function sortBy(th) {
+  const body = th.closest("table").tBodies[0], col = [...th.parentNode.children].indexOf(th), down = th.getAttribute("aria-sort") === "ascending";
+  th.parentNode.querySelectorAll("th").forEach(h => h.removeAttribute("aria-sort"));
+  th.setAttribute("aria-sort", down ? "descending" : "ascending");
+  [...body.rows].sort((a, b) => {
+    const x = cellValue(a.cells[col]), y = cellValue(b.cells[col]);
+    if (x === null || y === null) return (x === null) - (y === null);   /* what is empty, always at the end */
+    const r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true });
+    return down ? -r : r;
+  }).forEach(r => body.appendChild(r));
+}
+const heading = e => e.target.closest?.("thead th[tabindex]");
+document.addEventListener("click", e => { if (heading(e)) sortBy(heading(e)); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); if (heading(e) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sortBy(heading(e)); } });
+
+/* The window of a figure: with the mouse, with the keyboard, and with a first touch (the second one follows the link) */
+const tip = $("#tip"); let shown = null, touch = false;
+function hide() { tip.style.display = "none"; shown = null; }
+function show(e, x, y) {
+  if (shown !== e) { tip.innerHTML = e.dataset.tip; shown = e; }
+  tip.style.display = "block";
+  tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = Math.max(8, y + 16 + tip.offsetHeight > innerHeight ? y - tip.offsetHeight - 10 : y + 16) + "px";
+}
+const tipped = e => e.target.closest?.("[data-tip]");
+document.addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; if (touch && !tipped(e)) hide(); });
+document.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const t = tipped(e); if (t) show(t, e.clientX, e.clientY); else hide(); });
+document.addEventListener("click", e => { const t = tipped(e); if (touch && t && shown !== t) { e.preventDefault(); show(t, e.clientX, e.clientY); } }, true);
+document.addEventListener("focusin", e => { const t = tipped(e); if (touch) return; if (t) { const box = t.getBoundingClientRect(); show(t, box.left + box.width / 2, box.bottom - 16); } else hide(); });
+
+$("#theme").onclick = () => {
+  const set = document.documentElement.dataset.theme, dark = set ? set === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  store.set("engines-theme", document.documentElement.dataset.theme);
+};
+if (store.get("engines-theme")) document.documentElement.dataset.theme = store.get("engines-theme");
+texts();
+go();
+
+/* A published edition is never changed, so it asks the site, and only the site, whether there is a newer one */
+if (location.protocol === "https:" && D.version.site.startsWith(location.origin + "/") && !D.version.draft)
+  fetch(`${D.version.site}editions.json`).then(answer => answer.json()).then(({ editions: [last] }) => {
+    if (last.version === EDITION.version) return;
+    $("header").insertAdjacentHTML("afterend", `<p class="newer" role="status">${T("edition_newer", { version: esc(last.version), date: esc(last.date), url: esc(D.version.site) })}</p>`);
+  }).catch(() => {});
+</script>
+</body>
+</html>

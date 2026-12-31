@@ -1,0 +1,64 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/qwen3-tts-12hz-1.7b/vllm-omni-0.34.0-bf16-eager",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3-TTS-12Hz-1.7B",
+    "kind": "tts",
+    "license": "apache-2.0",
+    "parameters_b": 1.92,
+    "active_b": 1.92
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm-omni",
+    "version": "0.34.0",
+    "image": "vllm/vllm-omni:v0.34.0",
+    "digest": "sha256:9ebe23bf849e2cc2c0d474db6fbb964ca81ba0cee912b8c21b4bd38b5d1c0791",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+      "format": "bf16",
+      "size_gb": 4.52
+    }
+  ],
+  "options": [
+    "--omni",
+    "--trust-remote-code",
+    "--deploy-config",
+    "/usr/local/lib/python3.12/dist-packages/vllm_omni/deploy/qwen3_tts.yaml",
+    "--stage-overrides",
+    "{\"0\": {\"enforce_eager\": true, \"gpu_memory_utilization\": 0.12}, \"1\": {\"enforce_eager\": true, \"gpu_memory_utilization\": 0.12}}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "request": {
+    "voice": "vivian",
+    "stream_format": "audio"
+  },
+  "runs_code_of_the_model": true,
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-18"
+  },
+  "note": "Two stages, with 0.12 of the memory each. Without a connection, the cache of Hugging Face needs its refs/main, even if the revision is given"
+}

@@ -1,0 +1,64 @@
+{
+  "format": "queve-recipe/1",
+  "id": "h100-nvl/inkling-2-mini/sglang-inkling-2-mini-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Inkling 2 Mini",
+    "kind": "llm",
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "h100-nvl",
+    "name": "NVIDIA H100 NVL",
+    "memory_gb": 94,
+    "compute_capability": "9.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "sglang",
+    "version": "inkling-2-mini",
+    "image": "lmsysorg/sglang:inkling-2-mini",
+    "digest": "sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "thinkingmachines/Inkling-2-Mini",
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+    }
+  ],
+  "options": [
+    "--context-length",
+    "131072",
+    "--mem-fraction-static",
+    "0.85",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling2"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072
+  },
+  "measured": {
+    "figures": 4,
+    "date": "2026-12"
+  },
+  "note": "Images: no"
+}

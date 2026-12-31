@@ -1,0 +1,57 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/whisper-large-v3/vllm-0.35.0-bf16-voice-stt",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Whisper large-v3",
+    "kind": "stt"
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "queveai/vllm-audio:0.35.0",
+    "digest": "sha256:9ae5c0e40dd0f816bb13e7b2db075b1d2beb8026a597ddd0fe892ee85176c325",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+      "format": "bf16"
+    }
+  ],
+  "options": [
+    "--enable-prefix-caching",
+    "--gpu-memory-utilization",
+    "0.6",
+    "--no-enable-prefix-caching"
+  ],
+  "environment": {
+    "VLLM_MAX_AUDIO_CLIP_FILESIZE_MB": "200",
+    "VLLM_MAX_AUDIO_DECODE_DURATION_S": "7200"
+  },
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-22"
+  },
+  "note": "Measured in December 2026 with an image made apart, with the same packages and versions as this one"
+}

@@ -1,0 +1,72 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/qwen3.5-9b/vllm-0.35.0-nvfp4-mtp2-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen3.5-9B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 9.65,
+    "active_b": 9.65,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "image": "vllm/vllm-openai:v0.35.0",
+    "digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "AxionML/Qwen3.5-9B-NVFP4",
+      "revision": "97aef92393f126bf649f310cd40861be8dad3279",
+      "format": "nvfp4",
+      "size_gb": 9.38
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "131072",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder",
+    "--enable-prefix-caching",
+    "--speculative-config",
+    "{\"method\":\"qwen3_next_mtp\",\"num_speculative_tokens\":2}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 131072
+  },
+  "measured": {
+    "figures": 0
+  },
+  "note": "What queve-nano offers. It has no measures of its own"
+}

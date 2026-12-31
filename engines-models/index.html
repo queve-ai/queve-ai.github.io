@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models and engines, GPU by GPU · queve</title>
+<meta name="description" content="The current report of open AI models on each GPU, and all its editions">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">queve</a></header>
+<main>
+<h1>Models and engines, GPU by GPU</h1>
+<p class="lead">Your GPU stays the same; the models and the engines do not. New ones come out, the old ones get patches, and what was best stops being it. So this report has editions: the last one is what we recommend today.</p>
+<div class="card"><h3>Edition 1.0 <span class="muted">· 2026-12-31</span></h3><p>The first edition: which engine and which model for each use case, on four GPUs, with a recipe that anyone can start</p><p><a class="button" href="1.0/">Open the report</a></p></div>
+<h2>Which GPU do you have?</h2>
+<div class="cards">
+<a class="card" href="1.0/#gpus/gb10"><h3>NVIDIA GB10</h3><p class="muted">121.6 GB</p></a>
+<a class="card" href="1.0/#gpus/h100-nvl"><h3>NVIDIA H100 NVL</h3><p class="muted">94 GB</p></a>
+<a class="card" href="1.0/#gpus/rtx-pro-4000-blackwell"><h3>NVIDIA RTX PRO 4000 Blackwell</h3><p class="muted">24 GB</p></a>
+<a class="card" href="1.0/#gpus/tesla-v100s"><h3>NVIDIA Tesla V100S-PCIE-32GB</h3><p class="muted">32 GB</p></a>
+</div>
+<h2>All the editions</h2>
+<div class="scroll"><table><thead><tr><th>Edition</th><th>Date</th><th>What changed</th></tr></thead><tbody>
+<tr><td><a href="1.0/">1.0</a> (the latest)</td><td>2026-12-31</td><td>The first edition: which engine and which model for each use case, on four GPUs, with a recipe that anyone can start</td></tr>
+</tbody></table></div>
+<h2>Which address to use</h2>
+<p><b>This page</b> has the list of all of them: <code>https://queve-ai.github.io/engines-models/</code></p>
+<p><b>The latest one,</b> whichever it is: <a href="latest/"><code>https://queve-ai.github.io/engines-models/latest/</code></a></p>
+<p><b>Each edition</b> has an address of its own and is never changed, to cite it or to start a model from one of its recipes: <code>https://queve-ai.github.io/engines-models/1.0/</code></p>
+<p><b>A program</b> finds the list of editions in <a href="editions.json"><code>editions.json</code></a>, and the recipes of each one in its <code>recipes.json</code>.</p>
+</main>
+<footer>The data, and how they were measured, are in <a href="https://github.com/queve-ai/queve">GitHub</a>.</footer>
+</body>
+</html>

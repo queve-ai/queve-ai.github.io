@@ -1,0 +1,51 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/whisper-large-v3-turbo/speaches-latest-cuda-6ec12ebf",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Whisper large-v3-turbo",
+    "kind": "stt",
+    "license": "mit"
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "speaches",
+    "version": "latest-cuda",
+    "image": "ghcr.io/speaches-ai/speaches:latest-cuda",
+    "digest": "sha256:6ec12ebf890a17e0d4b242a8ba9e0eb1fb836e60e8a3c857aea9838d541579ac",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "revision": "4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
+      "format": "ct2"
+    }
+  ],
+  "options": [],
+  "environment": {
+    "WHISPER__COMPUTE_TYPE": "float16",
+    "STT_MODEL_TTL": "-1"
+  },
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-29",
+    "memory_gb": 2.6
+  },
+  "note": "CTranslate2 4.5.0. The model has to be downloaded first, with POST /v1/models/deepdml/faster-whisper-large-v3-turbo-ct2, which takes its last version. verbose_json gives the duration of the audio; json does not"
+}

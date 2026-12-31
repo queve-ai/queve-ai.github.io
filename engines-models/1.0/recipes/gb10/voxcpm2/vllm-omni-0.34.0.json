@@ -1,0 +1,59 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/voxcpm2/vllm-omni-0.34.0",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "openbmb VoxCPM2",
+    "kind": "tts",
+    "license": "apache-2.0",
+    "parameters_b": 2.29,
+    "active_b": 2.29
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm-omni",
+    "version": "0.34.0",
+    "image": "queveai/vllm-omni-voxcpm:0.34.0",
+    "digest": "sha256:e7949692ef2f404ce29dd09c61cfe7e28782b71eb2ece3e97afc1c29ba1a0130",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "openbmb/VoxCPM2",
+      "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+      "size_gb": 4.96
+    }
+  ],
+  "options": [
+    "--omni",
+    "--trust-remote-code",
+    "--deploy-config",
+    "/usr/local/lib/python3.12/dist-packages/vllm_omni/deploy/voxcpm2.yaml",
+    "--stage-overrides",
+    "{\"0\": {\"gpu_memory_utilization\": 0.1}}"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": true,
+  "measured": {
+    "figures": 6,
+    "date": "2026-12-16"
+  },
+  "note": "Measured in December 2026 with an image made apart, with the same packages and versions as this one, over vLLM-Omni"
+}

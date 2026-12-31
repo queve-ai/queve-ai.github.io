@@ -1,0 +1,79 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/nemotron-3.5-lightning/vllm-0.34.0-nvfp4-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
+    "kind": "llm",
+    "parameters_b": 30,
+    "active_b": 3,
+    "can": [
+      "reasoning",
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "vllm",
+    "version": "0.34.0",
+    "image": "vllm/vllm-openai:v0.34.0",
+    "digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+      "revision": "bee7596271d1495f6992ae224aefde4410e816b8",
+      "format": "nvfp4"
+    }
+  ],
+  "options": [
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.96",
+    "--max-num-seqs",
+    "16",
+    "--moe-backend",
+    "marlin",
+    "--kv-cache-dtype",
+    "fp8",
+    "--mamba-backend",
+    "flashinfer",
+    "--mamba-cache-mode",
+    "align",
+    "--reasoning-parser",
+    "nemotron_v3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder"
+  ],
+  "environment": {},
+  "container": {
+    "shared_memory_gb": 8
+  },
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 65536,
+    "requests": 16
+  },
+  "measured": {
+    "figures": 3,
+    "date": "2026-12"
+  },
+  "note": "Images: no"
+}

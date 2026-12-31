@@ -1,0 +1,3978 @@
+{
+  "format": "queve-recipes/1",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "date": "2026-12-31",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "gpus": {
+    "gb10": {
+      "name": "NVIDIA GB10",
+      "memory_gb": 121.6,
+      "compute_capability": "12.1"
+    },
+    "h100-nvl": {
+      "name": "NVIDIA H100 NVL",
+      "memory_gb": 94,
+      "compute_capability": "9.0"
+    },
+    "rtx-pro-4000-blackwell": {
+      "name": "NVIDIA RTX PRO 4000 Blackwell",
+      "memory_gb": 24,
+      "compute_capability": "12.0"
+    },
+    "tesla-v100s": {
+      "name": "NVIDIA Tesla V100S-PCIE-32GB",
+      "memory_gb": 32,
+      "compute_capability": "7.0"
+    }
+  },
+  "recipes": [
+    {
+      "id": "gb10/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16",
+      "file": "recipes/gb10/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "ACE-Step 1.5 XL turbo",
+      "kind": "music",
+      "engine": "audio.cpp",
+      "weights": "CaptainArni/audio.cpp-gguf",
+      "chosen": {
+        "first": [
+          "music"
+        ]
+      }
+    },
+    {
+      "id": "gb10/alia-40b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/gb10/alia-40b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "ALIA-40b-instruct (2606)",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "BSC-LT/ALIA-40b-instruct-2606"
+    },
+    {
+      "id": "gb10/bolt-e4b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/gb10/bolt-e4b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "gb10/bolt-e4b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/gb10/bolt-e4b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "gb10/clef-flash/sglang",
+      "file": "recipes/gb10/clef-flash/sglang.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Cloudflare Clef-Flash",
+      "kind": "classifier",
+      "engine": "sglang",
+      "weights": "Cloudflare/clef-flash",
+      "chosen": {
+        "first": [
+          "classification"
+        ]
+      }
+    },
+    {
+      "id": "gb10/cohere-transcribe-2.0-nano/vllm-bf16",
+      "file": "recipes/gb10/cohere-transcribe-2.0-nano/vllm-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0 Nano",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "CohereLabs/cohere-transcribe-2.0-nano-vllm",
+      "chosen": {
+        "others": [
+          {
+            "service": "stt",
+            "when": "speed or memory matter more than the last errors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/cohere-transcribe-2.0/vllm-cohere-asr-bf16",
+      "file": "recipes/gb10/cohere-transcribe-2.0/vllm-cohere-asr-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "CohereLabs/cohere-transcribe-2.0-vllm",
+      "chosen": {
+        "first": [
+          "stt"
+        ]
+      }
+    },
+    {
+      "id": "gb10/d3-flash/llama.cpp-v1.1.1-gguf-q8_0-official",
+      "file": "recipes/gb10/d3-flash/llama.cpp-v1.1.1-gguf-q8_0-official.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "vLLM Semantic Router d3-flash",
+      "kind": "classifier",
+      "engine": "llama.cpp",
+      "weights": "ggml-org/vllm-d3-flash-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "classification",
+            "when": "speed matters more than the last right answers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/flux2-klein-4b/vllm-omni-0.34.0",
+      "file": "recipes/gb10/flux2-klein-4b/vllm-omni-0.34.0.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "FLUX.2 [klein] 4B",
+      "kind": "image",
+      "engine": "vllm-omni",
+      "weights": "black-forest-labs/FLUX.2-klein-4B",
+      "chosen": {
+        "others": [
+          {
+            "service": "image",
+            "when": "speed matters and the image has no text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/fun-cosyvoice3-0.5b/vllm-omni-0.34.0-fp16-voice-tts",
+      "file": "recipes/gb10/fun-cosyvoice3-0.5b/vllm-omni-0.34.0-fp16-voice-tts.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Fun-CosyVoice3 0.5B (2512)",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+    },
+    {
+      "id": "gb10/gemma-4-12b-it/vllm-0.35.0-bf16",
+      "file": "recipes/gb10/gemma-4-12b-it/vllm-0.35.0-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gemma 4 12B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-12B-it"
+    },
+    {
+      "id": "gb10/gemma-4-12b-it/vllm-0.35.0-nvfp4-redhat",
+      "file": "recipes/gb10/gemma-4-12b-it/vllm-0.35.0-nvfp4-redhat.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gemma 4 12B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-12B-it-NVFP4"
+    },
+    {
+      "id": "gb10/gemma-4-26b-a4b-it/vllm-0.34.0-mtp4-nano",
+      "file": "recipes/gb10/gemma-4-26b-a4b-it/vllm-0.34.0-mtp4-nano.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-26B-A4B-it"
+    },
+    {
+      "id": "gb10/gemma-4-31b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/gb10/gemma-4-31b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gemma 4 31B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-31B-it",
+      "chosen": {
+        "others": [
+          {
+            "service": "minutes",
+            "when": "the minutes can wait"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/gemma-4-e4b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/gb10/gemma-4-e4b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "gb10/gemma-4-e4b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/gb10/gemma-4-e4b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "gb10/gemma-4-e4b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/gemma-4-e4b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "gb10/gepard-1.0/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/gb10/gepard-1.0/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Gepard 1.0",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "nineninesix/gepard-1.0",
+      "chosen": {
+        "others": [
+          {
+            "service": "tts",
+            "when": "speech has to start at once, as in a conversation, and a less natural voice is enough"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/gpt-oss-120b/vllm-0.35.0-mxfp4-voice-minutes",
+      "file": "recipes/gb10/gpt-oss-120b/vllm-0.35.0-mxfp4-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "gpt-oss-120b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "gb10/gpt-oss-20b/vllm-0.35.0-mxfp4-voice-minutes",
+      "file": "recipes/gb10/gpt-oss-20b/vllm-0.35.0-mxfp4-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "gpt-oss-20b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "gb10/granite-4.2-8b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/gb10/granite-4.2-8b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b"
+    },
+    {
+      "id": "gb10/granite-4.2-8b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/gb10/granite-4.2-8b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b"
+    },
+    {
+      "id": "gb10/granite-4.2-8b/vllm-0.35.0-bf16-official-live-minutes",
+      "file": "recipes/gb10/granite-4.2-8b/vllm-0.35.0-bf16-official-live-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b",
+      "chosen": {
+        "first": [
+          "live_minutes"
+        ]
+      }
+    },
+    {
+      "id": "gb10/granite-speech-4.1-2b-plus/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/gb10/granite-speech-4.1-2b-plus/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Granite Speech 4.1 2B Plus",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-speech-4.1-2b-plus"
+    },
+    {
+      "id": "gb10/hy-mt3-1.8b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/hy-mt3-1.8b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Hy-MT3 1.8B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-1.8B"
+    },
+    {
+      "id": "gb10/hy-mt3-30b-a3b/vllm-0.35.0-fp8-voice-translation",
+      "file": "recipes/gb10/hy-mt3-30b-a3b/vllm-0.35.0-fp8-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Hy-MT3 30B-A3B (MoE)",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-30B-A3B-FP8"
+    },
+    {
+      "id": "gb10/hy-mt3-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/hy-mt3-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Hy-MT3 7B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-7B"
+    },
+    {
+      "id": "gb10/index-translate-2b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/index-translate-2b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Index-Translate 2B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "IndexTeam/Index-Translate-2B"
+    },
+    {
+      "id": "gb10/index-translate-9b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/index-translate-9b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Index-Translate 9B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "IndexTeam/Index-Translate-9B",
+      "chosen": {
+        "others": [
+          {
+            "service": "translation",
+            "when": "it does not have to be live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/inkling-2-mini/sglang-inkling-2-mini-nano",
+      "file": "recipes/gb10/inkling-2-mini/sglang-inkling-2-mini-nano.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Inkling 2 Mini",
+      "kind": "llm",
+      "engine": "sglang",
+      "weights": "thinkingmachines/Inkling-2-Mini"
+    },
+    {
+      "id": "gb10/lightonocr-3-0.8b/vllm-bf16",
+      "file": "recipes/gb10/lightonocr-3-0.8b/vllm-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "LightOnOCR-3-0.8B",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "lightonai/LightOnOCR-3-0.8B"
+    },
+    {
+      "id": "gb10/lightonocr-3-4b/vllm-bf16",
+      "file": "recipes/gb10/lightonocr-3-4b/vllm-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "LightOnOCR-3-4B",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "lightonai/LightOnOCR-3-4B"
+    },
+    {
+      "id": "gb10/minicpm-ocr-1.0/vllm-bf16",
+      "file": "recipes/gb10/minicpm-ocr-1.0/vllm-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "MiniCPM-OCR 1.0",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "openbmb/MiniCPM-OCR-1.0"
+    },
+    {
+      "id": "gb10/minicpm5-15b-a2.5b/vllm-0.35.0-bf16",
+      "file": "recipes/gb10/minicpm5-15b-a2.5b/vllm-0.35.0-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "MiniCPM5-15B-A2.5B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openbmb/MiniCPM5-15B-A2.5B"
+    },
+    {
+      "id": "gb10/ministral-3-14b/vllm-0.35.0-fp8-voice-minutes",
+      "file": "recipes/gb10/ministral-3-14b/vllm-0.35.0-fp8-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Ministral 3 14B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/Ministral-3-14B-Instruct-2512"
+    },
+    {
+      "id": "gb10/ministral-3-14b/vllm-0.35.0-fp8-voice-live-minutes",
+      "file": "recipes/gb10/ministral-3-14b/vllm-0.35.0-fp8-voice-live-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Ministral 3 14B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/Ministral-3-14B-Instruct-2512"
+    },
+    {
+      "id": "gb10/mistral-5-nano/vllm-nightly-fc695559-mxfp4",
+      "file": "recipes/gb10/mistral-5-nano/vllm-nightly-fc695559-mxfp4.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Mistral 5 Nano (NemoChonk Nano 95B-A7B, preview)",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "chosen": {
+        "others": [
+          {
+            "service": "agents",
+            "when": "the machine is only for agents: it is too slow for chat. Its license asks for an agreement to offer it as a service"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/moss-transcribe-diarize/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/gb10/moss-transcribe-diarize/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "MOSS-Transcribe-Diarize 0.9B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "OpenMOSS-Team/MOSS-Transcribe-Diarize"
+    },
+    {
+      "id": "gb10/moss-tts-nano-100m/vllm-omni-0.34.0-fp32-voice-tts",
+      "file": "recipes/gb10/moss-tts-nano-100m/vllm-omni-0.34.0-fp32-voice-tts.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "MOSS-TTS-Nano 100M",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTS-Nano-100M"
+    },
+    {
+      "id": "gb10/moss-tts-realtime/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/gb10/moss-tts-realtime/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "MOSS-TTS-Realtime",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTS-Realtime"
+    },
+    {
+      "id": "gb10/moss-ttsd-v1.0/vllm-omni-0.34.0",
+      "file": "recipes/gb10/moss-ttsd-v1.0/vllm-omni-0.34.0.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "OpenMOSS MOSS-TTSD v1.0",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTSD-v1.0"
+    },
+    {
+      "id": "gb10/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms-translated-captions",
+      "file": "recipes/gb10/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms-translated-captions.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+      "kind": "stt",
+      "engine": "sherpa-onnx",
+      "weights": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-80ms-2026-06-11",
+      "chosen": {
+        "others": [
+          {
+            "service": "translated_captions",
+            "when": "more people speak at once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-int8-560ms",
+      "file": "recipes/gb10/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-int8-560ms.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+      "kind": "stt",
+      "engine": "sherpa-onnx",
+      "weights": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11",
+      "chosen": {
+        "first": [
+          "captions"
+        ]
+      }
+    },
+    {
+      "id": "gb10/nemotron-3.5-lightning/vllm-0.34.0-nvfp4-dspark3-nano",
+      "file": "recipes/gb10/nemotron-3.5-lightning/vllm-0.34.0-nvfp4-dspark3-nano.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+    },
+    {
+      "id": "gb10/nemotron-3.5-lightning/vllm-0.35.0-nvfp4-voice-translation",
+      "file": "recipes/gb10/nemotron-3.5-lightning/vllm-0.35.0-nvfp4-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+    },
+    {
+      "id": "gb10/nemotron-3.5-super-vl-120b-a12b/vllm-0.35.0-nvfp4",
+      "file": "recipes/gb10/nemotron-3.5-super-vl-120b-a12b/vllm-0.35.0-nvfp4.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "NVIDIA Nemotron 3.5 Super VL 120B-A12B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
+    },
+    {
+      "id": "gb10/nuextract3/vllm-0.35.0-fp8",
+      "file": "recipes/gb10/nuextract3/vllm-0.35.0-fp8.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "NuMind NuExtract3",
+      "kind": "extraction",
+      "engine": "vllm",
+      "weights": "numind/NuExtract3-FP8",
+      "chosen": {
+        "first": [
+          "extraction"
+        ]
+      }
+    },
+    {
+      "id": "gb10/omnivoice/vllm-omni-0.34.0-fp16-voice-tts",
+      "file": "recipes/gb10/omnivoice/vllm-omni-0.34.0-fp16-voice-tts.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "OmniVoice",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "k2-fsa/OmniVoice"
+    },
+    {
+      "id": "gb10/ovisocr3/vllm-bf16",
+      "file": "recipes/gb10/ovisocr3/vllm-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "OvisOCR3",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "ATH-MaaS/OvisOCR3"
+    },
+    {
+      "id": "gb10/paddleocr-vl-1.8/llama.cpp-v1.1.1-gguf-official",
+      "file": "recipes/gb10/paddleocr-vl-1.8/llama.cpp-v1.1.1-gguf-official.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "PaddleOCR-VL-1.8",
+      "kind": "ocr",
+      "engine": "llama.cpp",
+      "weights": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+      "chosen": {
+        "first": [
+          "ocr"
+        ]
+      }
+    },
+    {
+      "id": "gb10/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public",
+      "file": "recipes/gb10/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "pyannote speaker-diarization-community-1",
+      "kind": "diarization",
+      "engine": "pyannote",
+      "weights": "pyannote/speaker-diarization-community-1",
+      "chosen": {
+        "first": [
+          "diarization"
+        ]
+      }
+    },
+    {
+      "id": "gb10/qwen3-asr-0.6b/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/gb10/qwen3-asr-0.6b/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3-ASR 0.6B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3-ASR-0.6B"
+    },
+    {
+      "id": "gb10/qwen3-asr-1.7b/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/gb10/qwen3-asr-1.7b/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3-ASR 1.7B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "id": "gb10/qwen3-omni-30b-a3b/vllm-omni-0.34.0-bf16-voice-to-voice",
+      "file": "recipes/gb10/qwen3-omni-30b-a3b/vllm-omni-0.34.0-bf16-voice-to-voice.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3-Omni 30B-A3B Instruct",
+      "kind": "speech_to_speech",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "chosen": {
+        "others": [
+          {
+            "service": "voice_translation",
+            "when": "the delay does not matter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gb10/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0",
+      "file": "recipes/gb10/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-0.6B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+    },
+    {
+      "id": "gb10/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/gb10/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-0.6B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+    },
+    {
+      "id": "gb10/qwen3-tts-12hz-1.7b/vllm-omni-0.34.0-unstated",
+      "file": "recipes/gb10/qwen3-tts-12hz-1.7b/vllm-omni-0.34.0-unstated.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-1.7B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+    },
+    {
+      "id": "gb10/qwen3-tts-12hz-1.7b/vllm-omni-0.34.0-voicedesign",
+      "file": "recipes/gb10/qwen3-tts-12hz-1.7b/vllm-omni-0.34.0-voicedesign.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-1.7B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+    },
+    {
+      "id": "gb10/qwen3.5-9b/vllm-0.35.0-nvfp4-mtp2-nano",
+      "file": "recipes/gb10/qwen3.5-9b/vllm-0.35.0-nvfp4-mtp2-nano.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3.5-9B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "AxionML/Qwen3.5-9B-NVFP4"
+    },
+    {
+      "id": "gb10/qwen3.6-35b-a3b/vllm-0.34.0-nvfp4-mtp3-nano",
+      "file": "recipes/gb10/qwen3.6-35b-a3b/vllm-0.34.0-nvfp4-mtp3-nano.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    },
+    {
+      "id": "gb10/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-minutes",
+      "file": "recipes/gb10/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8"
+    },
+    {
+      "id": "gb10/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-live-minutes",
+      "file": "recipes/gb10/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-live-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8"
+    },
+    {
+      "id": "gb10/qwen3.6-35b-a3b/vllm-0.35.0-fp8-official-minutes",
+      "file": "recipes/gb10/qwen3.6-35b-a3b/vllm-0.35.0-fp8-official-minutes.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "chosen": {
+        "first": [
+          "minutes"
+        ]
+      }
+    },
+    {
+      "id": "gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-nano",
+      "file": "recipes/gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-nano.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-radixark-kv30g-service",
+      "file": "recipes/gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-radixark-kv30g-service.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-radixark-service",
+      "file": "recipes/gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-radixark-service.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-multilingual-service",
+      "file": "recipes/gb10/qwen4-35b-a3b/vllm-qwen4-nvfp4-multilingual-service.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "queve-ai/Qwen4-35B-A3B-NVFP4-multilingual",
+      "chosen": {
+        "first": [
+          "chat",
+          "rag",
+          "agents",
+          "documents"
+        ]
+      }
+    },
+    {
+      "id": "gb10/salamandra-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/salamandra-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Salamandra 7B Instruct",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandra-7b-instruct-2606"
+    },
+    {
+      "id": "gb10/salamandrata-2b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/salamandrata-2b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "SalamandraTA 2B Instruct",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandraTA-2b-instruct"
+    },
+    {
+      "id": "gb10/salamandrata-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/gb10/salamandrata-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "SalamandraTA 7B Instruct (v3)",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandraTA-7b-instruct"
+    },
+    {
+      "id": "gb10/voxcpm2/vllm-omni-0.34.0",
+      "file": "recipes/gb10/voxcpm2/vllm-omni-0.34.0.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "openbmb VoxCPM2",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "openbmb/VoxCPM2",
+      "chosen": {
+        "first": [
+          "tts"
+        ]
+      }
+    },
+    {
+      "id": "gb10/voxtral-4b-tts/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/gb10/voxtral-4b-tts/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral 4B TTS 2603",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "mistralai/Voxtral-4B-TTS-2603"
+    },
+    {
+      "id": "gb10/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/gb10/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 3B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-3B-2507"
+    },
+    {
+      "id": "gb10/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt-2",
+      "file": "recipes/gb10/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt-2.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 3B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-3B-2507"
+    },
+    {
+      "id": "gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-translated-captions",
+      "file": "recipes/gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-translated-captions.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "chosen": {
+        "first": [
+          "translated_captions"
+        ]
+      }
+    },
+    {
+      "id": "gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice",
+      "file": "recipes/gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-2",
+      "file": "recipes/gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-2.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-3",
+      "file": "recipes/gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-3.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions-2",
+      "file": "recipes/gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions-2.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/gb10/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "gb10/voxtral-small-24b/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/gb10/voxtral-small-24b/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Voxtral Small 24B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Small-24B-2507"
+    },
+    {
+      "id": "gb10/whisper-large-v3-turbo/vllm-0.35.0-bf16",
+      "file": "recipes/gb10/whisper-large-v3-turbo/vllm-0.35.0-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3-turbo"
+    },
+    {
+      "id": "gb10/whisper-large-v3-turbo/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/gb10/whisper-large-v3-turbo/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3-turbo"
+    },
+    {
+      "id": "gb10/whisper-large-v3/vllm-0.35.0-bf16",
+      "file": "recipes/gb10/whisper-large-v3/vllm-0.35.0-bf16.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Whisper large-v3",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3"
+    },
+    {
+      "id": "gb10/whisper-large-v3/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/gb10/whisper-large-v3/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Whisper large-v3",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3"
+    },
+    {
+      "id": "gb10/z-image-turbo/vllm-omni-0.34.0",
+      "file": "recipes/gb10/z-image-turbo/vllm-omni-0.34.0.json",
+      "gpu": "gb10",
+      "gpus": 1,
+      "model": "Z-Image-Turbo",
+      "kind": "image",
+      "engine": "vllm-omni",
+      "weights": "Tongyi-MAI/Z-Image-Turbo",
+      "chosen": {
+        "first": [
+          "image"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16",
+      "file": "recipes/h100-nvl/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "ACE-Step 1.5 XL turbo",
+      "kind": "music",
+      "engine": "audio.cpp",
+      "weights": "CaptainArni/audio.cpp-gguf",
+      "chosen": {
+        "first": [
+          "music"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/alia-40b/vllm-0.35.0-fp8-voice-minutes",
+      "file": "recipes/h100-nvl/alia-40b/vllm-0.35.0-fp8-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "ALIA-40b-instruct (2606)",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "BSC-LT/ALIA-40b-instruct-2606"
+    },
+    {
+      "id": "h100-nvl/bolt-e4b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/h100-nvl/bolt-e4b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "h100-nvl/bolt-e4b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/h100-nvl/bolt-e4b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "h100-nvl/clef-flash/sglang-dev-clef-bf16",
+      "file": "recipes/h100-nvl/clef-flash/sglang-dev-clef-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Cloudflare Clef-Flash",
+      "kind": "classifier",
+      "engine": "sglang",
+      "weights": "Cloudflare/clef-flash",
+      "chosen": {
+        "first": [
+          "classification"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/cohere-transcribe-2.0/vllm-cohere-asr-bf16",
+      "file": "recipes/h100-nvl/cohere-transcribe-2.0/vllm-cohere-asr-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "CohereLabs/cohere-transcribe-2.0-vllm",
+      "chosen": {
+        "first": [
+          "stt"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/cohere-transcribe-2.0/vllm-bf16-0.12",
+      "file": "recipes/h100-nvl/cohere-transcribe-2.0/vllm-bf16-0.12.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "CohereLabs/cohere-transcribe-2.0-vllm"
+    },
+    {
+      "id": "h100-nvl/cohere-transcribe-2.0/vllm-bf16-0.12-expandable",
+      "file": "recipes/h100-nvl/cohere-transcribe-2.0/vllm-bf16-0.12-expandable.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "CohereLabs/cohere-transcribe-2.0-vllm"
+    },
+    {
+      "id": "h100-nvl/flux2-klein-4b/vllm-omni-0.34.0-bf16",
+      "file": "recipes/h100-nvl/flux2-klein-4b/vllm-omni-0.34.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "FLUX.2 [klein] 4B",
+      "kind": "image",
+      "engine": "vllm-omni",
+      "weights": "black-forest-labs/FLUX.2-klein-4B",
+      "chosen": {
+        "others": [
+          {
+            "service": "image",
+            "when": "speed matters and the image has no text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/fun-cosyvoice3-0.5b/vllm-omni-0.34.0-fp16-voice-tts",
+      "file": "recipes/h100-nvl/fun-cosyvoice3-0.5b/vllm-omni-0.34.0-fp16-voice-tts.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Fun-CosyVoice3 0.5B (2512)",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+    },
+    {
+      "id": "h100-nvl/gemma-4-12b-it/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/gemma-4-12b-it/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 12B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-12B-it"
+    },
+    {
+      "id": "h100-nvl/gemma-4-12b-it/vllm-0.35.0-nano",
+      "file": "recipes/h100-nvl/gemma-4-12b-it/vllm-0.35.0-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 12B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-12B-it"
+    },
+    {
+      "id": "h100-nvl/gemma-4-26b-a4b-it/vllm-0.35.0-fp8",
+      "file": "recipes/h100-nvl/gemma-4-26b-a4b-it/vllm-0.35.0-fp8.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic"
+    },
+    {
+      "id": "h100-nvl/gemma-4-26b-a4b-it/vllm-0.35.0-fp8-32k-nano",
+      "file": "recipes/h100-nvl/gemma-4-26b-a4b-it/vllm-0.35.0-fp8-32k-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic"
+    },
+    {
+      "id": "h100-nvl/gemma-4-26b-a4b-it/vllm-0.35.0-fp8-nano",
+      "file": "recipes/h100-nvl/gemma-4-26b-a4b-it/vllm-0.35.0-fp8-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic"
+    },
+    {
+      "id": "h100-nvl/gemma-4-31b/vllm-0.35.0-fp8-voice-minutes",
+      "file": "recipes/h100-nvl/gemma-4-31b/vllm-0.35.0-fp8-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 31B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-31B-it",
+      "chosen": {
+        "others": [
+          {
+            "service": "minutes",
+            "when": "a judge that is not of its own family is wanted: it scored the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/gemma-4-e4b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/h100-nvl/gemma-4-e4b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "h100-nvl/gemma-4-e4b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/h100-nvl/gemma-4-e4b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "h100-nvl/gemma-4-e4b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/gemma-4-e4b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "h100-nvl/gpt-oss-120b/vllm-0.35.0-mxfp4",
+      "file": "recipes/h100-nvl/gpt-oss-120b/vllm-0.35.0-mxfp4.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "gpt-oss-120b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "h100-nvl/gpt-oss-120b/vllm-0.35.0-mxfp4-nano",
+      "file": "recipes/h100-nvl/gpt-oss-120b/vllm-0.35.0-mxfp4-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "gpt-oss-120b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "h100-nvl/gpt-oss-120b/vllm-0.35.0-mxfp4-voice-minutes",
+      "file": "recipes/h100-nvl/gpt-oss-120b/vllm-0.35.0-mxfp4-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "gpt-oss-120b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "h100-nvl/gpt-oss-20b/vllm-0.35.0-mxfp4",
+      "file": "recipes/h100-nvl/gpt-oss-20b/vllm-0.35.0-mxfp4.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "gpt-oss-20b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "h100-nvl/gpt-oss-20b/vllm-0.35.0-mxfp4-nano",
+      "file": "recipes/h100-nvl/gpt-oss-20b/vllm-0.35.0-mxfp4-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "gpt-oss-20b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "h100-nvl/gpt-oss-20b/vllm-0.35.0-mxfp4-voice-minutes",
+      "file": "recipes/h100-nvl/gpt-oss-20b/vllm-0.35.0-mxfp4-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "gpt-oss-20b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "h100-nvl/granite-4.2-8b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/h100-nvl/granite-4.2-8b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b"
+    },
+    {
+      "id": "h100-nvl/granite-4.2-8b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/h100-nvl/granite-4.2-8b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b",
+      "chosen": {
+        "others": [
+          {
+            "service": "live_minutes",
+            "when": "there are more meetings at once than Qwen3.6 holds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/granite-speech-4.1-2b-plus/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/h100-nvl/granite-speech-4.1-2b-plus/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Granite Speech 4.1 2B Plus",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-speech-4.1-2b-plus"
+    },
+    {
+      "id": "h100-nvl/hy-mt3-1.8b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/hy-mt3-1.8b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Hy-MT3 1.8B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-1.8B"
+    },
+    {
+      "id": "h100-nvl/hy-mt3-30b-a3b/vllm-0.35.0-fp8-voice-translation",
+      "file": "recipes/h100-nvl/hy-mt3-30b-a3b/vllm-0.35.0-fp8-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Hy-MT3 30B-A3B (MoE)",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-30B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/hy-mt3-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/hy-mt3-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Hy-MT3 7B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-7B"
+    },
+    {
+      "id": "h100-nvl/index-translate-2b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/index-translate-2b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Index-Translate 2B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "IndexTeam/Index-Translate-2B",
+      "chosen": {
+        "others": [
+          {
+            "service": "translation",
+            "when": "there is little memory left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/index-translate-9b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/index-translate-9b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Index-Translate 9B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "IndexTeam/Index-Translate-9B"
+    },
+    {
+      "id": "h100-nvl/index-translate-9b/vllm-0.35.0-bf16-official-translation",
+      "file": "recipes/h100-nvl/index-translate-9b/vllm-0.35.0-bf16-official-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Index-Translate 9B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "IndexTeam/Index-Translate-9B",
+      "chosen": {
+        "first": [
+          "translation"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/inkling-2-mini/sglang",
+      "file": "recipes/h100-nvl/inkling-2-mini/sglang.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Inkling 2 Mini",
+      "kind": "llm",
+      "engine": "sglang",
+      "weights": "thinkingmachines/Inkling-2-Mini"
+    },
+    {
+      "id": "h100-nvl/inkling-2-mini/sglang-inkling-2-mini-nano",
+      "file": "recipes/h100-nvl/inkling-2-mini/sglang-inkling-2-mini-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Inkling 2 Mini",
+      "kind": "llm",
+      "engine": "sglang",
+      "weights": "thinkingmachines/Inkling-2-Mini"
+    },
+    {
+      "id": "h100-nvl/lightonocr-3-0.8b/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/lightonocr-3-0.8b/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "LightOnOCR-3-0.8B",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "lightonai/LightOnOCR-3-0.8B"
+    },
+    {
+      "id": "h100-nvl/minicpm-ocr-1.0/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/minicpm-ocr-1.0/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "MiniCPM-OCR 1.0",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "openbmb/MiniCPM-OCR-1.0"
+    },
+    {
+      "id": "h100-nvl/minicpm5-15b-a2.5b/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/minicpm5-15b-a2.5b/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "MiniCPM5-15B-A2.5B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openbmb/MiniCPM5-15B-A2.5B",
+      "chosen": {
+        "others": [
+          {
+            "service": "chat",
+            "when": "many short requests at once and no hard questions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/minicpm5-15b-a2.5b/vllm-0.35.0-nano",
+      "file": "recipes/h100-nvl/minicpm5-15b-a2.5b/vllm-0.35.0-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "MiniCPM5-15B-A2.5B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openbmb/MiniCPM5-15B-A2.5B"
+    },
+    {
+      "id": "h100-nvl/ministral-3-14b/vllm-0.35.0-fp8-voice-minutes",
+      "file": "recipes/h100-nvl/ministral-3-14b/vllm-0.35.0-fp8-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Ministral 3 14B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/Ministral-3-14B-Instruct-2512"
+    },
+    {
+      "id": "h100-nvl/ministral-3-14b/vllm-0.35.0-fp8-voice-live-minutes",
+      "file": "recipes/h100-nvl/ministral-3-14b/vllm-0.35.0-fp8-voice-live-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Ministral 3 14B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/Ministral-3-14B-Instruct-2512"
+    },
+    {
+      "id": "h100-nvl/mistral-5-nano/vllm-nightly-fc695559-nano",
+      "file": "recipes/h100-nvl/mistral-5-nano/vllm-nightly-fc695559-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Mistral 5 Nano (NemoChonk Nano 95B-A7B, preview)",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+      "id": "h100-nvl/moss-transcribe-diarize/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/h100-nvl/moss-transcribe-diarize/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "MOSS-Transcribe-Diarize 0.9B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "OpenMOSS-Team/MOSS-Transcribe-Diarize"
+    },
+    {
+      "id": "h100-nvl/moss-tts-nano-100m/vllm-omni-0.34.0-fp32-voice-tts",
+      "file": "recipes/h100-nvl/moss-tts-nano-100m/vllm-omni-0.34.0-fp32-voice-tts.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "MOSS-TTS-Nano 100M",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTS-Nano-100M"
+    },
+    {
+      "id": "h100-nvl/moss-tts-realtime/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/h100-nvl/moss-tts-realtime/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "MOSS-TTS-Realtime",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTS-Realtime"
+    },
+    {
+      "id": "h100-nvl/moss-ttsd-v1.0/vllm-omni-bf16",
+      "file": "recipes/h100-nvl/moss-ttsd-v1.0/vllm-omni-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "OpenMOSS MOSS-TTSD v1.0",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTSD-v1.0"
+    },
+    {
+      "id": "h100-nvl/muse-glimmer-1.5-30b/vllm-muse-glimmer-15-fp8-nano",
+      "file": "recipes/h100-nvl/muse-glimmer-1.5-30b/vllm-muse-glimmer-15-fp8-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Muse Glimmer 1.5 30B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "meta-models/Muse-Glimmer-1.5-30B"
+    },
+    {
+      "id": "h100-nvl/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms-translated-captions",
+      "file": "recipes/h100-nvl/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms-translated-captions.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+      "kind": "stt",
+      "engine": "sherpa-onnx",
+      "weights": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-80ms-2026-06-11",
+      "chosen": {
+        "others": [
+          {
+            "service": "translated_captions",
+            "when": "more people speak at once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms",
+      "file": "recipes/h100-nvl/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+      "kind": "stt",
+      "engine": "sherpa-onnx",
+      "weights": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-80ms-2026-06-11",
+      "chosen": {
+        "others": [
+          {
+            "service": "captions",
+            "when": "more people speak at once, and errors are accepted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/nemotron-3.5-lightning/vllm-0.35.0-nvfp4-voice-translation",
+      "file": "recipes/h100-nvl/nemotron-3.5-lightning/vllm-0.35.0-nvfp4-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+    },
+    {
+      "id": "h100-nvl/nemotron-3.5-super-vl-120b-a12b/vllm-0.35.0-nvfp4-nano",
+      "file": "recipes/h100-nvl/nemotron-3.5-super-vl-120b-a12b/vllm-0.35.0-nvfp4-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "NVIDIA Nemotron 3.5 Super VL 120B-A12B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
+    },
+    {
+      "id": "h100-nvl/nuextract3/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/nuextract3/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "NuMind NuExtract3",
+      "kind": "extraction",
+      "engine": "vllm",
+      "weights": "numind/NuExtract3",
+      "chosen": {
+        "first": [
+          "extraction"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/nuextract3/vllm-0.35.0-fp8",
+      "file": "recipes/h100-nvl/nuextract3/vllm-0.35.0-fp8.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "NuMind NuExtract3",
+      "kind": "extraction",
+      "engine": "vllm",
+      "weights": "numind/NuExtract3-FP8"
+    },
+    {
+      "id": "h100-nvl/nuextract3/vllm-0.35.0-int8",
+      "file": "recipes/h100-nvl/nuextract3/vllm-0.35.0-int8.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "NuMind NuExtract3",
+      "kind": "extraction",
+      "engine": "vllm",
+      "weights": "numind/NuExtract3-W8A8"
+    },
+    {
+      "id": "h100-nvl/omnivoice/vllm-omni-0.34.0-fp16-voice-tts",
+      "file": "recipes/h100-nvl/omnivoice/vllm-omni-0.34.0-fp16-voice-tts.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "OmniVoice",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "k2-fsa/OmniVoice"
+    },
+    {
+      "id": "h100-nvl/ovisocr3/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/ovisocr3/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "OvisOCR3",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "ATH-MaaS/OvisOCR3",
+      "chosen": {
+        "first": [
+          "ocr"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/paddleocr-vl-1.8/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/paddleocr-vl-1.8/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "PaddleOCR-VL-1.8",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "chosen": {
+        "others": [
+          {
+            "service": "ocr",
+            "when": "the GPU is shared, or the layout of the page matters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public",
+      "file": "recipes/h100-nvl/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "pyannote speaker-diarization-community-1",
+      "kind": "diarization",
+      "engine": "pyannote",
+      "weights": "pyannote/speaker-diarization-community-1",
+      "chosen": {
+        "first": [
+          "diarization"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/qwen3-asr-1.7b/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/h100-nvl/qwen3-asr-1.7b/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3-ASR 1.7B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "id": "h100-nvl/qwen3-omni-30b-a3b/vllm-omni-0.34.0-bf16-voice-to-voice",
+      "file": "recipes/h100-nvl/qwen3-omni-30b-a3b/vllm-omni-0.34.0-bf16-voice-to-voice.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3-Omni 30B-A3B Instruct",
+      "kind": "speech_to_speech",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "chosen": {
+        "others": [
+          {
+            "service": "voice_translation",
+            "when": "the delay does not matter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-eager",
+      "file": "recipes/h100-nvl/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-eager.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-0.6B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+    },
+    {
+      "id": "h100-nvl/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/h100-nvl/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-0.6B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "chosen": {
+        "others": [
+          {
+            "service": "tts",
+            "when": "speech has to start at once, as in a conversation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/qwen3-tts-12hz-1.7b/vllm-omni-0.34.0-bf16-eager",
+      "file": "recipes/h100-nvl/qwen3-tts-12hz-1.7b/vllm-omni-0.34.0-bf16-eager.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-1.7B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+    },
+    {
+      "id": "h100-nvl/qwen3.5-9b/vllm-0.35.0-bf16-mtp2",
+      "file": "recipes/h100-nvl/qwen3.5-9b/vllm-0.35.0-bf16-mtp2.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.5-9B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.5-9B"
+    },
+    {
+      "id": "h100-nvl/qwen3.5-9b/vllm-0.35.0-fp8",
+      "file": "recipes/h100-nvl/qwen3.5-9b/vllm-0.35.0-fp8.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.5-9B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/Qwen3.5-9B-FP8-dynamic"
+    },
+    {
+      "id": "h100-nvl/qwen3.5-9b/vllm-0.35.0-fp8-nano",
+      "file": "recipes/h100-nvl/qwen3.5-9b/vllm-0.35.0-fp8-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.5-9B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/Qwen3.5-9B-FP8-dynamic"
+    },
+    {
+      "id": "h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-nano",
+      "file": "recipes/h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-minutes",
+      "file": "recipes/h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-live-minutes",
+      "file": "recipes/h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-voice-live-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-official-minutes",
+      "file": "recipes/h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-official-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "chosen": {
+        "first": [
+          "minutes"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-official-live-minutes",
+      "file": "recipes/h100-nvl/qwen3.6-35b-a3b/vllm-0.35.0-fp8-official-live-minutes.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "chosen": {
+        "first": [
+          "live_minutes"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/qwen3.8-27b/vllm-0.35.0-fp8-nano",
+      "file": "recipes/h100-nvl/qwen3.8-27b/vllm-0.35.0-fp8-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen3.8-27B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3.8-27B-FP8"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-service",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-service.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen4-35B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-nano",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-nano.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen4-35B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-service",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-service.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen4-35B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-alone",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-alone.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "queve-ai/Qwen4-35B-A3B-FP8-multilingual",
+      "chosen": {
+        "first": [
+          "chat",
+          "rag",
+          "agents",
+          "documents",
+          "vision"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.66",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.66.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "queve-ai/Qwen4-35B-A3B-FP8-multilingual"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.80",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.80.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "queve-ai/Qwen4-35B-A3B-FP8-multilingual"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.80-priority",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.80-priority.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "queve-ai/Qwen4-35B-A3B-FP8-multilingual"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.77-priority",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-lora1.0-0.77-priority.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "queve-ai/Qwen4-35B-A3B-FP8-multilingual"
+    },
+    {
+      "id": "h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-0.66",
+      "file": "recipes/h100-nvl/qwen4-35b-a3b/vllm-qwen4-fp8-mtp3-kv-fp8-0.66.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen4-35B-A3B-FP8"
+    },
+    {
+      "id": "h100-nvl/salamandra-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/salamandra-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Salamandra 7B Instruct",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandra-7b-instruct-2606"
+    },
+    {
+      "id": "h100-nvl/salamandrata-2b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/salamandrata-2b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "SalamandraTA 2B Instruct",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandraTA-2b-instruct"
+    },
+    {
+      "id": "h100-nvl/salamandrata-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/h100-nvl/salamandrata-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "SalamandraTA 7B Instruct (v3)",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandraTA-7b-instruct"
+    },
+    {
+      "id": "h100-nvl/voxcpm2/vllm-omni-bf16",
+      "file": "recipes/h100-nvl/voxcpm2/vllm-omni-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "openbmb VoxCPM2",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "openbmb/VoxCPM2",
+      "chosen": {
+        "first": [
+          "tts"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/voxtral-4b-tts/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/h100-nvl/voxtral-4b-tts/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral 4B TTS 2603",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "mistralai/Voxtral-4B-TTS-2603"
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/h100-nvl/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 3B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-3B-2507"
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt-2",
+      "file": "recipes/h100-nvl/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt-2.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 3B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-3B-2507"
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-translated-captions",
+      "file": "recipes/h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-translated-captions.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "chosen": {
+        "first": [
+          "translated_captions"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice",
+      "file": "recipes/h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-2",
+      "file": "recipes/h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-2.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-3",
+      "file": "recipes/h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-to-voice-3.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "chosen": {
+        "first": [
+          "captions"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions-2",
+      "file": "recipes/h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions-2.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/h100-nvl/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "h100-nvl/voxtral-small-24b/vllm-0.35.0-fp8-voice-stt",
+      "file": "recipes/h100-nvl/voxtral-small-24b/vllm-0.35.0-fp8-voice-stt.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Voxtral Small 24B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Small-24B-2507"
+    },
+    {
+      "id": "h100-nvl/wan2.2-i2v-a14b/vllm-omni-0.34.0-nvfp4-autoround",
+      "file": "recipes/h100-nvl/wan2.2-i2v-a14b/vllm-omni-0.34.0-nvfp4-autoround.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Wan2.2 I2V-A14B",
+      "kind": "video",
+      "engine": "vllm-omni",
+      "weights": "intel-ai/Wan2.2-I2V-A14B-Diffusers-NVFP4-AutoRound",
+      "chosen": {
+        "others": [
+          {
+            "service": "video",
+            "when": "the same, from an image"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/wan2.2-t2v-a14b/vllm-omni-0.34.0-nvfp4-autoround",
+      "file": "recipes/h100-nvl/wan2.2-t2v-a14b/vllm-omni-0.34.0-nvfp4-autoround.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Wan2.2 T2V-A14B",
+      "kind": "video",
+      "engine": "vllm-omni",
+      "weights": "intel-ai/Wan2.2-T2V-A14B-Diffusers-NVFP4-AutoRound",
+      "chosen": {
+        "others": [
+          {
+            "service": "video",
+            "when": "a larger model is wanted, at 480p, with an image that anyone can download"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official",
+      "file": "recipes/h100-nvl/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Wan2.2 TI2V-5B",
+      "kind": "video",
+      "engine": "sd.cpp",
+      "weights": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "chosen": {
+        "first": [
+          "video"
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official-tiles",
+      "file": "recipes/h100-nvl/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official-tiles.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Wan2.2 TI2V-5B",
+      "kind": "video",
+      "engine": "sd.cpp",
+      "weights": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "video",
+            "when": "the GPU is shared: half of the memory, for a little more time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h100-nvl/whisper-large-v3-turbo/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/whisper-large-v3-turbo/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3-turbo"
+    },
+    {
+      "id": "h100-nvl/whisper-large-v3-turbo/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/h100-nvl/whisper-large-v3-turbo/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3-turbo"
+    },
+    {
+      "id": "h100-nvl/whisper-large-v3/vllm-0.35.0-bf16",
+      "file": "recipes/h100-nvl/whisper-large-v3/vllm-0.35.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Whisper large-v3",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3"
+    },
+    {
+      "id": "h100-nvl/whisper-large-v3/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/h100-nvl/whisper-large-v3/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Whisper large-v3",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3"
+    },
+    {
+      "id": "h100-nvl/z-image-turbo/vllm-omni-0.34.0-bf16",
+      "file": "recipes/h100-nvl/z-image-turbo/vllm-omni-0.34.0-bf16.json",
+      "gpu": "h100-nvl",
+      "gpus": 1,
+      "model": "Z-Image-Turbo",
+      "kind": "image",
+      "engine": "vllm-omni",
+      "weights": "Tongyi-MAI/Z-Image-Turbo",
+      "chosen": {
+        "first": [
+          "image"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "ACE-Step 1.5 XL turbo",
+      "kind": "music",
+      "engine": "audio.cpp",
+      "weights": "CaptainArni/audio.cpp-gguf",
+      "chosen": {
+        "first": [
+          "music"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/bge-reranker-v2-m3/llama.cpp-v1.1.1-gguf-fp16-official",
+      "file": "recipes/rtx-pro-4000-blackwell/bge-reranker-v2-m3/llama.cpp-v1.1.1-gguf-fp16-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "bge-reranker-v2-m3",
+      "kind": "reranker",
+      "engine": "llama.cpp",
+      "weights": "gpustack/bge-reranker-v2-m3-GGUF"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/bolt-e4b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/bolt-e4b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/bolt-e4b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/bolt-e4b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/clef-flash/llama.cpp-v1.1.1-gguf-q8_0-official",
+      "file": "recipes/rtx-pro-4000-blackwell/clef-flash/llama.cpp-v1.1.1-gguf-q8_0-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Cloudflare Clef-Flash",
+      "kind": "classifier",
+      "engine": "llama.cpp",
+      "weights": "ggml-org/Clef-Flash-GGUF",
+      "chosen": {
+        "first": [
+          "classification"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/cohere-transcribe-2.0-nano/vllm-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/cohere-transcribe-2.0-nano/vllm-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0 Nano",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "CohereLabs/cohere-transcribe-2.0-nano-vllm",
+      "chosen": {
+        "others": [
+          {
+            "service": "stt",
+            "when": "speed or memory matter more than the last errors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/cohere-transcribe-2.0/vllm-cohere-asr-v2-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/cohere-transcribe-2.0/vllm-cohere-asr-v2-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "CohereLabs/cohere-transcribe-2.0-vllm",
+      "chosen": {
+        "first": [
+          "stt"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/cohere-transcribe-2.0/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/rtx-pro-4000-blackwell/cohere-transcribe-2.0/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0",
+      "kind": "stt",
+      "engine": "audio.cpp",
+      "weights": "audio-cpp/audio.cpp-gguf"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/flux2-klein-4b/vllm-omni-0.34.0-bf16-defaults",
+      "file": "recipes/rtx-pro-4000-blackwell/flux2-klein-4b/vllm-omni-0.34.0-bf16-defaults.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "FLUX.2 [klein] 4B",
+      "kind": "image",
+      "engine": "vllm-omni",
+      "weights": "black-forest-labs/FLUX.2-klein-4B"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/flux2-klein-4b/sd.cpp-400a530-gguf-q8_0-official",
+      "file": "recipes/rtx-pro-4000-blackwell/flux2-klein-4b/sd.cpp-400a530-gguf-q8_0-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "FLUX.2 [klein] 4B",
+      "kind": "image",
+      "engine": "sd.cpp",
+      "weights": "leejet/FLUX.2-klein-4B-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "image",
+            "when": "speed matters and the image has no text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/fun-cosyvoice3-0.5b/vllm-omni-0.34.0-fp16-voice-tts",
+      "file": "recipes/rtx-pro-4000-blackwell/fun-cosyvoice3-0.5b/vllm-omni-0.34.0-fp16-voice-tts.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Fun-CosyVoice3 0.5B (2512)",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-12b-it/vllm-0.34.0-nvfp4-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-12b-it/vllm-0.34.0-nvfp4-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 12B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-12B-it-NVFP4"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/llama.cpp-v1.1.1-gguf-mxfp4-official",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/llama.cpp-v1.1.1-gguf-mxfp4-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "documents",
+            "when": "several people ask about documents of up to 32K"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+      "chosen": {
+        "first": [
+          "chat",
+          "rag"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-service",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-service.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-vision",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-26b-a4b-it/vllm-0.34.0-nvfp4-redhat-vision.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+      "chosen": {
+        "first": [
+          "vision"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-official-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/gemma-4-e4b/vllm-0.35.0-bf16-official-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "google/gemma-4-E4B-it",
+      "chosen": {
+        "first": [
+          "minutes"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gepard-1.0/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/rtx-pro-4000-blackwell/gepard-1.0/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Gepard 1.0",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "nineninesix/gepard-1.0"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gpt-oss-20b/vllm-0.34.0-mxfp4-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/gpt-oss-20b/vllm-0.34.0-mxfp4-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "gpt-oss-20b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/gpt-oss-20b/vllm-0.35.0-mxfp4-voice-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/gpt-oss-20b/vllm-0.35.0-mxfp4-voice-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "gpt-oss-20b",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/granite-4.2-8b/vllm-0.35.0-bf16-voice-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/granite-4.2-8b/vllm-0.35.0-bf16-voice-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/granite-4.2-8b/vllm-0.35.0-bf16-voice-live-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/granite-4.2-8b/vllm-0.35.0-bf16-voice-live-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/granite-4.2-8b/vllm-0.35.0-bf16-official-live-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/granite-4.2-8b/vllm-0.35.0-bf16-official-live-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Granite 4.2 8B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-4.2-8b",
+      "chosen": {
+        "first": [
+          "live_minutes"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/granite-speech-4.1-2b-plus/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/rtx-pro-4000-blackwell/granite-speech-4.1-2b-plus/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Granite Speech 4.1 2B Plus",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "ibm-granite/granite-speech-4.1-2b-plus"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/hy-mt3-1.8b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/hy-mt3-1.8b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Hy-MT3 1.8B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-1.8B"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/hy-mt3-7b/vllm-0.35.0-fp8-voice-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/hy-mt3-7b/vllm-0.35.0-fp8-voice-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Hy-MT3 7B",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "tencent/Hy-MT3-7B-FP8"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/kokoro-82m/speaches-0.8.3-onnx-spanish-public-image",
+      "file": "recipes/rtx-pro-4000-blackwell/kokoro-82m/speaches-0.8.3-onnx-spanish-public-image.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Kokoro-82M",
+      "kind": "tts",
+      "engine": "speaches",
+      "weights": "speaches-ai/Kokoro-82M-v1.0-ONNX",
+      "chosen": {
+        "others": [
+          {
+            "service": "tts",
+            "when": "the GPU is shared and short sentences have to come at once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/lightonocr-3-0.8b/vllm-0.35.0-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/lightonocr-3-0.8b/vllm-0.35.0-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "LightOnOCR-3-0.8B",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "lightonai/LightOnOCR-3-0.8B"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/lightonocr-3-0.8b/vllm-0.35.0-bf16-direct",
+      "file": "recipes/rtx-pro-4000-blackwell/lightonocr-3-0.8b/vllm-0.35.0-bf16-direct.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "LightOnOCR-3-0.8B",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "lightonai/LightOnOCR-3-0.8B"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/minicpm5-15b-a2.5b/vllm-0.35.0-awq-service",
+      "file": "recipes/rtx-pro-4000-blackwell/minicpm5-15b-a2.5b/vllm-0.35.0-awq-service.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "MiniCPM5-15B-A2.5B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openbmb/MiniCPM5-15B-A2.5B-GPTQ"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/minicpm5-15b-a2.5b/vllm-0.35.0-awq-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/minicpm5-15b-a2.5b/vllm-0.35.0-awq-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "MiniCPM5-15B-A2.5B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "openbmb/MiniCPM5-15B-A2.5B-GPTQ"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/ministral-3-14b/vllm-0.35.0-fp8-voice-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/ministral-3-14b/vllm-0.35.0-fp8-voice-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Ministral 3 14B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/Ministral-3-14B-Instruct-2512",
+      "chosen": {
+        "others": [
+          {
+            "service": "minutes",
+            "when": "keeping the points matters more than the time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/ministral-3-14b/vllm-0.35.0-fp8-voice-live-minutes",
+      "file": "recipes/rtx-pro-4000-blackwell/ministral-3-14b/vllm-0.35.0-fp8-voice-live-minutes.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Ministral 3 14B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "mistralai/Ministral-3-14B-Instruct-2512",
+      "chosen": {
+        "others": [
+          {
+            "service": "live_minutes",
+            "when": "covering more matters more than being faithful, with few meetings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/moss-transcribe-diarize/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/rtx-pro-4000-blackwell/moss-transcribe-diarize/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "MOSS-Transcribe-Diarize 0.9B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "OpenMOSS-Team/MOSS-Transcribe-Diarize"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/moss-tts-nano-100m/vllm-omni-0.34.0-fp32-voice-tts",
+      "file": "recipes/rtx-pro-4000-blackwell/moss-tts-nano-100m/vllm-omni-0.34.0-fp32-voice-tts.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "MOSS-TTS-Nano 100M",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTS-Nano-100M"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/moss-tts-realtime/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/rtx-pro-4000-blackwell/moss-tts-realtime/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "MOSS-TTS-Realtime",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "OpenMOSS-Team/MOSS-TTS-Realtime"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-int8-560ms",
+      "file": "recipes/rtx-pro-4000-blackwell/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-int8-560ms.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+      "kind": "stt",
+      "engine": "sherpa-onnx",
+      "weights": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11",
+      "chosen": {
+        "others": [
+          {
+            "service": "captions",
+            "when": "more people speak at once, and errors are accepted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/nemotron-3.5-lightning/vllm-0.34.0-nvfp4-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/nemotron-3.5-lightning/vllm-0.34.0-nvfp4-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/nemotron-3.5-lightning/vllm-0.35.0-nvfp4-voice-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/nemotron-3.5-lightning/vllm-0.35.0-nvfp4-voice-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/nuextract3/vllm-0.35.0-bf16-mtp2",
+      "file": "recipes/rtx-pro-4000-blackwell/nuextract3/vllm-0.35.0-bf16-mtp2.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "NuMind NuExtract3",
+      "kind": "extraction",
+      "engine": "vllm",
+      "weights": "numind/NuExtract3"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/nuextract3/vllm-0.35.0-fp8-mtp2",
+      "file": "recipes/rtx-pro-4000-blackwell/nuextract3/vllm-0.35.0-fp8-mtp2.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "NuMind NuExtract3",
+      "kind": "extraction",
+      "engine": "vllm",
+      "weights": "numind/NuExtract3-FP8",
+      "chosen": {
+        "first": [
+          "extraction"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/omnivoice/vllm-omni-0.34.0-fp16-voice-tts",
+      "file": "recipes/rtx-pro-4000-blackwell/omnivoice/vllm-omni-0.34.0-fp16-voice-tts.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "OmniVoice",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "k2-fsa/OmniVoice"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/ovisocr3/vllm-0.35.0-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/ovisocr3/vllm-0.35.0-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "OvisOCR3",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "ATH-MaaS/OvisOCR3"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/ovisocr3/vllm-0.35.0-bf16-direct",
+      "file": "recipes/rtx-pro-4000-blackwell/ovisocr3/vllm-0.35.0-bf16-direct.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "OvisOCR3",
+      "kind": "ocr",
+      "engine": "vllm",
+      "weights": "ATH-MaaS/OvisOCR3",
+      "chosen": {
+        "others": [
+          {
+            "service": "ocr",
+            "when": "speed matters most and the GPU is only for it: each page straight to the engine, many at once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/paddleocr-vl-1.8/llama.cpp-v1.1.1-gguf-bf16-official",
+      "file": "recipes/rtx-pro-4000-blackwell/paddleocr-vl-1.8/llama.cpp-v1.1.1-gguf-bf16-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "PaddleOCR-VL-1.8",
+      "kind": "ocr",
+      "engine": "llama.cpp",
+      "weights": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+      "chosen": {
+        "first": [
+          "ocr"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public",
+      "file": "recipes/rtx-pro-4000-blackwell/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "pyannote speaker-diarization-community-1",
+      "kind": "diarization",
+      "engine": "pyannote",
+      "weights": "pyannote/speaker-diarization-community-1",
+      "chosen": {
+        "first": [
+          "diarization"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen3-asr-0.6b/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen3-asr-0.6b/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen3-ASR 0.6B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3-ASR-0.6B"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen3-asr-1.7b/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen3-asr-1.7b/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen3-ASR 1.7B",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen3-tts-12hz-0.6b/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-0.6B",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "chosen": {
+        "others": [
+          {
+            "service": "tts",
+            "when": "speech has to start at once, as in a conversation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen3-tts-12hz-1.7b/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen3-tts-12hz-1.7b/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-1.7B",
+      "kind": "tts",
+      "engine": "audio.cpp",
+      "weights": "audio-cpp/audio.cpp-gguf"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen3.5-9b/vllm-0.34.0-fp8-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen3.5-9b/vllm-0.34.0-fp8-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen3.5-9B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "RedHatAI/Qwen3.5-9B-FP8-dynamic"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen3.6-35b-a3b/vllm-0.34.0-nvfp4-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen3.6-35b-a3b/vllm-0.34.0-nvfp4-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official-vision",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official-vision.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "vision",
+            "when": "few people, or the same GPU has agents: it reads charts and tables a little better"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-b13642-gguf-ud-iq4_xs-nano",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-b13642-gguf-ud-iq4_xs-nano.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/Qwen4-35B-A3B-GGUF"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/Qwen4-35B-A3B-GGUF"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official-auto-layers",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official-auto-layers.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/Qwen4-35B-A3B-GGUF"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official-draft-file",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-ud-iq4_xs-official-draft-file.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/Qwen4-35B-A3B-GGUF"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-b13642-gguf-ud-iq4_xs-multilingual",
+      "file": "recipes/rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-b13642-gguf-ud-iq4_xs-multilingual.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "queve-ai/Qwen4-35B-A3B-GGUF-multilingual",
+      "chosen": {
+        "others": [
+          {
+            "service": "chat",
+            "when": "the same GPU also has to serve agents"
+          }
+        ],
+        "first": [
+          "agents",
+          "documents"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/salamandra-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/salamandra-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Salamandra 7B Instruct",
+      "kind": "llm",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandra-7b-instruct-2606"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/salamandrata-2b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/salamandrata-2b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "SalamandraTA 2B Instruct",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandraTA-2b-instruct"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/salamandrata-2b/vllm-0.35.0-bf16-official-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/salamandrata-2b/vllm-0.35.0-bf16-official-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "SalamandraTA 2B Instruct",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandraTA-2b-instruct",
+      "chosen": {
+        "first": [
+          "translation"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/salamandrata-7b/vllm-0.35.0-bf16-voice-translation",
+      "file": "recipes/rtx-pro-4000-blackwell/salamandrata-7b/vllm-0.35.0-bf16-voice-translation.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "SalamandraTA 7B Instruct (v3)",
+      "kind": "translation",
+      "engine": "vllm",
+      "weights": "BSC-LT/salamandraTA-7b-instruct",
+      "chosen": {
+        "others": [
+          {
+            "service": "translation",
+            "when": "it does not have to be live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxcpm2/vllm-omni-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/voxcpm2/vllm-omni-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "openbmb VoxCPM2",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "openbmb/VoxCPM2",
+      "chosen": {
+        "first": [
+          "tts"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxcpm2/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/rtx-pro-4000-blackwell/voxcpm2/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "openbmb VoxCPM2",
+      "kind": "tts",
+      "engine": "audio.cpp",
+      "weights": "audio-cpp/audio.cpp-gguf",
+      "chosen": {
+        "others": [
+          {
+            "service": "tts",
+            "when": "one request at a time is enough: as well understood, in a quarter of the memory, with an image that anyone can download. It makes no dialogues"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxtral-4b-tts/vllm-omni-0.34.0-bf16-voice-tts",
+      "file": "recipes/rtx-pro-4000-blackwell/voxtral-4b-tts/vllm-omni-0.34.0-bf16-voice-tts.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Voxtral 4B TTS 2603",
+      "kind": "tts",
+      "engine": "vllm-omni",
+      "weights": "mistralai/Voxtral-4B-TTS-2603"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/rtx-pro-4000-blackwell/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Voxtral Mini 3B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-3B-2507"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt-2",
+      "file": "recipes/rtx-pro-4000-blackwell/voxtral-mini-3b/vllm-0.35.0-bf16-voice-stt-2.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Voxtral Mini 3B (2507)",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-3B-2507"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-translated-captions",
+      "file": "recipes/rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-translated-captions.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "chosen": {
+        "first": [
+          "translated_captions"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "chosen": {
+        "first": [
+          "captions"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions-2",
+      "file": "recipes/rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-captions-2.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/rtx-pro-4000-blackwell/voxtral-mini-4b-realtime/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official",
+      "file": "recipes/rtx-pro-4000-blackwell/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Wan2.2 TI2V-5B",
+      "kind": "video",
+      "engine": "sd.cpp",
+      "weights": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "chosen": {
+        "first": [
+          "video"
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/whisper-large-v3-turbo/speaches-0.8.3-cuda",
+      "file": "recipes/rtx-pro-4000-blackwell/whisper-large-v3-turbo/speaches-0.8.3-cuda.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "speaches",
+      "weights": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "chosen": {
+        "others": [
+          {
+            "service": "stt",
+            "when": "a language that Cohere does not have is needed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/whisper-large-v3-turbo/vllm-cohere-asr-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/whisper-large-v3-turbo/vllm-cohere-asr-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3-turbo"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/whisper-large-v3-turbo/vllm-0.35.0-bf16-voice-captions",
+      "file": "recipes/rtx-pro-4000-blackwell/whisper-large-v3-turbo/vllm-0.35.0-bf16-voice-captions.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3-turbo"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/whisper-large-v3-turbo/speaches-latest-cuda-6ec12ebf",
+      "file": "recipes/rtx-pro-4000-blackwell/whisper-large-v3-turbo/speaches-latest-cuda-6ec12ebf.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "speaches",
+      "weights": "deepdml/faster-whisper-large-v3-turbo-ct2"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/whisper-large-v3-turbo/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/rtx-pro-4000-blackwell/whisper-large-v3-turbo/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "audio.cpp",
+      "weights": "amx-community/whisper-large-v3-turbo-GGUF"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/whisper-large-v3/vllm-bf16",
+      "file": "recipes/rtx-pro-4000-blackwell/whisper-large-v3/vllm-bf16.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Whisper large-v3",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/whisper-large-v3/vllm-0.35.0-bf16-voice-stt",
+      "file": "recipes/rtx-pro-4000-blackwell/whisper-large-v3/vllm-0.35.0-bf16-voice-stt.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Whisper large-v3",
+      "kind": "stt",
+      "engine": "vllm",
+      "weights": "openai/whisper-large-v3"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/z-image-turbo/vllm-omni-0.34.0-bf16-defaults",
+      "file": "recipes/rtx-pro-4000-blackwell/z-image-turbo/vllm-omni-0.34.0-bf16-defaults.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Z-Image-Turbo",
+      "kind": "image",
+      "engine": "vllm-omni",
+      "weights": "Tongyi-MAI/Z-Image-Turbo"
+    },
+    {
+      "id": "rtx-pro-4000-blackwell/z-image-turbo/sd.cpp-400a530-gguf-q8_0-official",
+      "file": "recipes/rtx-pro-4000-blackwell/z-image-turbo/sd.cpp-400a530-gguf-q8_0-official.json",
+      "gpu": "rtx-pro-4000-blackwell",
+      "gpus": 1,
+      "model": "Z-Image-Turbo",
+      "kind": "image",
+      "engine": "sd.cpp",
+      "weights": "leejet/Z-Image-Turbo-GGUF",
+      "chosen": {
+        "first": [
+          "image"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16",
+      "file": "recipes/tesla-v100s/ace-step-1.5-xl-turbo/audio.cpp-0.9.9-gguf-bf16.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "ACE-Step 1.5 XL turbo",
+      "kind": "music",
+      "engine": "audio.cpp",
+      "weights": "CaptainArni/audio.cpp-gguf",
+      "chosen": {
+        "first": [
+          "music"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/bge-m3/infinity-0.0.80-together",
+      "file": "recipes/tesla-v100s/bge-m3/infinity-0.0.80-together.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "bge-m3",
+      "kind": "embeddings",
+      "engine": "infinity",
+      "weights": "BAAI/bge-m3",
+      "chosen": {
+        "first": [
+          "search"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/bge-reranker-v2-m3/llama.cpp-v1.1.1-gguf-fp16-official",
+      "file": "recipes/tesla-v100s/bge-reranker-v2-m3/llama.cpp-v1.1.1-gguf-fp16-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "bge-reranker-v2-m3",
+      "kind": "reranker",
+      "engine": "llama.cpp",
+      "weights": "gpustack/bge-reranker-v2-m3-GGUF"
+    },
+    {
+      "id": "tesla-v100s/bge-reranker-v2-m3/infinity-0.0.80-published",
+      "file": "recipes/tesla-v100s/bge-reranker-v2-m3/infinity-0.0.80-published.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "bge-reranker-v2-m3",
+      "kind": "reranker",
+      "engine": "infinity",
+      "weights": "BAAI/bge-reranker-v2-m3",
+      "chosen": {
+        "others": [
+          {
+            "service": "search",
+            "when": "there are many searches at once: this one, and another server of the same image with bge-m3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/bolt-e4b/1cat-vllm-1.6.1-fp16-public-image-minutes",
+      "file": "recipes/tesla-v100s/bolt-e4b/1cat-vllm-1.6.1-fp16-public-image-minutes.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Nemotron 3.5 Bolt E4B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "tesla-v100s/clef-flash/llama.cpp-v1.1.1-gguf-q8_0-official",
+      "file": "recipes/tesla-v100s/clef-flash/llama.cpp-v1.1.1-gguf-q8_0-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Cloudflare Clef-Flash",
+      "kind": "classifier",
+      "engine": "llama.cpp",
+      "weights": "ggml-org/Clef-Flash-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "classification",
+            "when": "there is no chat model on the GPU, or the probabilities have to be trusted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/cohere-transcribe-2.0/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/tesla-v100s/cohere-transcribe-2.0/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Cohere Transcribe 2.0",
+      "kind": "stt",
+      "engine": "audio.cpp",
+      "weights": "audio-cpp/audio.cpp-gguf",
+      "chosen": {
+        "first": [
+          "stt"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/d3-flash/llama.cpp-v1.1.1-gguf-q8_0-official",
+      "file": "recipes/tesla-v100s/d3-flash/llama.cpp-v1.1.1-gguf-q8_0-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "vLLM Semantic Router d3-flash",
+      "kind": "classifier",
+      "engine": "llama.cpp",
+      "weights": "ggml-org/vllm-d3-flash-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "classification",
+            "when": "the last right answers matter and it has the whole GPU"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/flux2-klein-4b/sd.cpp-400a530-gguf-q8_0-official",
+      "file": "recipes/tesla-v100s/flux2-klein-4b/sd.cpp-400a530-gguf-q8_0-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "FLUX.2 [klein] 4B",
+      "kind": "image",
+      "engine": "sd.cpp",
+      "weights": "leejet/FLUX.2-klein-4B-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "image",
+            "when": "speed matters and the image has no text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/gemma-4-12b-it/llama.cpp-b13642-gguf-q8_0-nano",
+      "file": "recipes/tesla-v100s/gemma-4-12b-it/llama.cpp-b13642-gguf-q8_0-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Gemma 4 12B-it",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/gemma-4-12b-it-GGUF"
+    },
+    {
+      "id": "tesla-v100s/gemma-4-26b-a4b-it/1cat-vllm-1.6.1-nvfp4-32k-public-image-nano",
+      "file": "recipes/tesla-v100s/gemma-4-26b-a4b-it/1cat-vllm-1.6.1-nvfp4-32k-public-image-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "RedHatAI/gemma-4-26B-A4B-it-NVFP4"
+    },
+    {
+      "id": "tesla-v100s/gemma-4-26b-a4b-it/llama.cpp-b13642-gguf-ud-q4_k_m-nano",
+      "file": "recipes/tesla-v100s/gemma-4-26b-a4b-it/llama.cpp-b13642-gguf-ud-q4_k_m-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/gemma-4-26B-A4B-it-GGUF"
+    },
+    {
+      "id": "tesla-v100s/gemma-4-26b-a4b-it/llama.cpp-v1.1.1-gguf-ud-q4_k_m-official",
+      "file": "recipes/tesla-v100s/gemma-4-26b-a4b-it/llama.cpp-v1.1.1-gguf-ud-q4_k_m-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Gemma 4 26B-A4B-it",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/gemma-4-26B-A4B-it-GGUF"
+    },
+    {
+      "id": "tesla-v100s/gemma-4-31b/1cat-vllm-1.6.1-fp16-4gpu-public-image-minutes",
+      "file": "recipes/tesla-v100s/gemma-4-31b/1cat-vllm-1.6.1-fp16-4gpu-public-image-minutes.json",
+      "gpu": "tesla-v100s",
+      "gpus": 4,
+      "model": "Gemma 4 31B-it",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "google/gemma-4-31B-it",
+      "chosen": {
+        "others": [
+          {
+            "service": "minutes",
+            "when": "there are four GPUs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/gemma-4-e4b/1cat-vllm-1.6.1-fp16-public-image-live-minutes",
+      "file": "recipes/tesla-v100s/gemma-4-e4b/1cat-vllm-1.6.1-fp16-public-image-live-minutes.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "google/gemma-4-E4B-it",
+      "chosen": {
+        "first": [
+          "live_minutes"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/gemma-4-e4b/1cat-vllm-1.6.1-fp16-public-image-minutes",
+      "file": "recipes/tesla-v100s/gemma-4-e4b/1cat-vllm-1.6.1-fp16-public-image-minutes.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Gemma 4 E4B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "google/gemma-4-E4B-it",
+      "chosen": {
+        "first": [
+          "minutes"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms",
+      "file": "recipes/tesla-v100s/nemotron-3.5-asr-streaming-0.6b/sherpa-onnx-2.0.4-fp32-80ms.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+      "kind": "stt",
+      "engine": "sherpa-onnx",
+      "weights": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-80ms-2026-06-11",
+      "chosen": {
+        "first": [
+          "captions"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/nemotron-3.5-super-vl-120b-a12b/llama.cpp-b13642-gguf-q4_0-4gpu-nano",
+      "file": "recipes/tesla-v100s/nemotron-3.5-super-vl-120b-a12b/llama.cpp-b13642-gguf-q4_0-4gpu-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 4,
+      "model": "NVIDIA Nemotron 3.5 Super VL 120B-A12B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF"
+    },
+    {
+      "id": "tesla-v100s/nuextract3/1cat-vllm-1.6.1-public",
+      "file": "recipes/tesla-v100s/nuextract3/1cat-vllm-1.6.1-public.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "NuMind NuExtract3",
+      "kind": "extraction",
+      "engine": "1cat-vllm",
+      "weights": "numind/NuExtract3",
+      "chosen": {
+        "first": [
+          "extraction"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/ovisocr3/1cat-vllm-1.6.1-public-image-direct",
+      "file": "recipes/tesla-v100s/ovisocr3/1cat-vllm-1.6.1-public-image-direct.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "OvisOCR3",
+      "kind": "ocr",
+      "engine": "1cat-vllm",
+      "weights": "ATH-MaaS/OvisOCR3",
+      "chosen": {
+        "first": [
+          "ocr"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/paddleocr-vl-1.8/llama.cpp-v1.1.1-gguf-bf16-official",
+      "file": "recipes/tesla-v100s/paddleocr-vl-1.8/llama.cpp-v1.1.1-gguf-bf16-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "PaddleOCR-VL-1.8",
+      "kind": "ocr",
+      "engine": "llama.cpp",
+      "weights": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "ocr",
+            "when": "the GPU is shared: it needs very little memory. Not in 1Cat, where its text comes out broken"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public",
+      "file": "recipes/tesla-v100s/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "pyannote speaker-diarization-community-1",
+      "kind": "diarization",
+      "engine": "pyannote",
+      "weights": "pyannote/speaker-diarization-community-1",
+      "chosen": {
+        "first": [
+          "diarization"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/qwen3-tts-12hz-1.7b/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/tesla-v100s/qwen3-tts-12hz-1.7b/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen3-TTS-12Hz-1.7B",
+      "kind": "tts",
+      "engine": "audio.cpp",
+      "weights": "audio-cpp/audio.cpp-gguf"
+    },
+    {
+      "id": "tesla-v100s/qwen3.5-9b/1cat-vllm-1.6.1-public-image-nano",
+      "file": "recipes/tesla-v100s/qwen3.5-9b/1cat-vllm-1.6.1-public-image-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen3.5-9B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "Qwen/Qwen3.5-9B"
+    },
+    {
+      "id": "tesla-v100s/qwen3.5-9b/llama.cpp-v1.1.1-gguf-q8_0-official",
+      "file": "recipes/tesla-v100s/qwen3.5-9b/llama.cpp-v1.1.1-gguf-q8_0-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen3.5-9B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "unsloth/Qwen3.5-9B-GGUF"
+    },
+    {
+      "id": "tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-public-image-vision",
+      "file": "recipes/tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-public-image-vision.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "chosen": {
+        "first": [
+          "vision"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-public-image-nano",
+      "file": "recipes/tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-public-image-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    },
+    {
+      "id": "tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-public-image-priority",
+      "file": "recipes/tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-public-image-priority.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "chosen": {
+        "first": [
+          "chat",
+          "classification"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-nvidia-seqs16-2gpu-public-image",
+      "file": "recipes/tesla-v100s/qwen3.6-35b-a3b/1cat-vllm-1.6.1-nvfp4-nvidia-seqs16-2gpu-public-image.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Qwen3.6-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "chosen": {
+        "others": [
+          {
+            "service": "chat",
+            "when": "there are two GPUs; it is the better of the two if there is RAG"
+          }
+        ],
+        "first": [
+          "rag"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/qwen3.8-27b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-nano",
+      "file": "recipes/tesla-v100s/qwen3.8-27b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Qwen3.8-27B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "nvidia/Qwen3.8-27B-NVFP4"
+    },
+    {
+      "id": "tesla-v100s/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-q4_k_m-mtp-official",
+      "file": "recipes/tesla-v100s/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-q4_k_m-mtp-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "agents",
+            "when": "there is only one GPU and one or two agents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-vision",
+      "file": "recipes/tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-vision.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "chosen": {
+        "others": [
+          {
+            "service": "vision",
+            "when": "there is already a pair with it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-nano",
+      "file": "recipes/tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-nano.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "tesla-v100s/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-q4_k_m-official",
+      "file": "recipes/tesla-v100s/qwen4-35b-a3b/llama.cpp-v1.1.1-gguf-q4_k_m-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "llama.cpp",
+      "weights": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "chosen": {
+        "others": [
+          {
+            "service": "chat",
+            "when": "there is one GPU and Qwen4 is needed"
+          },
+          {
+            "service": "documents",
+            "when": "there is only one GPU"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-priority",
+      "file": "recipes/tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-priority.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-priority-seed1",
+      "file": "recipes/tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-2gpu-public-image-priority-seed1.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-lora1.0-2gpu-public-image",
+      "file": "recipes/tesla-v100s/qwen4-35b-a3b/1cat-vllm-1.6.1-nvfp4-lora1.0-2gpu-public-image.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Qwen4-35B-A3B",
+      "kind": "llm",
+      "engine": "1cat-vllm",
+      "weights": "queve-ai/Qwen4-35B-A3B-NVFP4-multilingual",
+      "chosen": {
+        "others": [
+          {
+            "service": "chat",
+            "when": "the same pair also serves agents or long documents"
+          },
+          {
+            "service": "rag",
+            "when": "the same pair also serves agents"
+          }
+        ],
+        "first": [
+          "agents",
+          "documents"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/salamandrata-2b/1cat-vllm-1.6.1-bf16-public-image-translation",
+      "file": "recipes/tesla-v100s/salamandrata-2b/1cat-vllm-1.6.1-bf16-public-image-translation.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "SalamandraTA 2B Instruct",
+      "kind": "translation",
+      "engine": "1cat-vllm",
+      "weights": "BSC-LT/salamandraTA-2b-instruct",
+      "chosen": {
+        "first": [
+          "translation"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/voxcpm2/audio.cpp-0.9.9-gguf-q8_0-dialogues",
+      "file": "recipes/tesla-v100s/voxcpm2/audio.cpp-0.9.9-gguf-q8_0-dialogues.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "openbmb VoxCPM2",
+      "kind": "tts",
+      "engine": "audio.cpp",
+      "weights": "audio-cpp/audio.cpp-gguf",
+      "chosen": {
+        "others": [
+          {
+            "service": "tts",
+            "when": "dialogues: one turn at a time, with a cloned voice for each person"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/voxcpm2/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/tesla-v100s/voxcpm2/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "openbmb VoxCPM2",
+      "kind": "tts",
+      "engine": "audio.cpp",
+      "weights": "audio-cpp/audio.cpp-gguf",
+      "chosen": {
+        "first": [
+          "tts"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/voxtral-mini-4b-realtime/1cat-vllm-1.6.1-fp16-2gpu-public-image-translated-captions",
+      "file": "recipes/tesla-v100s/voxtral-mini-4b-realtime/1cat-vllm-1.6.1-fp16-2gpu-public-image-translated-captions.json",
+      "gpu": "tesla-v100s",
+      "gpus": 2,
+      "model": "Voxtral Mini 4B Realtime 2602",
+      "kind": "stt",
+      "engine": "1cat-vllm",
+      "weights": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "chosen": {
+        "first": [
+          "translated_captions"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official",
+      "file": "recipes/tesla-v100s/wan2.2-ti2v-5b/sd.cpp-400a530-gguf-q8_0-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Wan2.2 TI2V-5B",
+      "kind": "video",
+      "engine": "sd.cpp",
+      "weights": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "chosen": {
+        "first": [
+          "video"
+        ]
+      }
+    },
+    {
+      "id": "tesla-v100s/whisper-large-v3-turbo/speaches-latest-cuda-6ec12ebf",
+      "file": "recipes/tesla-v100s/whisper-large-v3-turbo/speaches-latest-cuda-6ec12ebf.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "speaches",
+      "weights": "deepdml/faster-whisper-large-v3-turbo-ct2"
+    },
+    {
+      "id": "tesla-v100s/whisper-large-v3-turbo/audio.cpp-0.9.9-gguf-q8_0",
+      "file": "recipes/tesla-v100s/whisper-large-v3-turbo/audio.cpp-0.9.9-gguf-q8_0.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Whisper large-v3-turbo",
+      "kind": "stt",
+      "engine": "audio.cpp",
+      "weights": "amx-community/whisper-large-v3-turbo-GGUF"
+    },
+    {
+      "id": "tesla-v100s/z-image-turbo/sd.cpp-400a530-gguf-q8_0-official",
+      "file": "recipes/tesla-v100s/z-image-turbo/sd.cpp-400a530-gguf-q8_0-official.json",
+      "gpu": "tesla-v100s",
+      "gpus": 1,
+      "model": "Z-Image-Turbo",
+      "kind": "image",
+      "engine": "sd.cpp",
+      "weights": "leejet/Z-Image-Turbo-GGUF",
+      "chosen": {
+        "first": [
+          "image"
+        ]
+      }
+    }
+  ]
+}

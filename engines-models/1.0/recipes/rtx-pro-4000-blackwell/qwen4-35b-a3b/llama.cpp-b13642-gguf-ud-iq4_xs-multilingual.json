@@ -1,0 +1,77 @@
+{
+  "format": "queve-recipe/1",
+  "id": "rtx-pro-4000-blackwell/qwen4-35b-a3b/llama.cpp-b13642-gguf-ud-iq4_xs-multilingual",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "kind": "llm",
+    "license": "apache-2.0",
+    "parameters_b": 56.8,
+    "active_b": 3,
+    "can": [
+      "tools"
+    ]
+  },
+  "gpu": {
+    "id": "rtx-pro-4000-blackwell",
+    "name": "NVIDIA RTX PRO 4000 Blackwell",
+    "memory_gb": 24,
+    "compute_capability": "12.0",
+    "count": 1
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "b13642",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-b13642",
+    "digest": "sha256:e9f4ea45636bff0fee09f1f922ad8fdf8a23ed89ceb473ef3621a133cde1912c",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "queve-ai/Qwen4-35B-A3B-GGUF-multilingual",
+      "revision": "d37fec4179a59d1a0ffc2e5f79d7274d34549eb1",
+      "file": "Qwen4-35B-A3B-multilingual-UD-IQ4_XS.gguf",
+      "sha256": "11157ddb4a43fc4a6fb6c035d3a5e5ef44a7ba030adb3038b9724c585d81e76b",
+      "format": "gguf",
+      "quantization": "UD-IQ4_XS"
+    }
+  ],
+  "options": [
+    "--jinja",
+    "--gpu-layers",
+    "999",
+    "--flash-attn",
+    "on",
+    "--ctx-size",
+    "163840",
+    "--parallel",
+    "4",
+    "--no-kv-unified",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 40960,
+    "requests": 4
+  },
+  "measured": {
+    "figures": 0
+  },
+  "note": "The whole order for the published weights, with a language LoRA merged and the official image. It was started with them, downloaded again, and it answered in Spanish, with a call to a tool; it has no measures of its own, and those of b13099-…-merged-q6_k are of another image. With these weights it does not see images"
+}

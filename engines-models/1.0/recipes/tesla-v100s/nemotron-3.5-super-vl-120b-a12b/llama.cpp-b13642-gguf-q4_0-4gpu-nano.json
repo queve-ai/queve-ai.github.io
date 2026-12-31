@@ -1,0 +1,59 @@
+{
+  "format": "queve-recipe/1",
+  "id": "tesla-v100s/nemotron-3.5-super-vl-120b-a12b/llama.cpp-b13642-gguf-q4_0-4gpu-nano",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "NVIDIA Nemotron 3.5 Super VL 120B-A12B",
+    "kind": "llm",
+    "license": "openmdw-1.1",
+    "parameters_b": 124.5,
+    "active_b": 12
+  },
+  "gpu": {
+    "id": "tesla-v100s",
+    "name": "NVIDIA Tesla V100S-PCIE-32GB",
+    "memory_gb": 32,
+    "compute_capability": "7.0",
+    "count": 4
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "b13642",
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-b13642",
+    "digest": "sha256:e9f4ea45636bff0fee09f1f922ad8fdf8a23ed89ceb473ef3621a133cde1912c",
+    "platform": "linux/amd64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+      "revision": "03fd362d2386de0887ed9755f9ea61c8e2b41e81",
+      "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_0.gguf",
+      "format": "gguf",
+      "quantization": "Q4_0"
+    }
+  ],
+  "options": [
+    "--ctx-size",
+    "262144",
+    "--parallel",
+    "2"
+  ],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "limits": {
+    "context": 262144,
+    "requests": 2
+  },
+  "measured": {
+    "figures": 0
+  },
+  "note": "What queve-nano offers. It has no measures of its own: those of queve-nano are of b13099, compiled for this GPU. The engine downloads by itself the mmproj"
+}

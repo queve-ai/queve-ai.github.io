@@ -1,0 +1,47 @@
+{
+  "format": "queve-recipe/1",
+  "id": "gb10/pyannote-speaker-diarization-community-1/pyannote-4.2.0-public",
+  "report": {
+    "publisher": {
+      "name": "queve-ai",
+      "url": "https://github.com/queve-ai/queve"
+    },
+    "edition": "1.0",
+    "digest": "0db5b1d88e069b96eda9ebbad1d523f1d612b9b3b4bf53c55bfd75cac149ed85"
+  },
+  "model": {
+    "name": "pyannote speaker-diarization-community-1",
+    "kind": "diarization",
+    "license": "cc-by-4.0"
+  },
+  "gpu": {
+    "id": "gb10",
+    "name": "NVIDIA GB10",
+    "memory_gb": 121.6,
+    "compute_capability": "12.1",
+    "count": 1
+  },
+  "engine": {
+    "name": "pyannote",
+    "version": "4.2.0",
+    "image": "queveai/diarization:4.2.0",
+    "digest": "sha256:0e134a7186aad1bc3d9754539b8f0fd587457e709130d2d1b9f914684ef9f780",
+    "platform": "linux/arm64"
+  },
+  "weights": [
+    {
+      "role": "model",
+      "repository": "pyannote/speaker-diarization-community-1",
+      "revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+      "size_gb": 0.03
+    }
+  ],
+  "options": [],
+  "environment": {},
+  "runs_code_of_the_model": false,
+  "measured": {
+    "figures": 2,
+    "date": "2026-12-29"
+  },
+  "note": "Its weights are given on Hugging Face to who accepts their conditions, with a token, that the image takes from HF_TOKEN the first time. POST /v1/diarize with the recording"
+}
