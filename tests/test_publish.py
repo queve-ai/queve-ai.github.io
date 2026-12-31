@@ -51,6 +51,8 @@ def test_the_last_edition_is_that_of_the_highest_version(site, tmp_path):
     assert [one["version"] for one in PUBLISH["editions"](site)] == ["1.10", "1.9", "1.2"]
     page = (site / "engines-models" / "index.html").read_text()
     assert 'href="1.10/#gpus/one"' in page and 'href="1.2/"' in page and "New &lt;models&gt;" in page
+    assert page.count("(the latest)") == 1 and '<a href="1.10/">1.10</a> (the latest)' in page
+    assert '"../1.10/" + location.search + location.hash' in (site / "engines-models" / "latest" / "index.html").read_text()
     home = (site / "index.html").read_text()
     assert "edition 1.10" in home and 'class="card" href="engines-models/"' in home
     assert PUBLISH["problems"](site, "HEAD") == []
@@ -79,6 +81,15 @@ def test_a_published_edition_is_never_changed(site, tmp_path):
     assert PUBLISH["problems"](site, "HEAD") == []
     (its / "new.html").write_text("other")
     assert any("never changed" in one for one in PUBLISH["problems"](site, "HEAD"))
+
+
+def test_the_latest_moves_and_the_editions_do_not(site, tmp_path):
+    publish(site, built(tmp_path, "1.0"))
+    keep(site)
+    publish(site, built(tmp_path, "1.1"))
+    assert "../1.1/" in (site / "engines-models" / "latest" / "index.html").read_text()
+    assert (site / "engines-models" / "1.0" / "index.html").read_text() == "1.0"
+    assert PUBLISH["problems"](site, "HEAD") == []
 
 
 def test_a_page_written_by_hand_is_found(site):

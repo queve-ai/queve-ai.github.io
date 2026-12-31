@@ -21,6 +21,7 @@ ADDRESS = f"https://queve-ai.github.io/{REPORTS}/"
 REPORTS_CARD = (f'<a class="card" href="{REPORTS}/"><h3>Models and engines</h3><p>What we measured of open models on each GPU: which one to choose, '
                 "how to start it and what to expect of it.</p></a>\n")
 VERSION = re.compile(r"\d+\.\d+")
+LATEST = "latest"  # the address that opens the last edition, in the same place of it: latest/#matrix
 
 
 def order(edition: dict) -> list[int]:
@@ -70,14 +71,16 @@ def pages(site: Path) -> dict[str, str]:
               f'<p>{last["changes"]}</p><p><a class="button" href="{REPORTS}/">See it</a></p></div>')
     gpus = "\n".join(f'<a class="card" href="{last["version"]}/#gpus/{html.escape(key)}"><h3>{html.escape(gpu["name"])}</h3>'
                      f'<p class="muted">{gpu["memory_gb"]:g} GB</p></a>' for key, gpu in every[0]["gpus"].items())
-    rows = "\n".join('<tr><td><a href="{0}/">{0}</a></td><td>{1}</td><td>{2}</td></tr>'.format(
-        *(html.escape(one[key]) for key in ("version", "date", "changes"))) for one in every)
+    rows = "\n".join('<tr><td><a href="{0}/">{0}</a>{3}</td><td>{1}</td><td>{2}</td></tr>'.format(
+        *(html.escape(one[key]) for key in ("version", "date", "changes")), "" if n else " (the latest)") for n, one in enumerate(every))
     return {"index.html": fill("home.html", latest=latest, reports=REPORTS_CARD),
-            f"{REPORTS}/index.html": fill("reports.html", **last, gpus=gpus, editions=rows, address=ADDRESS)}
+            f"{REPORTS}/index.html": fill("reports.html", **last, gpus=gpus, editions=rows, address=ADDRESS),
+            f"{REPORTS}/{LATEST}/index.html": fill("latest.html", version=last["version"], address=ADDRESS)}
 
 
 def write_pages(site: Path) -> None:
     for name, content in pages(site).items():
+        (site / name).parent.mkdir(parents=True, exist_ok=True)
         (site / name).write_text(content, encoding="utf-8")
 
 
@@ -85,12 +88,12 @@ def problems(site: Path, ref: str) -> list[str]:
     """What a change may not do: touch an edition that is already published, or leave the pages without writing."""
     git = lambda *order: subprocess.run(["git", *order], cwd=site, capture_output=True, text=True, check=True).stdout
     found = []
-    folders = {name.split("/")[1] for name in git("ls-tree", "-r", "--name-only", ref, "--", f"{REPORTS}/").split() if name.count("/") > 1}
+    folders = {name.split("/")[1] for name in git("ls-tree", "-r", "--name-only", ref, "--", f"{REPORTS}/").split() if name.count("/") > 1} - {LATEST}
     for version in sorted(folders):
         if git("diff", "--name-only", ref, "--", f"{REPORTS}/{version}/") or git("ls-files", "--others", "--", f"{REPORTS}/{version}/"):
             found.append(f"{version} is published, and an edition is never changed")
     listed = {one["version"] for one in editions(site)}
-    here = {folder.name for folder in (site / REPORTS).glob("*/")} if (site / REPORTS).is_dir() else set()
+    here = {folder.name for folder in (site / REPORTS).glob("*/")} - {LATEST} if (site / REPORTS).is_dir() else set()
     if listed != here:
         found.append(f"editions.json and the folders do not have the same editions: {sorted(listed ^ here)}")
     found += [f"{name} is not that of templates/: run publish.py" for name, content in pages(site).items()
