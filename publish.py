@@ -18,7 +18,7 @@ from string import Template
 SITE = Path(__file__).resolve().parent
 REPORTS = "engines-models"
 ADDRESS = f"https://queve-ai.github.io/{REPORTS}/"
-REPORTS_CARD = (f'<a class="card" href="{REPORTS}/"><h3>Models and engines</h3><p>What we measured of open models on each GPU: which one to choose, '
+REPORTS_CARD = (f'<a class="card" href="{REPORTS}/"><h3>Engines and models</h3><p>What we measured of open models on each GPU: which one to choose, '
                 "how to start it and what to expect of it.</p></a>\n")
 VERSION = re.compile(r"\d+\.\d+")
 LATEST = "latest"  # the address that opens the last edition, in the same place of it: latest/#matrix
@@ -67,7 +67,7 @@ def pages(site: Path) -> dict[str, str]:
     if not every:
         return {"index.html": fill("home.html", latest="", reports="")}
     last = {key: html.escape(every[0][key]) for key in ("version", "date", "changes")}
-    latest = (f'<div class="card"><p class="muted">The last report · {last["date"]}</p><h3>Models and engines, edition {last["version"]}</h3>'
+    latest = (f'<div class="card"><p class="muted">The last report · {last["date"]}</p><h3>Engines and models, edition {last["version"]}</h3>'
               f'<p>{last["changes"]}</p><p><a class="button" href="{REPORTS}/">See it</a></p></div>')
     gpus = "\n".join(f'<a class="card" href="{last["version"]}/#gpus/{html.escape(key)}"><h3>{html.escape(gpu["name"])}</h3>'
                      f'<p class="muted">{gpu["memory_gb"]:g} GB</p></a>' for key, gpu in every[0]["gpus"].items())

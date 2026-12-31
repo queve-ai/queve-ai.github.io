@@ -6,7 +6,7 @@
       "version": "1.0",
       "date": "2026-12-31",
       "changes": "The first edition: which engine and which model for each use case, on four GPUs, with a recipe that anyone can start",
-      "digest": "af37611aeb8adab3a85de5f929ccf2b69506e115c21ab89bf72fdd20806b2703",
+      "digest": "5dad4ccdd8dea4a822c444dd9a67dd7fa318667d11c18fb8923dab145a84191b",
       "gpus": {
         "gb10": {
           "name": "NVIDIA GB10",

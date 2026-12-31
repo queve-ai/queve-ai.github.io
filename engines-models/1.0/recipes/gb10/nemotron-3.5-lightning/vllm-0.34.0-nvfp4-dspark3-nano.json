@@ -7,11 +7,12 @@
       "url": "https://github.com/queve-ai/queve"
     },
     "edition": "1.0",
-    "digest": "af37611aeb8adab3a85de5f929ccf2b69506e115c21ab89bf72fdd20806b2703"
+    "digest": "5dad4ccdd8dea4a822c444dd9a67dd7fa318667d11c18fb8923dab145a84191b"
   },
   "model": {
     "name": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
     "kind": "llm",
+    "license": "openmdw-1.1",
     "parameters_b": 30,
     "active_b": 3,
     "can": [
