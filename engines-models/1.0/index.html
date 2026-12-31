@@ -591,6 +591,8 @@ function viewRecipe(g, model, name) {
   const whole = Object.keys(D.commands[g] ?? {}).filter(n => n.startsWith(model + "/")), chosen = CONCLUSIONS.filter(c => c.gpu === g && [c.first, c.public, ...(c.others ?? []).map(o => o.recipe)].includes(key));
   const row = (label, html) => `<dt>${label}</dt><dd>${html}</dd>`, or = v => v === undefined ? `<span class="muted">${T("unknown")}</span>` : `<code>${esc(v)}</code>`;
   const asData = D.recipe_files[g][key] ? `<details><summary>${T("json_title")}</summary><p>${T("json_sub", { file: esc(`recipes/${g}/${key}.json`) })}</p><div class="command"><pre tabindex="0">${esc(JSON.stringify(D.recipe_files[g][key], null, 2))}</pre><button class="btn">${T("copy")}</button></div></details>` : "";
+  // It says all that it takes, but its weights are not downloaded by its engine: there is no command of one step.
+  const byHand = lacking?.join() === "launch" && (r.options.match(/[\w.-]+\.json/g) ?? []).every(f => r.files?.[f]);
   // A draft has no address: what it says still changes.
   const address = D.recipe_files[g][key] && EDITION && !D.version.draft ? `<div class="card small" id="address"><p><b>${T("address_title")}.</b> ${T("address_sub")}</p>
         <div class="command"><pre tabindex="0">${esc(`${addressOf(EDITION)}recipes/${g}/${key}.json`)}</pre><button class="btn">${T("copy")}</button></div></div>` : "";
@@ -609,6 +611,7 @@ function viewRecipe(g, model, name) {
         <div class="command"><pre tabindex="0" id="command">${esc(cmd)}</pre><button class="btn">${T("copy")}</button></div>
         ${r.engine === "llama.cpp" ? `<p>${T("command_llama", { file: esc(r.file), revision: esc(r.revision) })}</p>` : ""}${r.engine === "vllm-omni" ? `<p>${T("command_omni")}</p>` : ""}${(r.parts || []).filter(p => p.role === "draft" && !p.file).map(p => `<p>${T("command_draft", { repository: esc(p.repository), revision: esc(p.revision) })}</p>`).join("")}
         ${asData}</div>`
+      : byHand ? `<div class="card small"><p>${T("by_hand")}</p>${asData}</div>`
       : `<div class="card small"><p>${T("no_command")}</p><ul class="compact">${lacking.map(k => `<li>${esc(word("lacks", k))}</li>`).join("")}</ul>
         ${whole.length ? `<p>${T("whole_others")}</p><ul class="compact">${whole.map(n => `<li>${recipeLink(g, n)}</li>`).join("")}</ul>` : `<p>${T("whole_none")}</p>`}${asData}</div>`}
     <h3>${measures.length ? T("recipe_measures", { n: measures.length }) : T("measures_n")}</h3>${measures.length ? measuresTable(measures, { model: false, gpu: false }) : `<p class="empty">${T("recipe_no_measures")}</p>`}`;
